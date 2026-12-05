@@ -2720,8 +2720,18 @@
     }
 
     function startContextualTour() {
-      if (['stats', 'timeline', 'bests', 'catalog'].includes(currentMode)) switchPageMode('races');
+      if (['planner', 'stats', 'timeline', 'bests', 'catalog', 'friends'].includes(currentMode)) {
+        switchPageMode('races');
+      }
+      if (currentDetailItem) {
+        exitDetailView();
+      }
       markTourSeen();
+
+      if (isDemoMode) {
+        startDemoInteractiveTour();
+        return;
+      }
 
       const driverObj = window.driver.js.driver({
         showProgress: true,
@@ -2737,9 +2747,18 @@
           {
             element: '#left-rail',
             popover: {
-              title: '🧭 6 Views of Your Running Life',
-              description: 'Switch between your interactive Race Atlas, Memorable Runs, chronological Season Timeline, Personal Bests Trophy Room, Analytics, and the Global Race Catalog.',
-              side: "right",
+              title: '🧭 Your Complete Running Hub',
+              description: 'Navigate between your Race Atlas, Memorable Runs, Plan Your Run, Season Timeline, Personal Bests, Milestones & Stats, Global Catalog, and Friends.',
+              side: 'right',
+              align: 'start'
+            }
+          },
+          {
+            element: '#rail-planner',
+            popover: {
+              title: '🗺️ Plan Your Run (GPX Expeditions)',
+              description: 'Upload any planned .GPX route (from Mapy.cz, Garmin, Strava, or Komoot) to inspect climbs, descents, gradient matrix, and effort score — saved as expedition tiles separate from your Race Atlas.',
+              side: 'right',
               align: 'start'
             }
           },
@@ -2747,44 +2766,169 @@
             element: '#rail-memorable',
             popover: {
               title: '🏔️ Memorable Runs (Non-Race)',
-              description: 'Not every unforgettable run has a race bib. Log scenic mountain ridge crossings, vacation runs, and solo endurance adventures here.',
-              side: "right",
+              description: 'Not every unforgettable run has a race bib. Preserve alpine summits, vacation loops, and solo adventures with full GPX maps and photo galleries.',
+              side: 'right',
               align: 'start'
             }
           },
           {
-            element: '#status-boxes-wrap',
+            element: '#rail-bests',
             popover: {
-              title: '🎯 Filter Race Stages',
-              description: 'Toggle Completed, Planned, and Bucket List races directly inside your Race Atlas.',
-              side: "left",
+              title: '🏆 Personal Bests & Milestones',
+              description: 'Check Personal Bests for automatic 5K, 10K, Half & Marathon podiums, and Milestones & Stats for lifetime distance, vertical gain, countries, and terrain breakdowns.',
+              side: 'right',
               align: 'start'
             }
           },
           {
             element: '#btn-add-activity',
             popover: {
-              title: '➕ Add Races or Drop .GPX',
-              description: 'Pick iconic races from the Global Catalog in 1 click or drag & drop a watch .GPX file.',
-              side: "bottom",
+              title: '➕ Add Races & Unlock Deep Route Analytics',
+              description: 'Pick races from the Global Catalog in 1 click or drop a .GPX file. Every GPX route unlocks an interactive elevation profile, live Course Analysis, and the Course Deep-Dive modal with climbs, descents, KM-Effort, and a gradient matrix.',
+              side: 'bottom',
               align: 'end'
             }
           },
           {
+            element: '#status-boxes-wrap',
+            popover: {
+              title: '🎯 Filter Race Stages & Map',
+              description: 'Toggle Completed, Planned, and Bucket List races here — or right-click anywhere on the map to pin an activity or set your Home Base.',
+              side: 'left',
+              align: 'start'
+            }
+          },
+          {
+            element: '#unit-toggle-wrap',
+            popover: {
+              title: '📏 Global KM / MI Switch',
+              description: 'Switch between kilometers/meters and miles/feet anytime. Every chart, climb table, PR, and stat updates instantly.',
+              side: 'bottom',
+              align: 'end'
+            }
+          }
+        ]
+      });
+
+      driverObj.drive();
+    }
+
+    function startDemoInteractiveTour() {
+      let driverObj = null;
+      const getDemoShowcaseRace = () => races.find(r => r.id === 'demo-1') || races.find(r => zavodniTrasy[r.id]);
+
+      const openDemoShowcaseRace = async () => {
+        const demoRace = getDemoShowcaseRace();
+        if (!demoRace) return;
+        if (!currentDetailItem || String(currentDetailItem.id) !== String(demoRace.id)) {
+          showDetail(demoRace);
+        }
+        if (!elevationProfiles[demoRace.id] && zavodniTrasy[demoRace.id]) {
+          try {
+            await Promise.race([
+              loadAndRenderFloatingElevation(demoRace),
+              new Promise(res => setTimeout(res, 2400))
+            ]);
+          } catch (e) {}
+        }
+        await new Promise(res => setTimeout(res, 180));
+      };
+
+      const closeDemoShowcaseRace = async () => {
+        if (currentDetailItem) {
+          exitDetailView();
+          await new Promise(res => setTimeout(res, 140));
+        }
+      };
+
+      driverObj = window.driver.js.driver({
+        showProgress: true,
+        animate: false,
+        popoverClass: 'runatlas-tour-theme',
+        nextBtnText: 'Next ➔',
+        prevBtnText: '← Back',
+        doneBtnText: 'Explore Demo 🚀',
+        onDestroyed: () => {
+          markTourSeen();
+        },
+        steps: [
+          {
             element: '#map',
             popover: {
-              title: '🖱️ Right-Click Anywhere on Map',
-              description: 'Simply right-click anywhere on the map canvas to pin a race at that exact spot or set your Home Base.',
-              side: "top",
+              title: '🌍 Welcome to Running Atlas (Live Demo)',
+              description: 'This interactive sandbox is loaded with real races, GPX tracks, and memorable runs across the globe. Next, we will open a live race so you can see all the course analytics you can explore.',
+              side: 'top',
               align: 'center'
             }
           },
           {
-            element: '#floating-home-btn',
+            element: '#left-rail',
             popover: {
-              title: '🏠 Your Home Base',
-              description: 'Set your home city here. Running Atlas uses it to center your map and draw travel arcs to all your races.',
-              side: "top",
+              title: '🧭 Every View of Your Running Life',
+              description: 'Switch between Race Atlas, Memorable Runs, Plan Your Run (GPX expedition planner), Season Timeline, Personal Bests, Milestones & Stats, and the Global Race Catalog.',
+              side: 'right',
+              align: 'start',
+              onNextClick: async () => {
+                await openDemoShowcaseRace();
+                driverObj.moveNext();
+              }
+            }
+          },
+          {
+            element: '#sidebar',
+            popover: {
+              title: '🏁 Live Race Detail — Ultra Wales (80 km)',
+              description: 'We just opened Ultra Wales for you. The sidebar holds photos, finish time, notes, and course specs — while the map automatically frames the full GPX track around all HUD panels.',
+              side: 'left',
+              align: 'start',
+              onPrevClick: async () => {
+                await closeDemoShowcaseRace();
+                driverObj.movePrevious();
+              }
+            }
+          },
+          {
+            element: '#hud-gradient-box',
+            popover: {
+              title: '⛰️ Instant Course Analysis',
+              description: 'Every GPX track automatically calculates total ascent & descent, longest and steepest climb/descent, uphill/flat/downhill split, and an expandable Gradient Breakdown.',
+              side: 'right',
+              align: 'start'
+            }
+          },
+          {
+            element: '#floating-hud-panel',
+            popover: {
+              title: '📈 Interactive Elevation & Telemetry',
+              description: 'Move your cursor along the elevation profile to scrub a live marker directly along the route on the map, right above your finish time and satisfaction bars.',
+              side: 'top',
+              align: 'center'
+            }
+          },
+          {
+            element: '#btn-course-deepdive',
+            popover: {
+              title: '🔍 Course Deep-Dive Analytics',
+              description: 'Click Course Deep-Dive after the tour to inspect every single climb & descent, "The Sting", Atlas KM-Effort load, and a mirrored uphill/downhill Gradient Matrix.',
+              side: 'left',
+              align: 'start'
+            }
+          },
+          {
+            element: '#rail-planner',
+            popover: {
+              title: '🗺️ Plan Your Run (GPX Expeditions)',
+              description: 'Try uploading your own planned .GPX route here to preview all these climb, descent, and effort metrics and keep a tile list of planned expeditions separate from your Race Atlas.',
+              side: 'right',
+              align: 'start'
+            }
+          },
+          {
+            element: '#rail-bests',
+            popover: {
+              title: '🏆 Personal Bests & Milestones',
+              description: 'Explore Personal Bests for automatic PR podiums (5K, 10K, Half, Marathon) and Milestones & Stats for lifetime distance, vertical gain, and countries. Now click around freely!',
+              side: 'right',
               align: 'start'
             }
           }
@@ -3532,6 +3676,12 @@
           switchPageMode(initialView);
         } else {
           renderAll();
+        }
+        // Preload Ultra Wales elevation profile in the background so the Demo tour opens it instantly
+        if (zavodniTrasy['demo-1'] && !elevationProfiles['demo-1']) {
+          fetchElevationProfileForCoords(zavodniTrasy['demo-1'])
+            .then(prof => { if (prof) elevationProfiles['demo-1'] = prof; })
+            .catch(() => {});
         }
         if (!sessionStorage.getItem('runatlas_demo_tour_seen')) {
           setTimeout(() => startContextualTour(), 500);
@@ -5212,6 +5362,7 @@
         currentDetailItem = null;
       }
 
+      hideDetailFloatingOverlays();
       syncMapMarkersAndHighlight();
       renderSidebarList();
       renderMapLegend();
@@ -5342,17 +5493,24 @@
       }
     }
 
+    function hideDetailFloatingOverlays() {
+      const elevBox = document.getElementById('hud-elevation-box');
+      if (elevBox) { elevBox.style.display = 'none'; elevBox.innerHTML = ''; }
+      const gradBox = document.getElementById('hud-gradient-box');
+      if (gradBox) { gradBox.style.display = 'none'; gradBox.classList.remove('collapsed', 'expanded-buckets'); gradBox.innerHTML = ''; }
+      const ddBtn = document.getElementById('btn-course-deepdive');
+      if (ddBtn) ddBtn.style.display = 'none';
+      const hudPanel = document.getElementById('floating-hud-panel');
+      if (hudPanel) hudPanel.style.display = 'none';
+      lastCourseAnalysisProfile = null;
+      lastCourseAnalysisTotals = null;
+    }
+
     function exitDetailView() {
       currentDetailItem = null;
       clearElevationHoverMarker();
       clearCountryHighlight();
-      document.getElementById('hud-elevation-box').style.display = 'none';
-      document.getElementById('hud-elevation-box').innerHTML = '';
-      const gradBox = document.getElementById('hud-gradient-box');
-      if (gradBox) { gradBox.style.display = 'none'; gradBox.innerHTML = ''; }
-      const ddBtn = document.getElementById('btn-course-deepdive');
-      if (ddBtn) ddBtn.style.display = 'none';
-      document.getElementById('floating-hud-panel').style.display = 'none';
+      hideDetailFloatingOverlays();
       document.querySelector('.map-bottom-controls').style.display = 'flex';
       if (currentRouteLayer) {
         map.removeLayer(currentRouteLayer);
@@ -5806,7 +5964,7 @@
       lastCourseAnalysisProfile = profileData || null;
       lastCourseAnalysisTotals = totalsOverride || null;
       const ddBtn = document.getElementById('btn-course-deepdive');
-      if (!profileData) {
+      if (!profileData || !currentDetailItem) {
         gradBox.style.display = 'none';
         gradBox.classList.remove('collapsed');
         gradBox.innerHTML = '';
@@ -10303,11 +10461,7 @@
       clearElevationHoverMarker();
       clearCountryHighlight();
       if (currentRouteLayer) { map.removeLayer(currentRouteLayer); currentRouteLayer = null; }
-      const elevBoxEl = document.getElementById('hud-elevation-box');
-      if (elevBoxEl) { elevBoxEl.style.display = 'none'; elevBoxEl.innerHTML = ''; }
-      const gradBoxEl = document.getElementById('hud-gradient-box');
-      if (gradBoxEl) { gradBoxEl.style.display = 'none'; gradBoxEl.innerHTML = ''; }
-      document.getElementById('floating-hud-panel').style.display = 'none';
+      hideDetailFloatingOverlays();
       document.querySelectorAll('#left-rail .rail-btn').forEach(b => b.classList.remove('active'));
       const activeBtn = document.getElementById(`rail-${mode}`);
       if (activeBtn) activeBtn.classList.add('active');
