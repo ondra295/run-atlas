@@ -432,6 +432,46 @@
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
     }
 
+
+    .homebase-active-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 11px;
+    }
+
+    .homebase-active-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .homebase-active-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #0284c7;
+    }
+
+    .homebase-active-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .homebase-active-coords {
+      font-size: 0.76rem;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+    }
+
     /* City autocomplete dropdown */
     .suggest-dropdown {
       display: none;
@@ -780,15 +820,30 @@
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="input-home-city">Home Base City</label>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <div style="position:relative; flex:1; min-width:220px;">
-                  <input id="input-home-city" class="field-input" type="text" placeholder="Search city (e.g. Prague, London, Zurich)..." autocomplete="off" oninput="handleCityAutocomplete(this.value)">
-                  <div id="city-suggestions" class="suggest-dropdown"></div>
+              <label class="field-label" for="input-home-city">Home Base Location</label>
+
+              <div id="homebase-active-card" class="homebase-active-card">
+                <div class="homebase-active-info">
+                  <span class="homebase-active-badge">Active Home Base</span>
+                  <span id="homebase-active-name" class="homebase-active-name">Loading location...</span>
+                  <span id="homebase-active-coords" class="homebase-active-coords"></span>
                 </div>
-                <button type="button" class="btn-secondary" onclick="clearHomeBase()">Clear</button>
+                <div class="btn-row">
+                  <button type="button" class="btn-primary" onclick="openHomeBaseReplace()">Replace</button>
+                  <button type="button" class="btn-secondary" onclick="clearHomeBase()">Remove</button>
+                </div>
               </div>
-              <span id="home-coords-status" class="field-hint">Loading Home Base...</span>
+
+              <div id="homebase-search-wrap" style="display:none; flex-direction:column; gap:6px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <div style="position:relative; flex:1; min-width:220px;">
+                    <input id="input-home-city" class="field-input" type="text" placeholder="Search city (e.g. Prague, London, Zurich)..." autocomplete="off" oninput="handleCityAutocomplete(this.value)">
+                    <div id="city-suggestions" class="suggest-dropdown"></div>
+                  </div>
+                  <button type="button" id="btn-cancel-replace" class="btn-secondary" style="display:none;" onclick="cancelHomeBaseReplace()">Cancel</button>
+                </div>
+                <span class="field-hint">Select a city from the dropdown to set or replace your Home Base.</span>
+              </div>
             </div>
 
             <div class="pref-row">
@@ -816,7 +871,7 @@
             </div>
 
             <div class="btn-row">
-              <button type="button" id="btn-regen-token" class="btn-secondary" onclick="regenerateShareToken()">🔄 Generate New Link</button>
+              <button type="button" id="btn-regen-token" class="btn-secondary" onclick="regenerateShareToken()">Generate New Link</button>
               <span class="field-hint">Generating a new link immediately invalidates any old shared URLs.</span>
             </div>
           </section>
@@ -840,7 +895,7 @@
             </div>
 
             <div class="btn-row">
-              <button type="button" id="btn-change-pass" class="btn-secondary" onclick="changePassword()">🔑 Update Password</button>
+              <button type="button" id="btn-change-pass" class="btn-secondary" onclick="changePassword()">Update Password</button>
             </div>
 
             <div style="height:1px; background:#f1f5f9;"></div>
@@ -850,7 +905,7 @@
                 <h4>Export Atlas Backup</h4>
                 <p>Download all your logged races, memorable runs, and notes as a JSON file.</p>
               </div>
-              <button type="button" id="btn-export-json" class="btn-secondary" onclick="exportAllRacesJson()">📦 Export JSON</button>
+              <button type="button" id="btn-export-json" class="btn-secondary" onclick="exportAllRacesJson()">Export JSON</button>
             </div>
 
             <div class="pref-row" style="background:#fef2f2; border-color:#fecaca;">
@@ -858,7 +913,7 @@
                 <h4 style="color:#991b1b;">Sign Out</h4>
                 <p style="color:#b91c1c;">Log out of Running Atlas on this device.</p>
               </div>
-              <button type="button" class="btn-danger" onclick="logoutAccount()">🚪 Log Out</button>
+              <button type="button" class="btn-danger" onclick="logoutAccount()">Log Out</button>
             </div>
           </section>
 
@@ -877,11 +932,18 @@
     let currentProfile = null;
     let cityTimer = null;
 
-    function showToast(message, icon = '✨') {
+    let savedHomeCoords = null;
+    let savedHomeCity = '';
+
+    function isValidCoordsPair(c) {
+      return Array.isArray(c) && c.length === 2 && typeof c[0] === 'number' && typeof c[1] === 'number' && isFinite(c[0]) && isFinite(c[1]);
+    }
+
+    function showToast(message) {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
       el.className = 'app-toast';
-      el.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+      el.textContent = message;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
@@ -899,7 +961,7 @@
     function setDensityPref(mode) {
       localStorage.setItem('runatlas_sidebar_density', mode);
       syncDensityButtons();
-      showToast(`Default list view set to ${mode === 'compact' ? 'Compact' : 'Cards'}.`, '✅');
+      showToast(`Default list view set to ${mode === 'compact' ? 'Compact' : 'Cards'}.`);
     }
 
     function updateShareLinkUI(token) {
@@ -912,13 +974,55 @@
       input.value = `${base}?share=${encodeURIComponent(token)}`;
     }
 
-    function updateHomeCoordsStatus(coords, label) {
-      const el = document.getElementById('home-coords-status');
-      if (Array.isArray(coords) && coords.length === 2) {
-        el.textContent = `Current Home Base: ${label ? label + ' • ' : ''}${coords[0].toFixed(4)}, ${coords[1].toFixed(4)}`;
+    function renderHomeBaseUI({ showSearch = false } = {}) {
+      const activeCard = document.getElementById('homebase-active-card');
+      const searchWrap = document.getElementById('homebase-search-wrap');
+      const cancelBtn = document.getElementById('btn-cancel-replace');
+      const nameEl = document.getElementById('homebase-active-name');
+      const coordsEl = document.getElementById('homebase-active-coords');
+
+      if (isValidCoordsPair(savedHomeCoords)) {
+        activeCard.style.display = 'flex';
+        nameEl.textContent = savedHomeCity || 'Custom Map Location';
+        coordsEl.textContent = `${savedHomeCoords[0].toFixed(4)}° N, ${savedHomeCoords[1].toFixed(4)}° E`;
+        searchWrap.style.display = showSearch ? 'flex' : 'none';
+        cancelBtn.style.display = showSearch ? 'inline-flex' : 'none';
       } else {
-        el.textContent = 'No Home Base set yet.';
+        activeCard.style.display = 'none';
+        searchWrap.style.display = 'flex';
+        cancelBtn.style.display = 'none';
       }
+    }
+
+    function openHomeBaseReplace() {
+      renderHomeBaseUI({ showSearch: true });
+      const inp = document.getElementById('input-home-city');
+      if (inp) { inp.value = ''; inp.focus(); }
+    }
+
+    function cancelHomeBaseReplace() {
+      document.getElementById('city-suggestions').style.display = 'none';
+      renderHomeBaseUI({ showSearch: false });
+    }
+
+    async function reverseGeocodeHomeBase(coords) {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords[0]}&lon=${coords[1]}&zoom=10`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const addr = data?.address || {};
+        const city = addr.city || addr.town || addr.village || addr.municipality || addr.county || '';
+        const country = addr.country || '';
+        const resolved = [city, country].filter(Boolean).join(', ');
+        if (resolved) {
+          savedHomeCity = resolved;
+          if (currentUser) {
+            localStorage.setItem(`runatlas_home_city_${currentUser.id}`, resolved);
+            supabaseClient.auth.updateUser({ data: { home_city: resolved } }).catch(() => {});
+          }
+          renderHomeBaseUI({ showSearch: false });
+        }
+      } catch (e) {}
     }
 
     async function initSettings() {
@@ -933,8 +1037,27 @@
       currentUser = user;
       document.getElementById('input-email').value = user.email || '';
 
+      // Restore Home Base from user_metadata OR localStorage (matching app.html behavior)
       const metaHome = user.user_metadata?.home_coords;
-      updateHomeCoordsStatus(metaHome, '');
+      const userHomeKey = `runatlas_home_coords_${user.id}`;
+      const userCityKey = `runatlas_home_city_${user.id}`;
+      if (isValidCoordsPair(metaHome)) {
+        savedHomeCoords = metaHome;
+      } else {
+        try {
+          const localHome = JSON.parse(localStorage.getItem(userHomeKey) || localStorage.getItem('runatlas_home_coords'));
+          if (isValidCoordsPair(localHome)) {
+            savedHomeCoords = localHome;
+            supabaseClient.auth.updateUser({ data: { home_coords: localHome } }).catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      savedHomeCity = user.user_metadata?.home_city || localStorage.getItem(userCityKey) || '';
+      renderHomeBaseUI({ showSearch: false });
+      if (isValidCoordsPair(savedHomeCoords) && !savedHomeCity) {
+        reverseGeocodeHomeBase(savedHomeCoords);
+      }
 
       const { data: prof } = await supabaseClient
         .from('profiles')
@@ -1000,9 +1123,10 @@
             const parts = p.display_name.split(',');
             const main = parts[0].trim();
             const sub = parts.slice(1, 3).join(',').trim();
+            const fullLabel = sub ? `${main}, ${sub.split(',')[0].trim()}` : main;
             return `
-              <div class="suggest-item" onclick="pickHomeCity(${p.lat}, ${p.lon}, '${main.replace(/'/g, "\'")}')">
-                <div><strong>📍 ${main}</strong><div style="font-size:0.74rem; color:#64748b;">${sub}</div></div>
+              <div class="suggest-item" onclick="pickHomeCity(${p.lat}, ${p.lon}, '${fullLabel.replace(/'/g, "\'")}')">
+                <div><strong>${main}</strong><div style="font-size:0.74rem; color:#64748b;">${sub}</div></div>
                 <span style="color:#007aff; font-weight:800; font-size:0.76rem;">Select</span>
               </div>
             `;
@@ -1016,26 +1140,33 @@
 
     async function pickHomeCity(lat, lon, label) {
       document.getElementById('city-suggestions').style.display = 'none';
-      document.getElementById('input-home-city').value = label;
+      document.getElementById('input-home-city').value = '';
       const coords = [parseFloat(lat), parseFloat(lon)];
+      savedHomeCoords = coords;
+      savedHomeCity = label;
       localStorage.setItem('runatlas_home_coords', JSON.stringify(coords));
       if (currentUser) {
         localStorage.setItem(`runatlas_home_coords_${currentUser.id}`, JSON.stringify(coords));
-        await supabaseClient.auth.updateUser({ data: { home_coords: coords } });
+        localStorage.setItem(`runatlas_home_city_${currentUser.id}`, label);
+        await supabaseClient.auth.updateUser({ data: { home_coords: coords, home_city: label } });
       }
-      updateHomeCoordsStatus(coords, label);
-      showToast(`Home Base set to ${label}!`, '🏠');
+      renderHomeBaseUI({ showSearch: false });
+      showToast(`Home Base updated to ${label}.`);
     }
 
     async function clearHomeBase() {
+      if (!confirm('Remove your saved Home Base location?')) return;
+      savedHomeCoords = null;
+      savedHomeCity = '';
       document.getElementById('input-home-city').value = '';
       localStorage.removeItem('runatlas_home_coords');
       if (currentUser) {
         localStorage.removeItem(`runatlas_home_coords_${currentUser.id}`);
-        await supabaseClient.auth.updateUser({ data: { home_coords: null } });
+        localStorage.removeItem(`runatlas_home_city_${currentUser.id}`);
+        await supabaseClient.auth.updateUser({ data: { home_coords: null, home_city: null } });
       }
-      updateHomeCoordsStatus(null, '');
-      showToast('Home Base cleared.', '✅');
+      renderHomeBaseUI({ showSearch: true });
+      showToast('Home Base removed.');
     }
 
     async function copyShareLink() {
@@ -1098,7 +1229,7 @@
         showToast('Error updating password: ' + err.message, '⚠️');
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔑 Update Password';
+        btn.textContent = 'Update Password';
       }
     }
 
@@ -1124,7 +1255,7 @@
         showToast('Export failed: ' + err.message, '⚠️');
       } finally {
         btn.disabled = false;
-        btn.textContent = '📦 Export JSON';
+        btn.textContent = 'Export JSON';
       }
     }
 
