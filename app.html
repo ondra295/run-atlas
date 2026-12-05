@@ -1125,32 +1125,98 @@
       background: #eff6ff; border-color: #007aff; color: #007aff;
     }
 
-    /* === V51: LEFT FLOATING GRADIENT BOX OVER MAP === */
+    /* === V52: LEFT FLOATING COURSE ANALYSIS PANEL (BELOW ZOOM CONTROLS, NO EMOJI) === */
     #hud-gradient-box {
-      position: absolute; top: 16px; left: 16px; z-index: 1200;
-      display: none; flex-direction: column; gap: 8px;
-      width: 222px; padding: 12px 14px; border-radius: 14px;
-      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px);
+      position: absolute; top: 96px; left: 14px; z-index: 1200;
+      display: none; flex-direction: column; gap: 12px;
+      width: 318px; max-height: calc(100% - 295px); overflow-y: auto;
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.14); color: #f8fafc;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
       pointer-events: auto;
     }
-    .hud-grad-title {
-      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
-      color: #94a3b8; display: flex; align-items: center; justify-content: space-between;
+    #hud-gradient-box.collapsed {
+      width: auto; padding: 8px 13px; gap: 0; overflow: hidden;
     }
-    .hud-grad-rows { display: flex; flex-direction: column; gap: 7px; }
-    .hud-grad-row { display: flex; flex-direction: column; gap: 3px; }
-    .hud-grad-row-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 0.78rem; font-weight: 700;
+    .ca-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .hud-grad-lbl { color: #cbd5e1; }
-    .hud-grad-val { font-weight: 900; font-variant-numeric: tabular-nums; }
-    .hud-grad-bar-bg {
-      width: 100%; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden;
+    .ca-section-label {
+      font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+      color: #94a3b8;
     }
-    .hud-grad-bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+    .ca-toggle-btn {
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1; padding: 3px 9px; border-radius: 6px; font-size: 0.68rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .ca-toggle-btn:hover { background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #38bdf8; }
+    .ca-extremes-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .ca-extreme-card {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px; padding: 10px 11px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .ca-extreme-head {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #94a3b8;
+    }
+    .ca-extreme-val {
+      font-size: 1.28rem; font-weight: 900; color: #f8fafc; line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .ca-extreme-sub {
+      font-size: 0.72rem; font-weight: 600; color: #94a3b8; font-variant-numeric: tabular-nums;
+    }
+    .ca-divider { height: 1px; background: rgba(255, 255, 255, 0.09); width: 100%; }
+    .ca-stack-labels {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;
+      font-size: 0.71rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+    .ca-stack-bar {
+      display: flex; width: 100%; height: 7px; border-radius: 99px; overflow: hidden;
+      background: rgba(255,255,255,0.08); gap: 2px;
+    }
+    .ca-stack-seg { height: 100%; }
+    .ca-breakdown-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px; padding: 7px 10px; color: #cbd5e1;
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .ca-breakdown-toggle:hover { border-color: rgba(56,189,248,0.45); color: #ffffff; }
+    .ca-buckets-wrap {
+      display: flex; flex-direction: column; gap: 10px; padding-top: 2px;
+    }
+    .ca-bucket-group-lbl {
+      font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: #94a3b8; margin-bottom: 4px;
+    }
+    .ca-bucket-row {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;
+      margin-bottom: 4px;
+    }
+    .ca-bucket-bar-track {
+      position: relative; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.04); overflow: hidden;
+      display: flex; align-items: center; padding: 0 8px;
+    }
+    .ca-bucket-bar-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px;
+      transition: width 0.3s ease;
+    }
+    .ca-bucket-bar-text {
+      position: relative; z-index: 2; font-size: 0.72rem; font-weight: 800;
+      color: #f8fafc; font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.75);
+    }
+    .ca-bucket-km {
+      font-size: 0.74rem; font-weight: 800; color: #cbd5e1; font-variant-numeric: tabular-nums;
+      min-width: 44px; text-align: right;
+    }
 
     /* === V51: CATALOG PREVIEW MODAL === */
     #catalog-preview-modal {
@@ -1230,7 +1296,7 @@
       font-size: 0.82rem; font-weight: 700; color: #0f172a; outline: none;
     }
     @media (max-width: 768px) {
-      #hud-gradient-box { top: 10px; left: 10px; width: 192px; padding: 9px 11px; }
+      #hud-gradient-box { top: 92px; left: 10px; width: calc(100% - 20px); max-width: 310px; max-height: 44vh; }
       .cat-prev-map-wrap { height: 220px; }
       .cat-prev-grad-pills { grid-template-columns: 1fr; }
     }
@@ -4720,99 +4786,286 @@
       return d;
     }
 
-    function computeRouteGradientStats(distancesKm, elevationsM, steepThreshold = 20, flatThreshold = 2) {
-      if (!Array.isArray(distancesKm) || !Array.isArray(elevationsM) || distancesKm.length < 2) return null;
+    let courseAnalysisPanelCollapsed = false;
+    let courseBreakdownExpanded = false;
+    let lastCourseAnalysisProfile = null;
+
+    function computeDetailedCourseAnalysis(distancesKm, elevationsM) {
+      if (!Array.isArray(distancesKm) || !Array.isArray(elevationsM) || distancesKm.length < 3) return null;
       const totalKm = distancesKm[distancesKm.length - 1] || 0;
-      if (totalKm <= 0.05) return null;
+      if (totalKm <= 0.1) return null;
 
-      // Aggregate into ~80m windows so raw GPS jitter doesn't create artificial steep spikes
-      const minSegKm = 0.08;
-      let steepClimbKm = 0;
-      let steepDescentKm = 0;
-      let flatKm = 0;
-      let anchorIdx = 0;
-
+      // Build clean ~120m windows to filter raw GPS elevation noise
+      const minWinKm = 0.12;
+      const segs = [];
+      let anchor = 0;
       for (let i = 1; i < distancesKm.length; i++) {
-        const segKm = distancesKm[i] - distancesKm[anchorIdx];
-        if (segKm < minSegKm && i < distancesKm.length - 1) continue;
-        if (segKm > 0.005) {
-          const dEle = elevationsM[i] - elevationsM[anchorIdx];
-          const gradePct = (dEle / (segKm * 1000)) * 100;
-          if (gradePct >= steepThreshold) steepClimbKm += segKm;
-          else if (gradePct <= -steepThreshold) steepDescentKm += segKm;
-          else if (Math.abs(gradePct) <= flatThreshold) flatKm += segKm;
+        const dKm = distancesKm[i] - distancesKm[anchor];
+        if (dKm < minWinKm && i < distancesKm.length - 1) continue;
+        if (dKm > 0.01) {
+          const dEle = elevationsM[i] - elevationsM[anchor];
+          const grade = (dEle / (dKm * 1000)) * 100;
+          segs.push({ dKm, dEle, grade });
         }
-        anchorIdx = i;
+        anchor = i;
       }
+      if (segs.length === 0) return null;
 
-      const flatPct = Math.max(0, Math.min(100, Math.round((flatKm / totalKm) * 100)));
-      const climbPct = Math.min(100, (steepClimbKm / totalKm) * 100);
-      const descentPct = Math.min(100, (steepDescentKm / totalKm) * 100);
-      return {
-        totalKm,
-        steepClimbKm,
-        steepDescentKm,
-        flatKm,
-        flatPct,
-        climbPct,
-        descentPct
+      // 1. Uphill / Flat / Downhill totals (3% threshold like trail analysis)
+      let upKm = 0, flatKm = 0, downKm = 0;
+      segs.forEach(s => {
+        if (s.grade >= 3) upKm += s.dKm;
+        else if (s.grade <= -3) downKm += s.dKm;
+        else flatKm += s.dKm;
+      });
+      const sumKm = (upKm + flatKm + downKm) || totalKm;
+      const upPct = Math.round((upKm / sumKm) * 100);
+      const downPct = Math.round((downKm / sumKm) * 100);
+      const flatPct = Math.max(0, 100 - upPct - downPct);
+
+      // 2. Contiguous Climb & Descent runs (for Longest Climb / Longest Descent / Steepest Climb / Steepest Descent)
+      const climbs = [];
+      const descents = [];
+      let curType = null, curKm = 0, curEle = 0, curMaxGrade = 0;
+      const flushRun = () => {
+        if (!curType || curKm < 0.08) return;
+        const avgGrade = Math.abs((curEle / (curKm * 1000)) * 100);
+        const obj = { km: curKm, ele: Math.abs(curEle), avgGrade, peakGrade: curMaxGrade };
+        if (curType === 'up') climbs.push(obj);
+        else if (curType === 'down') descents.push(obj);
       };
+      segs.forEach(s => {
+        const t = s.grade >= 3 ? 'up' : (s.grade <= -3 ? 'down' : 'flat');
+        if (t === curType) {
+          curKm += s.dKm;
+          curEle += s.dEle;
+          curMaxGrade = Math.max(curMaxGrade, Math.abs(s.grade));
+        } else {
+          flushRun();
+          curType = t;
+          curKm = s.dKm;
+          curEle = s.dEle;
+          curMaxGrade = Math.abs(s.grade);
+        }
+      });
+      flushRun();
+
+      const longestClimb = climbs.length ? climbs.reduce((a, b) => b.km > a.km ? b : a) : null;
+      const longestDescent = descents.length ? descents.reduce((a, b) => b.km > a.km ? b : a) : null;
+
+      // Steepest sustained (~300m) climb & descent windows
+      const findSteepestWindow = (isUp) => {
+        let best = null;
+        for (let i = 0; i < segs.length; i++) {
+          let wKm = 0, wEle = 0;
+          for (let j = i; j < segs.length && wKm < 0.35; j++) {
+            if (isUp && segs[j].grade < 2) break;
+            if (!isUp && segs[j].grade > -2) break;
+            wKm += segs[j].dKm;
+            wEle += segs[j].dEle;
+            if (wKm >= 0.12) {
+              const g = Math.abs((wEle / (wKm * 1000)) * 100);
+              if (g <= 65 && (!best || g > best.grade)) {
+                best = { grade: g, km: wKm, ele: Math.abs(wEle) };
+              }
+            }
+          }
+        }
+        return best;
+      };
+      const steepestClimb = findSteepestWindow(true);
+      const steepestDescent = findSteepestWindow(false);
+
+      // 3. Grade buckets (30-40%+, 25-30%, 20-25%, 15-20%, 10-15%, 3-10%)
+      const bucketDefs = [
+        { key: '30+', label: '30%+', min: 30, max: 999 },
+        { key: '25-30', label: '25-30%', min: 25, max: 30 },
+        { key: '20-25', label: '20-25%', min: 20, max: 25 },
+        { key: '15-20', label: '15-20%', min: 15, max: 20 },
+        { key: '10-15', label: '10-15%', min: 10, max: 15 },
+        { key: '3-10', label: '3-10%', min: 3, max: 10 }
+      ];
+
+      const buildBuckets = (isUp) => {
+        const res = bucketDefs.map(b => ({ ...b, km: 0, count: 0 }));
+        let prevIdx = -1;
+        segs.forEach(s => {
+          const g = isUp ? s.grade : -s.grade;
+          const bIdx = res.findIndex(b => g >= b.min && g < b.max);
+          if (bIdx !== -1) {
+            res[bIdx].km += s.dKm;
+            if (bIdx !== prevIdx) res[bIdx].count += 1;
+          }
+          prevIdx = bIdx;
+        });
+        return res.filter(b => b.km >= 0.05);
+      };
+
+      const uphillBuckets = buildBuckets(true);
+      const downhillBuckets = buildBuckets(false);
+      const maxBucketKm = Math.max(
+        0.1,
+        ...uphillBuckets.map(b => b.km),
+        ...downhillBuckets.map(b => b.km)
+      );
+
+      return {
+        totalKm, upKm, flatKm, downKm, upPct, flatPct, downPct,
+        longestClimb, longestDescent, steepestClimb, steepestDescent,
+        uphillBuckets, downhillBuckets, maxBucketKm
+      };
+    }
+
+    function buildSlopeIconSvg(type) {
+      if (type === 'up') {
+        return `<svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><polygon points="0,9 14,9 14,1" fill="#ef4444"/></svg>`;
+      }
+      return `<svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><polygon points="0,1 0,9 14,9" fill="#34d399"/></svg>`;
+    }
+
+    function buildCourseAnalysisMarkup(stats, { showHeaderToggle = true, expandBuckets = false } = {}) {
+      const fmtKm = v => (v < 10 ? v.toFixed(1) : v.toFixed(1)) + ' km';
+      const lc = stats.longestClimb;
+      const ld = stats.longestDescent;
+      const sc = stats.steepestClimb;
+      const sd = stats.steepestDescent;
+
+      const renderBucketRows = (buckets, isUp) => {
+        if (!buckets || buckets.length === 0) {
+          return `<div style="font-size:0.72rem; color:#64748b; padding:2px 0;">No sustained ${isUp ? 'uphill' : 'downhill'} segments &gt; 3%</div>`;
+        }
+        return buckets.map((b, i) => {
+          const pct = Math.max(12, Math.round((b.km / stats.maxBucketKm) * 100));
+          const alpha = Math.max(0.28, 0.72 - i * 0.08);
+          const bg = isUp ? `rgba(239, 68, 68, ${alpha.toFixed(2)})` : `rgba(52, 211, 153, ${alpha.toFixed(2)})`;
+          return `
+            <div class="ca-bucket-row">
+              <div class="ca-bucket-bar-track">
+                <div class="ca-bucket-bar-fill" style="width:${pct}%; background:${bg};"></div>
+                <span class="ca-bucket-bar-text">${b.label} <span style="opacity:0.75; font-weight:600;">×${b.count}</span></span>
+              </div>
+              <span class="ca-bucket-km">${b.km.toFixed(1)} km</span>
+            </div>
+          `;
+        }).join('');
+      };
+
+      const bucketsSection = `
+        <div class="ca-buckets-wrap">
+          <div>
+            <div class="ca-bucket-group-lbl">↑ Uphill</div>
+            ${renderBucketRows(stats.uphillBuckets, true)}
+          </div>
+          <div>
+            <div class="ca-bucket-group-lbl">↓ Downhill</div>
+            ${renderBucketRows(stats.downhillBuckets, false)}
+          </div>
+        </div>
+      `;
+
+      return `
+        ${showHeaderToggle ? `
+          <div class="ca-topbar">
+            <span class="ca-section-label">Extremes &amp; Gradient</span>
+            <button type="button" class="ca-toggle-btn" onclick="toggleCourseAnalysisPanel()">Hide</button>
+          </div>
+        ` : `<div class="ca-section-label">Extremes</div>`}
+
+        <div class="ca-extremes-grid">
+          <div class="ca-extreme-card">
+            <div class="ca-extreme-head">${buildSlopeIconSvg('up')}<span>Longest Climb</span></div>
+            <div class="ca-extreme-val">${lc ? fmtKm(lc.km) : '—'}</div>
+            <div class="ca-extreme-sub">${lc ? `${Math.round(lc.avgGrade)}% · ${Math.round(lc.ele)}m+` : 'Flat course'}</div>
+          </div>
+
+          <div class="ca-extreme-card">
+            <div class="ca-extreme-head">${buildSlopeIconSvg('down')}<span>Longest Descent</span></div>
+            <div class="ca-extreme-val">${ld ? fmtKm(ld.km) : '—'}</div>
+            <div class="ca-extreme-sub">${ld ? `${Math.round(ld.avgGrade)}% · ${Math.round(ld.ele)}m-` : 'Flat course'}</div>
+          </div>
+
+          <div class="ca-extreme-card">
+            <div class="ca-extreme-head">${buildSlopeIconSvg('up')}<span>Steepest Climb</span></div>
+            <div class="ca-extreme-val">${sc ? `${Math.round(sc.grade)}%` : '—'}</div>
+            <div class="ca-extreme-sub">${sc ? `${sc.km.toFixed(1)} km · ${Math.round(sc.ele)}m+` : 'Flat course'}</div>
+          </div>
+
+          <div class="ca-extreme-card">
+            <div class="ca-extreme-head">${buildSlopeIconSvg('down')}<span>Steepest Descent</span></div>
+            <div class="ca-extreme-val">${sd ? `${Math.round(sd.grade)}%` : '—'}</div>
+            <div class="ca-extreme-sub">${sd ? `${sd.km.toFixed(1)} km · ${Math.round(sd.ele)}m-` : 'Flat course'}</div>
+          </div>
+        </div>
+
+        <div class="ca-divider"></div>
+
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div class="ca-stack-labels">
+            <span style="color:#f87171;">↑ ${stats.upPct}% / ${stats.upKm.toFixed(1)}km</span>
+            <span style="color:#fbbf24; text-align:center;">${stats.flatPct}% / ${stats.flatKm.toFixed(1)}km</span>
+            <span style="color:#34d399; text-align:right;">↓ ${stats.downPct}% / ${stats.downKm.toFixed(1)}km</span>
+          </div>
+          <div class="ca-stack-bar">
+            <div class="ca-stack-seg" style="width:${stats.upPct}%; background:#ef4444;"></div>
+            <div class="ca-stack-seg" style="width:${stats.flatPct}%; background:#e5c07b;"></div>
+            <div class="ca-stack-seg" style="width:${stats.downPct}%; background:#34d399;"></div>
+          </div>
+        </div>
+
+        ${showHeaderToggle ? `
+          <button type="button" class="ca-breakdown-toggle" onclick="toggleCourseBreakdownBuckets()">
+            <span>Gradient Breakdown</span>
+            <span>${expandBuckets ? '▴' : '▾'}</span>
+          </button>
+          ${expandBuckets ? bucketsSection : ''}
+        ` : bucketsSection}
+      `;
+    }
+
+    function toggleCourseAnalysisPanel() {
+      courseAnalysisPanelCollapsed = !courseAnalysisPanelCollapsed;
+      renderFloatingGradientBox(lastCourseAnalysisProfile);
+    }
+
+    function toggleCourseBreakdownBuckets() {
+      courseBreakdownExpanded = !courseBreakdownExpanded;
+      renderFloatingGradientBox(lastCourseAnalysisProfile);
     }
 
     function renderFloatingGradientBox(profileData) {
       const gradBox = document.getElementById('hud-gradient-box');
       if (!gradBox) return;
+      lastCourseAnalysisProfile = profileData || null;
       if (!profileData) {
         gradBox.style.display = 'none';
+        gradBox.classList.remove('collapsed');
         gradBox.innerHTML = '';
         return;
       }
       const dists = profileData.fullDistances || profileData.distances;
       const elevs = profileData.fullElevations || profileData.elevations;
-      const stats = computeRouteGradientStats(dists, elevs, 20, 2);
+      const stats = computeDetailedCourseAnalysis(dists, elevs);
       if (!stats) {
         gradBox.style.display = 'none';
         gradBox.innerHTML = '';
         return;
       }
 
-      gradBox.innerHTML = `
-        <div class="hud-grad-title">
-          <span>📐 Course Gradient</span>
-          <span style="color:#64748b;">GPX</span>
-        </div>
-        <div class="hud-grad-rows">
-          <div class="hud-grad-row">
-            <div class="hud-grad-row-top">
-              <span class="hud-grad-lbl">⛰️ Climb &gt; 20%</span>
-              <span class="hud-grad-val" style="color:#f87171;">${stats.steepClimbKm.toFixed(1)} km</span>
-            </div>
-            <div class="hud-grad-bar-bg">
-              <div class="hud-grad-bar-fill" style="width:${Math.max(stats.steepClimbKm > 0 ? 6 : 0, stats.climbPct).toFixed(1)}%; background:#ef4444;"></div>
-            </div>
+      if (courseAnalysisPanelCollapsed) {
+        gradBox.classList.add('collapsed');
+        gradBox.innerHTML = `
+          <div class="ca-topbar">
+            <span class="ca-section-label" style="color:#e2e8f0;">Course Analysis</span>
+            <button type="button" class="ca-toggle-btn" onclick="toggleCourseAnalysisPanel()">Expand</button>
           </div>
-
-          <div class="hud-grad-row">
-            <div class="hud-grad-row-top">
-              <span class="hud-grad-lbl">⛷️ Descent &gt; 20%</span>
-              <span class="hud-grad-val" style="color:#fb923c;">${stats.steepDescentKm.toFixed(1)} km</span>
-            </div>
-            <div class="hud-grad-bar-bg">
-              <div class="hud-grad-bar-fill" style="width:${Math.max(stats.steepDescentKm > 0 ? 6 : 0, stats.descentPct).toFixed(1)}%; background:#f97316;"></div>
-            </div>
-          </div>
-
-          <div class="hud-grad-row">
-            <div class="hud-grad-row-top">
-              <span class="hud-grad-lbl">🛣️ Flat (-2% to +2%)</span>
-              <span class="hud-grad-val" style="color:#38bdf8;">${stats.flatPct}%</span>
-            </div>
-            <div class="hud-grad-bar-bg">
-              <div class="hud-grad-bar-fill" style="width:${stats.flatPct}%; background:#38bdf8;"></div>
-            </div>
-          </div>
-        </div>
-      `;
+        `;
+      } else {
+        gradBox.classList.remove('collapsed');
+        gradBox.innerHTML = buildCourseAnalysisMarkup(stats, {
+          showHeaderToggle: true,
+          expandBuckets: courseBreakdownExpanded
+        });
+      }
       gradBox.style.display = 'flex';
     }
 
@@ -4865,7 +5118,7 @@
 
       box.innerHTML = `
         <div class="hud-elev-header">
-          <span>⛰️ Elevation Profile${elevDeltaHtml}</span>
+          <span>Elevation Profile${elevDeltaHtml}</span>
           <span id="hud-elev-readout" class="hud-elev-readout">${defaultReadout}</span>
         </div>
         <div class="hud-elev-svg-wrap" id="hud-elev-svg-wrap">
@@ -4981,7 +5234,7 @@
         return;
       }
 
-      box.innerHTML = `<div class="hud-elev-header"><span>⛰️ Elevation Profile</span><span style="color:#64748b;">Loading terrain data...</span></div>`;
+      box.innerHTML = `<div class="hud-elev-header"><span>Elevation Profile</span><span style="color:#64748b;">Loading terrain data...</span></div>`;
       box.style.display = 'flex';
       renderFloatingGradientBox(null);
 
@@ -5818,7 +6071,7 @@
 
                 <div style="padding: 0 16px 16px;">
                   <button type="button" class="cat-more-info-btn" onclick="openCatalogPreviewModal('${r.id}')">
-                    🗺️ More Info &amp; Route Preview
+                    More Info &amp; Route Preview
                   </button>
                   ${alreadyInAtlas ? `
                     <button class="open-detail-btn" style="width:100%; background:#16a34a;" onclick="selectSpotlightRace('${alreadyInAtlas.id}')">
@@ -5855,18 +6108,18 @@
       const modal = document.getElementById('catalog-preview-modal');
       const monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
       document.getElementById('cat-prev-continent').textContent = r.continent || 'World';
-      document.getElementById('cat-prev-month').textContent = `📅 ${monthNames[r.month] || 'Annual'}`;
+      document.getElementById('cat-prev-month').textContent = monthNames[r.month] || 'Annual';
       document.getElementById('cat-prev-title').textContent = r.name;
-      document.getElementById('cat-prev-location').textContent = `📍 ${r.location}`;
+      document.getElementById('cat-prev-location').textContent = r.location || '';
       document.getElementById('cat-prev-desc').textContent = r.desc || '';
 
       const diffMap = { snadna: 'Easy', stredni: 'Moderate', tezka: 'Hard' };
       document.getElementById('cat-prev-pills').innerHTML = `
-        <span class="card-stat-pill">📏 ${r.distance}</span>
-        <span class="card-stat-pill">⛰️ ${r.elevation}</span>
-        <span class="card-stat-pill" style="text-transform:capitalize;">🏃 ${r.surface || 'road'}</span>
-        ${r.difficulty ? `<span class="card-stat-pill">🔥 ${diffMap[r.difficulty] || r.difficulty}</span>` : ''}
-        <span class="card-stat-pill">💰 ${r.cost || '€€'}</span>
+        <span class="card-stat-pill">${r.distance}</span>
+        <span class="card-stat-pill">${r.elevation}</span>
+        <span class="card-stat-pill" style="text-transform:capitalize;">${r.surface || 'road'}</span>
+        ${r.difficulty ? `<span class="card-stat-pill">${diffMap[r.difficulty] || r.difficulty}</span>` : ''}
+        <span class="card-stat-pill">${r.cost || '€€'}</span>
       `;
 
       const alreadyInAtlas = findMatchingRaceInAtlas(r);
@@ -5902,7 +6155,7 @@
       setTimeout(async () => {
         if (!catalogPreviewMap) {
           catalogPreviewMap = L.map('catalog-preview-map', { zoomControl: true, attributionControl: false });
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18 }).addTo(catalogPreviewMap);
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18 }).addTo(catalogPreviewMap);
         }
         catalogPreviewMap.invalidateSize();
         if (catalogPreviewLayer) {
@@ -5924,7 +6177,7 @@
 
           // Load & render smooth elevation + gradient breakdown
           elevCard.style.display = 'flex';
-          elevCard.innerHTML = `<div class="hud-elev-header"><span>⛰️ Official Course Elevation &amp; Gradient</span><span style="color:#94a3b8;">Loading...</span></div>`;
+          elevCard.innerHTML = `<div class="hud-elev-header"><span>Official Course Elevation &amp; Gradient</span><span style="color:#94a3b8;">Loading...</span></div>`;
           try {
             const prof = await fetchElevationProfileForCoords(catTrack);
             if (!prof || !prof.elevations || prof.elevations.length < 3) {
@@ -5941,11 +6194,11 @@
             ]);
             const dLine = buildSmoothSvgPath(xy);
             const dFill = `${dLine} L ${w} ${h} L 0 ${h} Z`;
-            const gStats = computeRouteGradientStats(prof.fullDistances || prof.distances, prof.fullElevations || prof.elevations, 20, 2);
+            const gStats = computeDetailedCourseAnalysis(prof.fullDistances || prof.distances, prof.fullElevations || prof.elevations);
 
             elevCard.innerHTML = `
               <div class="hud-elev-header">
-                <span>⛰️ Official Course Elevation Profile</span>
+                <span>Official Course Elevation Profile</span>
                 <span style="color:#38bdf8;">Min ${Math.round(minE)} m / Max ${Math.round(maxE)} m</span>
               </div>
               <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
@@ -5958,22 +6211,7 @@
                 <path d="${dFill}" fill="url(#catPrevGrad)" />
                 <path d="${dLine}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              ${gStats ? `
-                <div class="cat-prev-grad-pills">
-                  <div class="cat-prev-grad-pill">
-                    <span class="lbl">⛰️ Climb &gt; 20%</span>
-                    <span class="val" style="color:#f87171;">${gStats.steepClimbKm.toFixed(1)} km</span>
-                  </div>
-                  <div class="cat-prev-grad-pill">
-                    <span class="lbl">⛷️ Descent &gt; 20%</span>
-                    <span class="val" style="color:#fb923c;">${gStats.steepDescentKm.toFixed(1)} km</span>
-                  </div>
-                  <div class="cat-prev-grad-pill">
-                    <span class="lbl">🛣️ Flat (-2% to +2%)</span>
-                    <span class="val" style="color:#38bdf8;">${gStats.flatPct}%</span>
-                  </div>
-                </div>
-              ` : ''}
+              ${gStats ? `<div style="margin-top:6px; display:flex; flex-direction:column; gap:10px;">${buildCourseAnalysisMarkup(gStats, { showHeaderToggle: false, expandBuckets: true })}</div>` : ''}
             `;
           } catch (e) {
             elevCard.style.display = 'none';
