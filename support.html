@@ -2,82 +2,527 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Help Center & Contact — Running Atlas</title>
+  <title>Support &amp; Ideas — Running Atlas</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Favicon (matches Running Atlas app) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M32 8 L8 54 L20 54 L32 28 L44 54 L56 54 Z' fill='%23007aff'/%3E%3Cpath d='M4 36 Q18 26 32 33 T60 30' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M6 44 Q19 35 32 41 T58 38' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Supabase JS Client v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html, body { height: 100%; width: 100%; overflow: hidden; background: #0f172a; color: #0f172a; }
-    #app-layout { display: flex; flex-direction: column; width: 100vw; height: 100vh; overflow: hidden; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: #f8f9fb;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell Layout (1:1 with app.html, about.html & settings.html) */
+    #app-layout {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
     #top-bar {
-      height: 54px; background: #0f172a; border-bottom: 1px solid #1e293b;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 18px; z-index: 2000; flex-shrink: 0;
+      height: 54px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 2000;
+      flex-shrink: 0;
+      position: relative;
     }
-    #main-body { display: flex; flex: 1; position: relative; overflow: hidden; }
 
-    #left-rail {
-      width: 56px; background: #1e293b; border-right: 1px solid #334155;
-      display: flex; flex-direction: column; gap: 6px; padding: 12px 6px;
-      transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow: hidden; white-space: nowrap; z-index: 1500; flex-shrink: 0;
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    #left-rail:hover { width: 205px; box-shadow: 6px 0 24px rgba(0, 0, 0, 0.35); }
+
+    .top-action-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .top-action-btn:hover {
+      background: #0f172a;
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .top-action-btn.primary {
+      background: #007aff;
+      border-color: #007aff;
+      color: #ffffff;
+    }
+
+    .top-action-btn.primary:hover {
+      background: #0062cc;
+      border-color: #0062cc;
+      color: #ffffff;
+    }
+
+    /* Workspace */
+    #main-body {
+      display: flex;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Left Rail */
+    #left-rail {
+      width: 56px;
+      background: #1e293b;
+      border-right: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 12px 6px;
+      transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 1500;
+      flex-shrink: 0;
+    }
+
+    #left-rail:hover {
+      width: 215px;
+      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.35);
+    }
 
     .rail-btn {
-      display: flex; align-items: center; gap: 14px; padding: 10px 12px;
-      border-radius: 8px; color: #94a3b8; cursor: pointer; border: none;
-      background: transparent; font-size: 0.82rem; font-weight: 700; transition: all 0.15s;
-      text-decoration: none; width: 100%; text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #94a3b8;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s;
+      text-decoration: none;
+      width: 100%;
+      text-align: left;
     }
-    .rail-btn:hover, .rail-btn.active { background: #0f172a; color: #38bdf8; }
-    .rail-btn .rail-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    #left-rail .rail-btn span:not(.rail-icon) { opacity: 0; pointer-events: none; transition: opacity 0.18s ease; }
-    #left-rail:hover .rail-btn span:not(.rail-icon) { opacity: 1; pointer-events: auto; }
-    .rail-spacer { flex: 1; min-height: 20px; }
 
-    .view-content-pane { flex: 1; height: 100%; overflow-y: auto; background: #f8f9fb; padding: 36px 24px; }
-    .inner-page-card { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
-    .inner-section {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 26px;
-      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    .rail-btn:hover,
+    .rail-btn.active {
+      background: #0f172a;
+      color: #38bdf8;
     }
-    .inner-section h3 { font-size: 1.18rem; font-weight: 800; color: #0f172a; }
-    .inner-section p { font-size: 0.88rem; color: #64748b; line-height: 1.6; }
 
-    /* FAQ accordion styling */
-    .faq-block { display: flex; flex-direction: column; gap: 10px; }
+    .rail-btn .rail-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #left-rail .rail-btn span:not(.rail-icon) {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    #left-rail:hover .rail-btn span:not(.rail-icon) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .rail-spacer {
+      flex: 1;
+      min-height: 12px;
+    }
+
+    .rail-divider {
+      height: 1px;
+      background: #334155;
+      margin: 4px 4px;
+    }
+
+    /* Full-Page View Pane */
+    #full-page-view {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto;
+      background: #f8f9fb;
+      padding: 36px 28px 64px;
+    }
+
+    .page-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Page Header */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 4px;
+    }
+
+    .page-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+
+    .page-header p {
+      font-size: 0.92rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .back-pill-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .back-pill-btn:hover {
+      border-color: #007aff;
+      color: #007aff;
+      background: #f0f9ff;
+    }
+
+    /* Content Card */
+    .support-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 26px 30px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .support-card-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+    }
+
+    .support-card-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-accent-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #007aff;
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.13);
+      flex-shrink: 0;
+    }
+
+    .support-card-header p {
+      font-size: 0.84rem;
+      color: #64748b;
+    }
+
+    /* Topic Chips */
+    .chips-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 7px 13px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .chip-btn.active {
+      background: #007aff;
+      border-color: #007aff;
+      color: #ffffff;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field-input, .field-textarea {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      color: #0f172a;
+      font-size: 0.88rem;
+      outline: none;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+
+    .field-textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: #007aff;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #007aff;
+      border: 1px solid #007aff;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: #0062cc;
+      border-color: #0062cc;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .faq-item {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: hidden;
     }
-    .faq-item strong { color: #0f172a; font-size: 0.95rem; font-weight: 800; display: block; margin-bottom: 6px; }
-    .faq-item p { color: #475569; font-size: 0.86rem; line-height: 1.55; margin: 0; }
 
-    .form-group-label { font-size: 0.74rem; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px; display: block; }
-    .inner-input-field {
-      width: 100%; padding: 11px 14px; background: #f8fafc; border: 1px solid #cbd5e1;
-      border-radius: 8px; color: #0f172a; font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    .faq-item summary {
+      list-style: none;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .inner-input-field:focus { border-color: #007aff; background: #ffffff; box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15); }
-    .open-detail-btn {
-      background: #007aff; color: #fff; border: none; padding: 12px 18px; border-radius: 8px;
-      font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex; justify-content: center;
-    }
-    .open-detail-btn:hover { background: #0062cc; }
 
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 1px solid #cbd5e1;
-      color: #0f172a; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; text-decoration: none; font-weight: 700;
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #007aff;
+      flex-shrink: 0;
     }
-    .back-btn:hover { background: #f8fafc; }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item[open] {
+      background: #ffffff;
+      border-color: #bfdbfe;
+    }
+
+    .faq-answer {
+      padding: 0 16px 15px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      top: 66px;
+      right: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-toast {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-left: 4px solid #38bdf8;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      #left-rail {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100% !important;
+        height: 56px;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        border-right: none;
+        border-top: 1px solid #334155;
+        z-index: 3000;
+        padding: 4px 6px;
+        overflow-x: auto;
+      }
+
+      #left-rail:hover {
+        width: 100% !important;
+        box-shadow: none;
+      }
+
+      #left-rail .rail-btn {
+        width: auto;
+        justify-content: center;
+        padding: 8px 10px;
+      }
+
+      #left-rail .rail-btn span:not(.rail-icon),
+      .rail-spacer,
+      .rail-divider {
+        display: none;
+      }
+
+      #full-page-view {
+        padding: 22px 16px 86px;
+      }
+
+      .support-card {
+        padding: 20px 18px;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <div id="toast-container"></div>
+
   <div id="app-layout">
+
+    <!-- TOP BAR -->
     <header id="top-bar">
-      <a href="index.html" style="display: inline-flex; align-items: center; text-decoration: none;">
+      <a href="app.html" style="display: inline-flex; align-items: center; text-decoration: none; padding: 2px 0;" title="Back to Race Atlas">
         <svg width="128" height="38" viewBox="0 0 380 115" fill="none" xmlns="http://www.w3.org/2000/svg">
           <text x="8" y="22" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" letter-spacing="8">RUNNING</text>
           <g transform="translate(6, 36)">
@@ -86,16 +531,23 @@
             <path d="M -4 42 Q 14 31 32 39 T 68 36" stroke="#5ac8fa" stroke-width="3" stroke-linecap="round" fill="none"/>
           </g>
           <text x="77" y="86" fill="#007aff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="62" font-weight="900" letter-spacing="2">TLAS</text>
+          <path d="M 6 102 L 205 102 L 216 95 L 225 106 L 235 89 L 246 102 L 368 102" stroke="#007aff" stroke-width="2.2" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="102" r="4" fill="#34c759"/>
+          <circle cx="368" cy="102" r="4" fill="#ff3b30"/>
         </svg>
       </a>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <a class="back-btn" href="app.html">← Back to Map</a>
+
+      <div class="top-bar-right">
+        <a href="app.html" class="top-action-btn primary">← Back to Atlas</a>
       </div>
     </header>
 
+    <!-- MAIN BODY WITH LEFT RAIL -->
     <div id="main-body">
-<nav id="left-rail">
-        <a class="rail-btn" href="app.html?view=races">
+
+      <!-- LEFT NAVIGATION RAIL -->
+      <nav id="left-rail" aria-label="Main navigation">
+        <a class="rail-btn" href="app.html?view=races" title="Race Atlas">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line>
@@ -105,7 +557,7 @@
           <span>Race Atlas</span>
         </a>
 
-        <a class="rail-btn" href="app.html?view=memorable">
+        <a class="rail-btn" href="app.html?view=memorable" title="Memorable Runs">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="13" cy="4" r="1.2" fill="currentColor"></circle>
@@ -115,7 +567,7 @@
           <span>Memorable Runs</span>
         </a>
 
-        <a class="rail-btn" href="app.html?view=timeline">
+        <a class="rail-btn" href="app.html?view=timeline" title="Season Timeline">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -127,7 +579,7 @@
           <span>Season Timeline</span>
         </a>
 
-        <a class="rail-btn" href="app.html?view=bests">
+        <a class="rail-btn" href="app.html?view=bests" title="Personal Bests">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
@@ -141,16 +593,18 @@
           <span>Personal Bests</span>
         </a>
 
-        <a class="rail-btn" href="app.html?view=stats">
+        <a class="rail-btn" href="app.html?view=stats" title="Milestones & Stats">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
             </svg>
           </span>
-          <span>Milestones & Stats</span>
+          <span>Milestones &amp; Stats</span>
         </a>
 
-        <a class="rail-btn" href="app.html?view=catalog">
+        <a class="rail-btn" href="app.html?view=catalog" title="Explore Catalog">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
@@ -160,10 +614,22 @@
           <span>Explore Catalog</span>
         </a>
 
-        <div class="rail-spacer"></div>
-        <div style="height: 1px; background: #334155; margin: 4px 4px;"></div>
+        <a class="rail-btn" href="app.html?view=friends" title="Friends">
+          <span class="rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <span>Friends</span>
+        </a>
 
-        <a class="rail-btn" href="settings.html">
+        <div class="rail-spacer"></div>
+        <div class="rail-divider"></div>
+
+        <a class="rail-btn" href="settings.html" title="Settings">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"></circle>
@@ -173,7 +639,7 @@
           <span>Settings</span>
         </a>
 
-        <a class="rail-btn" href="about.html">
+        <a class="rail-btn" href="about.html" title="About Us">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>
@@ -182,129 +648,208 @@
           <span>About Us</span>
         </a>
 
-        <a class="rail-btn" href="support.html">
+        <a class="rail-btn active" href="support.html" aria-current="page" title="Support & Ideas">
           <span class="rail-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle>
               <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line>
             </svg>
           </span>
-          <span>Support & Ideas</span>
+          <span>Support &amp; Ideas</span>
         </a>
       </nav>
 
-      <div class="view-content-pane">
-        <div class="inner-page-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:14px;">
-            <a class="back-btn" href="app.html">← Back to Map</a>
-            <h2 style="font-size:1.4rem; font-weight:800; color:#0f172a;">Help Center & Contact</h2>
-          </div>
+      <!-- CONTENT PANE -->
+      <main id="full-page-view">
+        <div class="page-container">
 
-          <!-- FAQ SECTION -->
-          <div class="inner-section">
-            <h3>Frequently Asked Questions & Guides</h3>
-
-            <div class="faq-block">
-              <div class="faq-item">
-                <strong>How do I import .GPX tracks from Garmin Connect?</strong>
-                <p>Log in to your account at <em>connect.garmin.com</em> on a browser &bull; Open the running activity &bull; Click the small gear icon in the top right corner &bull; Select <em>"Export to GPX"</em> &bull; Simply drag and drop that file into the Atlas modal.</p>
-              </div>
-
-              <div class="faq-item">
-                <strong>How do I export runs from Strava?</strong>
-                <p>On <em>strava.com</em>, open your race activity &bull; In the left sidebar, click the three dots (…) button &bull; Click <em>"Export GPX"</em> to download your exact satellite track.</p>
-              </div>
-
-              <div class="faq-item">
-                <strong>What is the Home Base used for?</strong>
-                <p>Your Home Base centers the world map automatically upon opening and calculates straight-line or travel logistics to all upcoming and dream bucket-list events.</p>
-              </div>
-
-              <div class="faq-item">
-                <strong>Is my athletic data private?</strong>
-                <p>Yes. Your running activities, GPS paths, and notes belong strictly to you. No tracking algorithms, no ad targeting, and no sharing with third-party data brokers.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- DIRECT SUPPORT FORM -->
-          <div class="inner-section">
+          <div class="page-header">
             <div>
-              <h3>Send a Message or Report an Issue</h3>
-              <p>Experiencing a bug or need help with a GPX file? Send a ticket directly to the creator.</p>
+              <h1>Support &amp; Ideas</h1>
+              <p>Suggest a race for the global catalog, share a feature idea, or report a bug.</p>
             </div>
-
-            <div>
-              <label class="form-group-label">Inquiry Category</label>
-              <select id="feed-cat" class="inner-input-field">
-                <option value="bug">🐛 Bug Report / GPX Track Issue</option>
-                <option value="account">👤 Account & Login Help</option>
-                <option value="race_request">🏁 Suggest a Race for Global Catalog</option>
-                <option value="feature">💡 Feature Improvement</option>
-                <option value="other">💬 General Inquiry</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="form-group-label">Message Details</label>
-              <textarea id="feed-msg" class="inner-input-field" placeholder="Describe the issue, mention your browser or device, or provide details about the race..." style="height:120px;"></textarea>
-            </div>
-
-            <button id="btn-submit-feed" class="open-detail-btn" onclick="submitFeedbackForm()">
-              Send Support Message ✉️
-            </button>
+            <a href="app.html" class="back-pill-btn">← Back to Interactive Map</a>
           </div>
 
-          <!-- DIRECT EMAIL -->
-          <div class="inner-section" style="background:#f8fafc; border-style:dashed;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <strong style="color:#0f172a; display:block; margin-bottom:2px;">Prefer email?</strong>
-                <span style="font-size:0.84rem; color:#64748b;">Direct support address: <a href="mailto:support@runningatlas.app" style="color:#007aff; text-decoration:none; font-weight:700;">support@runningatlas.app</a></span>
+          <!-- FEEDBACK / RACE REQUEST FORM -->
+          <section class="support-card">
+            <div class="support-card-header">
+              <h2><span class="section-accent-dot"></span>Send Feedback or Request a Race</h2>
+              <p>Running Atlas is built by a runner, for runners — every suggestion helps shape what comes next.</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Topic</label>
+              <div class="chips-group" id="topic-chips">
+                <button type="button" class="chip-btn active" data-topic="Feature Idea" onclick="selectTopic(this)">💡 Feature Idea</button>
+                <button type="button" class="chip-btn" data-topic="Catalog Race Request" onclick="selectTopic(this)">🏁 Request Catalog Race</button>
+                <button type="button" class="chip-btn" data-topic="Bug Report" onclick="selectTopic(this)">🐛 Report a Bug</button>
+                <button type="button" class="chip-btn" data-topic="General Question" onclick="selectTopic(this)">💬 Question</button>
               </div>
-              <span style="font-size:0.75rem; color:#64748b;">Response within 24–48 hours</span>
             </div>
-          </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-subject">Subject</label>
+              <input id="input-subject" class="field-input" type="text" placeholder="e.g. Add Transvulcania to the Global Catalog">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-message">Details</label>
+              <textarea id="input-message" class="field-textarea" placeholder="Tell me what you have in mind — race name, location, link, or steps to reproduce a bug..."></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="btn-send-feedback" class="btn-primary" onclick="submitFeedback()">✉️ Send Message</button>
+              <button type="button" class="btn-secondary" onclick="copyFeedbackText()">📋 Copy Message</button>
+            </div>
+          </section>
+
+          <!-- FAQ -->
+          <section class="support-card">
+            <div class="support-card-header">
+              <h2><span class="section-accent-dot"></span>Frequently Asked Questions</h2>
+              <p>Quick answers on GPX files, photo framing, friends, and backups.</p>
+            </div>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>How do I upload a GPX route from Garmin, Apple Watch, or Strava?</summary>
+                <div class="faq-answer">
+                  Export your activity as a <strong>.GPX</strong> file from Garmin Connect, Strava, or Komoot, then click <strong>➕ Add to Atlas</strong> (or <strong>Edit</strong> on an existing race) and drop the file into the GPX upload area. Distance, elevation gain, date, and the interactive elevation &amp; gradient profile are extracted automatically.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Can I adjust how my race cover photo is cropped?</summary>
+                <div class="faq-answer">
+                  Yes! In the <strong>Story &amp; Photos</strong> step when adding or editing an activity, attach your photos and drag the cover preview image up or down (or use the Top / Center / Bottom presets) to frame it exactly how you want. Clicking the photo on the race detail still opens the full uncropped image.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>Who can see my Running Atlas?</summary>
+                <div class="faq-answer">
+                  By default, nobody who finds your username in <strong>Friends</strong> search can open your map until you accept their friend request. Once accepted, you can both passively explore each other's maps. If you want to share your map with someone outside the app, copy your unique <strong>Private Share Link</strong> from Settings or the Friends tab — anyone with that direct link can view your map read-only, and you can reset the link anytime.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>What is the difference between Race Atlas and Memorable Runs?</summary>
+                <div class="faq-answer">
+                  <strong>Race Atlas</strong> is for official races (Completed, Planned, and Bucket List) with finish times, placements, and goals. <strong>Memorable Runs</strong> is your personal journal for unforgettable non-race runs — alpine ridge crossings, vacation explorations, or sunrise trails worth remembering.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>How do I back up my data?</summary>
+                <div class="faq-answer">
+                  Open <strong>Settings → Account &amp; Data</strong> (or the Profile menu in the top-right corner) and click <strong>Export JSON</strong> to download a full backup of all your races and notes anytime.
+                </div>
+              </details>
+            </div>
+          </section>
 
         </div>
-      </div>
+      </main>
+
     </div>
   </div>
 
   <script>
+    // Update this with your preferred support email address
+    const SUPPORT_EMAIL = "hello@runningatlas.app";
+
     const SUPABASE_URL = "https://rqnozgpntgauldvpvswd.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxbm96Z3BudGdhdWxkdnB2c3dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1MTA0MzUsImV4cCI6MjEwODA4NjQzNX0.TfmHE3zkVgVjupOFLA8_egRGwmVx5BDljHggk3H1ohc";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    async function submitFeedbackForm() {
-      const msg = document.getElementById('feed-msg').value.trim();
-      if (!msg) { alert('Please enter your message.'); return; }
+    let selectedTopic = "Feature Idea";
+    let currentUser = null;
 
-      const cat = document.getElementById('feed-cat').value;
-      const btn = document.getElementById('btn-submit-feed');
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
+    function showToast(message, icon = '✨') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'app-toast';
+      el.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
 
-      const { data: { user } } = await supabaseClient.auth.getUser();
+    function selectTopic(btn) {
+      selectedTopic = btn.dataset.topic;
+      document.querySelectorAll('#topic-chips .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
 
+    async function initSupport() {
       try {
-        const { error } = await supabaseClient.from('feedback').insert([{
-          user_id: user ? user.id : null,
-          category: cat,
-          message: msg,
-          user_email: user ? user.email : 'guest'
-        }]);
+        const { data } = await supabaseClient.auth.getSession();
+        currentUser = data?.session?.user || null;
+      } catch (e) {}
+    }
 
-        if (error) throw error;
-        alert('Thank you! Your ticket was submitted.');
-        document.getElementById('feed-msg').value = '';
+    async function submitFeedback() {
+      const subject = document.getElementById('input-subject').value.trim();
+      const message = document.getElementById('input-message').value.trim();
+      if (!subject || !message) {
+        showToast('Please fill in both subject and details.', '⚠️');
+        return;
+      }
+
+      const btn = document.getElementById('btn-send-feedback');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      // Attempt direct Supabase save if a 'feedback' table exists; otherwise fall back to mailto
+      try {
+        const { error } = await supabaseClient.from('feedback').insert({
+          user_id: currentUser ? currentUser.id : null,
+          user_email: currentUser ? currentUser.email : null,
+          topic: selectedTopic,
+          subject,
+          message
+        });
+        if (!error) {
+          document.getElementById('input-subject').value = '';
+          document.getElementById('input-message').value = '';
+          showToast('Thanks! Your message has been saved.', '🙌');
+          btn.disabled = false;
+          btn.textContent = '✉️ Send Message';
+          return;
+        }
+      } catch (e) {}
+
+      // Fallback: open pre-filled email draft
+      const fullSubject = `[Running Atlas • ${selectedTopic}] ${subject}`;
+      const fullBody = `${message}\n\n---\nTopic: ${selectedTopic}${currentUser?.email ? '\nUser: ' + currentUser.email : ''}`;
+      window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
+      showToast('Opening your email app with the message pre-filled.', '✉️');
+      btn.disabled = false;
+      btn.textContent = '✉️ Send Message';
+    }
+
+    async function copyFeedbackText() {
+      const subject = document.getElementById('input-subject').value.trim();
+      const message = document.getElementById('input-message').value.trim();
+      if (!subject && !message) {
+        showToast('Write your message first.', '⚠️');
+        return;
+      }
+      const text = `[${selectedTopic}] ${subject}\n\n${message}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Message copied to clipboard!', '📋');
       } catch (e) {
-        alert('Thank you! Your inquiry was recorded.');
-      } finally {
-        btn.textContent = 'Send Support Message ✉️';
-        btn.disabled = false;
+        prompt('Copy message:', text);
       }
     }
+
+    initSupport();
   </script>
+
 </body>
 </html>
