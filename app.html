@@ -1152,6 +1152,21 @@
       cursor: pointer; transition: all 0.15s ease;
     }
     .ca-toggle-btn:hover { background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #38bdf8; }
+    .ca-ascent-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .ca-ascent-card {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .ca-ascent-card.up { border-top: 2px solid #4ade80; }
+    .ca-ascent-card.down { border-top: 2px solid #fb923c; }
+    .ca-ascent-lbl {
+      font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #94a3b8;
+    }
+    .ca-ascent-val {
+      font-size: 1.48rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums;
+    }
     .ca-extremes-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
@@ -1237,13 +1252,27 @@
       background: #f8f9fb;
     }
     .cat-prev-map-wrap {
-      position: relative; width: 100%; height: 290px; border-radius: 14px; overflow: hidden;
+      position: relative; width: 100%; height: 375px; min-height: 340px; flex-shrink: 0;
+      border-radius: 14px; overflow: hidden;
       border: 1px solid #cbd5e1; background: #cbd5e1;
+    }
+    .cat-prev-elev-toggle {
+      width: 100%; background: transparent; border: none; color: #f8fafc;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; padding: 2px 0; text-align: left;
+    }
+    .cat-prev-elev-toggle:hover .cat-prev-elev-action {
+      border-color: #38bdf8; color: #38bdf8; background: rgba(56,189,248,0.14);
+    }
+    .cat-prev-elev-action {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: #cbd5e1; padding: 4px 10px; border-radius: 7px; font-size: 0.72rem; font-weight: 800;
+      white-space: nowrap; transition: all 0.15s ease;
     }
     #catalog-preview-map { width: 100%; height: 100%; }
     .cat-prev-elev-card {
       background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 12px 16px;
-      display: flex; flex-direction: column; gap: 8px; border: 1px solid #1e293b;
+      display: flex; flex-direction: column; gap: 10px; border: 1px solid #1e293b; flex-shrink: 0;
     }
     .cat-prev-grad-pills {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
@@ -1297,7 +1326,7 @@
     }
     @media (max-width: 768px) {
       #hud-gradient-box { top: 92px; left: 10px; width: calc(100% - 20px); max-width: 310px; max-height: 44vh; }
-      .cat-prev-map-wrap { height: 220px; }
+      .cat-prev-map-wrap { height: 260px; min-height: 240px; }
       .cat-prev-grad-pills { grid-template-columns: 1fr; }
     }
 
@@ -4789,6 +4818,7 @@
     let courseAnalysisPanelCollapsed = false;
     let courseBreakdownExpanded = false;
     let lastCourseAnalysisProfile = null;
+    let lastCourseAnalysisTotals = null;
 
     function computeDetailedCourseAnalysis(distancesKm, elevationsM) {
       if (!Array.isArray(distancesKm) || !Array.isArray(elevationsM) || distancesKm.length < 3) return null;
@@ -4909,8 +4939,16 @@
         ...downhillBuckets.map(b => b.km)
       );
 
+      let totalAscent = 0, totalDescent = 0;
+      for (let i = 1; i < elevationsM.length; i++) {
+        const diff = elevationsM[i] - elevationsM[i - 1];
+        if (diff > 0) totalAscent += diff;
+        else totalDescent += -diff;
+      }
+
       return {
-        totalKm, upKm, flatKm, downKm, upPct, flatPct, downPct,
+        totalKm, totalAscent, totalDescent,
+        upKm, flatKm, downKm, upPct, flatPct, downPct,
         longestClimb, longestDescent, steepestClimb, steepestDescent,
         uphillBuckets, downhillBuckets, maxBucketKm
       };
@@ -4923,12 +4961,14 @@
       return `<svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><polygon points="0,1 0,9 14,9" fill="#34d399"/></svg>`;
     }
 
-    function buildCourseAnalysisMarkup(stats, { showHeaderToggle = true, expandBuckets = false } = {}) {
+    function buildCourseAnalysisMarkup(stats, { showHeaderToggle = true, expandBuckets = false, ascentOverride = null, descentOverride = null } = {}) {
       const fmtKm = v => (v < 10 ? v.toFixed(1) : v.toFixed(1)) + ' km';
       const lc = stats.longestClimb;
       const ld = stats.longestDescent;
       const sc = stats.steepestClimb;
       const sd = stats.steepestDescent;
+      const dispAscent = (typeof ascentOverride === 'number' && !isNaN(ascentOverride)) ? Math.round(ascentOverride) : Math.round(stats.totalAscent || 0);
+      const dispDescent = (typeof descentOverride === 'number' && !isNaN(descentOverride)) ? Math.round(descentOverride) : Math.round(stats.totalDescent || 0);
 
       const renderBucketRows = (buckets, isUp) => {
         if (!buckets || buckets.length === 0) {
@@ -4966,11 +5006,23 @@
       return `
         ${showHeaderToggle ? `
           <div class="ca-topbar">
-            <span class="ca-section-label">Extremes &amp; Gradient</span>
+            <span class="ca-section-label">Course Analysis</span>
             <button type="button" class="ca-toggle-btn" onclick="toggleCourseAnalysisPanel()">Hide</button>
           </div>
-        ` : `<div class="ca-section-label">Extremes</div>`}
+        ` : ''}
 
+        <div class="ca-ascent-grid">
+          <div class="ca-ascent-card up">
+            <span class="ca-ascent-lbl">Ascent</span>
+            <span class="ca-ascent-val" style="color:#4ade80;">+${dispAscent.toLocaleString()} m</span>
+          </div>
+          <div class="ca-ascent-card down">
+            <span class="ca-ascent-lbl">Descent</span>
+            <span class="ca-ascent-val" style="color:#fb923c;">-${dispDescent.toLocaleString()} m</span>
+          </div>
+        </div>
+
+        <div class="ca-section-label" style="margin-bottom:-6px;">Extremes</div>
         <div class="ca-extremes-grid">
           <div class="ca-extreme-card">
             <div class="ca-extreme-head">${buildSlopeIconSvg('up')}<span>Longest Climb</span></div>
@@ -5024,18 +5076,19 @@
 
     function toggleCourseAnalysisPanel() {
       courseAnalysisPanelCollapsed = !courseAnalysisPanelCollapsed;
-      renderFloatingGradientBox(lastCourseAnalysisProfile);
+      renderFloatingGradientBox(lastCourseAnalysisProfile, lastCourseAnalysisTotals);
     }
 
     function toggleCourseBreakdownBuckets() {
       courseBreakdownExpanded = !courseBreakdownExpanded;
-      renderFloatingGradientBox(lastCourseAnalysisProfile);
+      renderFloatingGradientBox(lastCourseAnalysisProfile, lastCourseAnalysisTotals);
     }
 
-    function renderFloatingGradientBox(profileData) {
+    function renderFloatingGradientBox(profileData, totalsOverride = null) {
       const gradBox = document.getElementById('hud-gradient-box');
       if (!gradBox) return;
       lastCourseAnalysisProfile = profileData || null;
+      lastCourseAnalysisTotals = totalsOverride || null;
       if (!profileData) {
         gradBox.style.display = 'none';
         gradBox.classList.remove('collapsed');
@@ -5063,7 +5116,9 @@
         gradBox.classList.remove('collapsed');
         gradBox.innerHTML = buildCourseAnalysisMarkup(stats, {
           showHeaderToggle: true,
-          expandBuckets: courseBreakdownExpanded
+          expandBuckets: courseBreakdownExpanded,
+          ascentOverride: totalsOverride?.ascent ?? null,
+          descentOverride: totalsOverride?.descent ?? null
         });
       }
       gradBox.style.display = 'flex';
@@ -5139,7 +5194,7 @@
       box.style.display = 'flex';
 
       // Render left floating gradient box whenever GPX elevation data is ready
-      renderFloatingGradientBox(profileData);
+      renderFloatingGradientBox(profileData, { ascent: displayGain, descent: displayLoss });
 
       const wrap = document.getElementById('hud-elev-svg-wrap');
       const readoutEl = document.getElementById('hud-elev-readout');
@@ -6195,23 +6250,41 @@
             const dLine = buildSmoothSvgPath(xy);
             const dFill = `${dLine} L ${w} ${h} L 0 ${h} Z`;
             const gStats = computeDetailedCourseAnalysis(prof.fullDistances || prof.distances, prof.fullElevations || prof.elevations);
+            const rawAscent = gStats ? Math.round(gStats.totalAscent || 0) : 0;
+            const rawDescent = gStats ? Math.round(gStats.totalDescent || 0) : 0;
+            const parsedCatGain = parseMetricNumber(r.elevation);
+            const catAscent = (!isNaN(parsedCatGain) && parsedCatGain > 0) ? Math.round(parsedCatGain) : rawAscent;
+            const netCatDelta = prof.elevations[prof.elevations.length - 1] - prof.elevations[0];
+            const catDescent = (!isNaN(parsedCatGain) && parsedCatGain > 0) ? Math.max(0, Math.round(parsedCatGain - netCatDelta)) : rawDescent;
 
             elevCard.innerHTML = `
-              <div class="hud-elev-header">
-                <span>Official Course Elevation Profile</span>
-                <span style="color:#38bdf8;">Min ${Math.round(minE)} m / Max ${Math.round(maxE)} m</span>
+              <button type="button" class="cat-prev-elev-toggle" onclick="toggleCatalogPreviewElevDetails()">
+                <div style="display:flex; flex-direction:column; gap:3px;">
+                  <span style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; color:#94a3b8;">Elevation &amp; Gradient Analysis</span>
+                  <span style="font-size:0.86rem; font-weight:800; color:#f8fafc; font-variant-numeric:tabular-nums;">
+                    <span style="color:#4ade80;">+${catAscent.toLocaleString()} m</span>
+                    <span style="color:#64748b; margin:0 4px;">/</span>
+                    <span style="color:#fb923c;">-${catDescent.toLocaleString()} m</span>
+                    <span style="color:#64748b; margin:0 6px;">·</span>
+                    <span style="color:#94a3b8; font-weight:600;">Min ${Math.round(minE)} m / Max ${Math.round(maxE)} m</span>
+                  </span>
+                </div>
+                <span id="cat-prev-elev-action" class="cat-prev-elev-action">Show Details ▾</span>
+              </button>
+
+              <div id="cat-prev-elev-details" style="display:none; flex-direction:column; gap:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.09);">
+                <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="catPrevGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.03"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="${dFill}" fill="url(#catPrevGrad)" />
+                  <path d="${dLine}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                ${gStats ? `<div style="display:flex; flex-direction:column; gap:10px;">${buildCourseAnalysisMarkup(gStats, { showHeaderToggle: false, expandBuckets: true, ascentOverride: catAscent, descentOverride: catDescent })}</div>` : ''}
               </div>
-              <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="catPrevGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.03"/>
-                  </linearGradient>
-                </defs>
-                <path d="${dFill}" fill="url(#catPrevGrad)" />
-                <path d="${dLine}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              ${gStats ? `<div style="margin-top:6px; display:flex; flex-direction:column; gap:10px;">${buildCourseAnalysisMarkup(gStats, { showHeaderToggle: false, expandBuckets: true })}</div>` : ''}
             `;
           } catch (e) {
             elevCard.style.display = 'none';
@@ -6223,6 +6296,15 @@
           catalogPreviewMap.setView(r.coords, 11);
         }
       }, 60);
+    }
+
+    function toggleCatalogPreviewElevDetails() {
+      const details = document.getElementById('cat-prev-elev-details');
+      const action = document.getElementById('cat-prev-elev-action');
+      if (!details) return;
+      const isOpen = details.style.display !== 'none';
+      details.style.display = isOpen ? 'none' : 'flex';
+      if (action) action.textContent = isOpen ? 'Show Details ▾' : 'Hide Details ▴';
     }
 
     function closeCatalogPreviewModal() {
