@@ -308,8 +308,8 @@
 
     .author-photo-wrap {
       flex-shrink: 0;
-      width: 175px;
-      height: 210px;
+      width: 210px;
+      height: 255px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid #e2e8f0;
@@ -322,8 +322,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center center;
       display: block;
+      image-rendering: -webkit-optimize-contrast;
     }
 
     .author-photo-fallback {
@@ -516,8 +517,8 @@
       }
 
       .author-photo-wrap {
-        width: 130px;
-        height: 156px;
+        width: 156px;
+        height: 190px;
       }
 
       .signature-handwritten {
@@ -579,6 +580,17 @@
             </svg>
           </span>
           <span>Memorable Runs</span>
+        </a>
+
+        <a class="rail-btn" href="app.html?view=planner" title="Plan Your Run">
+          <span class="rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5" cy="18" r="2.5"></circle>
+              <circle cx="19" cy="6" r="2.5"></circle>
+              <path d="M7.2 16.8 C11 14 9 9.2 13 7.5 C14.8 6.8 15.8 6.5 16.5 6.4"></path>
+            </svg>
+          </span>
+          <span>Plan Your Run</span>
         </a>
 
         <a class="rail-btn" href="app.html?view=timeline" title="Season Timeline">
@@ -706,7 +718,7 @@
               <h2><span class="section-accent-dot"></span>Who am I?</h2>
               <div class="author-layout">
                 <div class="author-photo-wrap" id="author-photo-wrap">
-                  <img src="ondra.jpeg" alt="Ondra — Creator of Running Atlas" onerror="document.getElementById('author-photo-wrap').classList.add('missing')">
+                  <img src="ondra.jpeg?v=2" width="210" height="255" alt="Ondra — Creator of Running Atlas" onerror="document.getElementById('author-photo-wrap').classList.add('missing')">
                   <div class="author-photo-fallback">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="3" y="3" width="18" height="18" rx="3"></rect>
