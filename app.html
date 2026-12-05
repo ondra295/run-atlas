@@ -1594,6 +1594,194 @@
       .cdd-body { padding: 14px; }
     }
 
+
+    /* === V59: PLAN YOUR RUN (EXPEDITION PLANNER) === */
+    .planner-dropzone {
+      background: #ffffff;
+      border: 2px dashed #93c5fd;
+      border-radius: 18px;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .planner-dropzone:hover,
+    .planner-dropzone.dragover {
+      border-color: #007aff;
+      background: #f0f9ff;
+      box-shadow: 0 10px 28px rgba(0, 122, 255, 0.14);
+      transform: translateY(-1px);
+    }
+    .planner-drop-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+    .planner-drop-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #007aff 0%, #0284c7 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 122, 255, 0.28);
+    }
+    .planner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .planner-tile {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s ease;
+    }
+    .planner-tile:hover {
+      border-color: #007aff;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0, 122, 255, 0.15);
+    }
+    .planner-tile-top {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 14px 16px;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .planner-tile-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .planner-tile-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .planner-tile-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .planner-tile-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .planner-tile-kpi {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .planner-tile-kpi small {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+    }
+    .planner-tile-kpi strong {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .planner-tile-notes {
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .planner-tile-footer {
+      padding: 10px 16px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    /* Expedition Detail Modal */
+    #expedition-detail-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(8px);
+      z-index: 4450;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .exp-map-wrap {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      min-height: 270px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    #expedition-preview-map { width: 100%; height: 100%; }
+    .exp-meta-card {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #007aff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 122, 255, 0.08);
+    }
+    @media (max-width: 960px) {
+      .planner-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .planner-grid { grid-template-columns: 1fr; }
+      .planner-dropzone { flex-direction: column; align-items: flex-start; padding: 20px 18px; }
+      .exp-map-wrap { height: 240px; min-height: 220px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1673,6 +1861,17 @@
             </svg>
           </span>
           <span>Memorable Runs</span>
+        </button>
+
+        <button id="rail-planner" class="rail-btn" onclick="switchPageMode('planner')">
+          <span class="rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5" cy="18" r="2.5"></circle>
+              <circle cx="19" cy="6" r="2.5"></circle>
+              <path d="M7.2 16.8 C11 14 9 9.2 13 7.5 C14.8 6.8 15.8 6.5 16.5 6.4"></path>
+            </svg>
+          </span>
+          <span>Plan Your Run</span>
         </button>
 
         <button id="rail-timeline" class="rail-btn" onclick="switchPageMode('timeline')">
@@ -2277,6 +2476,21 @@
     </div>
   </div>
 
+  <!-- 3D. EXPEDITION DETAIL & ROUTE PLANNER MODAL -->
+  <div id="expedition-detail-modal" onclick="if (event.target === this) closeExpeditionModal()">
+    <div class="cdd-dialog">
+      <div class="cdd-header">
+        <div style="min-width:0;">
+          <div id="exp-modal-kicker" style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:#38bdf8; margin-bottom:2px;">Planned Expedition</div>
+          <h2 id="exp-modal-title" style="font-size:1.3rem; font-weight:900; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Planned Route</h2>
+          <div id="exp-modal-subtitle" style="font-size:0.8rem; color:#94a3b8; font-weight:600; margin-top:2px;"></div>
+        </div>
+        <button type="button" onclick="closeExpeditionModal()" style="background:rgba(255,255,255,0.12); border:none; color:#ffffff; width:34px; height:34px; border-radius:9px; font-size:1.25rem; cursor:pointer; flex-shrink:0;" title="Close">&times;</button>
+      </div>
+      <div id="exp-modal-body" class="cdd-body"></div>
+    </div>
+  </div>
+
   <!-- 4. FULLSCREEN PHOTO GALLERY LIGHTBOX -->
   <div id="photo-lightbox" onclick="if (event.target === this) closePhotoLightbox()">
     <button class="lightbox-close-btn" onclick="closePhotoLightbox()" title="Close (Esc)">&times;</button>
@@ -2304,6 +2518,8 @@
     let currentDetailItem = null;
 
     let races = [];
+    let plannedExpeditions = [];
+    let plannerSurfaceFilter = 'all';
     let featuredRacesList = [];
     let zavodniTrasy = {};
     let elevationProfiles = {};
@@ -2421,6 +2637,10 @@
       const cddModal = document.getElementById('course-deepdive-modal');
       if (cddModal && cddModal.style.display === 'flex') {
         renderCourseDeepDiveBody();
+      }
+      const expModal = document.getElementById('expedition-detail-modal');
+      if (expModal && expModal.style.display === 'flex' && activeExpeditionState) {
+        renderExpeditionModalBody();
       }
       if (!silent) {
         showToast(`Units switched to ${normalized === 'mi' ? 'Miles & Feet (mi / ft)' : 'Kilometers & Meters (km / m)'}.`);
@@ -2612,9 +2832,13 @@
 
     let homeMarker = null;
     let hasUserMovedMap = false;
+    let userInteractedInDetail = false;
 
     map.on('dragstart zoomstart', function() {
-      if (!programmaticMoveLock) hasUserMovedMap = true;
+      if (!programmaticMoveLock) {
+        hasUserMovedMap = true;
+        if (currentDetailItem) userInteractedInDetail = true;
+      }
     });
 
     function autoFitInitialMapView() {
@@ -3287,7 +3511,24 @@
             }
           }
         });
-        if (initialView && ['races', 'memorable', 'timeline', 'bests', 'stats', 'catalog'].includes(initialView)) {
+        plannedExpeditions = [
+          {
+            id: "demo-exp-1",
+            name: "Snowdonia Ridge Recce (Demo)",
+            date: "2026-12-01",
+            coords: DEMO_REAL_GPX_ROUTES["demo-1"][0],
+            status: "expedition",
+            statusLabel: "Planned Expedition",
+            surface: "trail",
+            surfaceLabel: "Trail",
+            distance: "80.0 km",
+            elevation: "+3 200 m",
+            notes: "Sample planned mountain expedition. Drop any .GPX file above to analyze and save your own routes."
+          }
+        ];
+        zavodniTrasy["demo-exp-1"] = DEMO_REAL_GPX_ROUTES["demo-1"];
+
+        if (initialView && ['races', 'memorable', 'planner', 'timeline', 'bests', 'stats', 'catalog'].includes(initialView)) {
           switchPageMode(initialView);
         } else {
           renderAll();
@@ -3354,7 +3595,7 @@
           // Instant paint from local cache (if available) while fresh data loads in parallel
           const hadCache = hydrateActivitiesFromCache(currentUser.id);
           if (hadCache) {
-            if (initialView && ['races', 'memorable', 'timeline', 'bests', 'stats', 'catalog', 'friends'].includes(initialView)) {
+            if (initialView && ['races', 'memorable', 'planner', 'timeline', 'bests', 'stats', 'catalog', 'friends'].includes(initialView)) {
               switchPageMode(initialView, { autoCenter: false });
             } else {
               renderAll();
@@ -3381,7 +3622,7 @@
           if (races.length > 0) {
             markTourSeen();
           }
-          if (initialView && ['races', 'memorable', 'timeline', 'bests', 'stats', 'catalog', 'friends'].includes(initialView) && currentMode !== initialView) {
+          if (initialView && ['races', 'memorable', 'planner', 'timeline', 'bests', 'stats', 'catalog', 'friends'].includes(initialView) && currentMode !== initialView) {
             switchPageMode(initialView);
           } else if (!tourAlreadySeen && races.length === 0) {
             setTimeout(() => startContextualTour(), 500);
@@ -3398,6 +3639,8 @@
           document.getElementById('floating-home-btn').style.display = 'none';
           const railFriends = document.getElementById('rail-friends');
           if (railFriends) railFriends.style.display = 'none';
+          const railPlanner = document.getElementById('rail-planner');
+          if (railPlanner) railPlanner.style.display = 'none';
 
           const { data: profRows } = await supabaseClient.rpc('get_shared_profile_by_token', { p_token: sharedToken });
           const profile = Array.isArray(profRows) ? profRows[0] : profRows;
@@ -3499,25 +3742,29 @@
         const raw = localStorage.getItem(getAtlasCacheKey(userId));
         if (!raw) return false;
         const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.races) || parsed.races.length === 0) return false;
-        races = parsed.races;
-        return true;
+        if (!parsed || !Array.isArray(parsed.races)) return false;
+        races = parsed.races.filter(r => r.status !== 'expedition');
+        plannedExpeditions = Array.isArray(parsed.expeditions) ? parsed.expeditions : [];
+        return races.length > 0 || plannedExpeditions.length > 0;
       } catch (e) {
         return false;
       }
     }
 
-    function saveActivitiesToCache(userId, list) {
+    function saveActivitiesToCache(userId, list, expeditionsList = plannedExpeditions) {
       if (!userId || isDemoMode) return;
       try {
-        // Strip oversized inline base64 data URLs before caching so localStorage stays fast and within quota
-        const compact = (list || []).map(r => {
+        const stripHuge = arr => (arr || []).map(r => {
           const isHugeDataUrl = u => typeof u === 'string' && u.startsWith('data:') && u.length > 40000;
           const safeImg = isHugeDataUrl(r.image_url) ? null : r.image_url;
           const safeImgs = Array.isArray(r.images) ? r.images.filter(u => !isHugeDataUrl(u)) : [];
           return { ...r, image_url: safeImg, images: safeImgs };
         });
-        localStorage.setItem(getAtlasCacheKey(userId), JSON.stringify({ ts: Date.now(), races: compact }));
+        localStorage.setItem(getAtlasCacheKey(userId), JSON.stringify({
+          ts: Date.now(),
+          races: stripHuge(list),
+          expeditions: stripHuge(expeditionsList)
+        }));
       } catch (e) {
         // Ignore quota errors silently
       }
@@ -3563,7 +3810,7 @@
         }
         if (error) throw error;
 
-        races = (data || []).map(item => ({
+        const allMapped = (data || []).map(item => ({
           id: item.id,
           name: item.name,
           date: item.date,
@@ -3596,13 +3843,16 @@
           isMemorable: item.is_memorable || (item.status === 'memorable')
         }));
 
+        plannedExpeditions = allMapped.filter(r => r.status === 'expedition');
+        races = allMapped.filter(r => r.status !== 'expedition');
+
         if (usedFullFallback) {
           (data || []).forEach(item => {
             if (item.route_coords) zavodniTrasy[item.id] = item.route_coords;
           });
         }
 
-        saveActivitiesToCache(userId, races);
+        saveActivitiesToCache(userId, races, plannedExpeditions);
       } catch (err) {
         console.error('Data error:', err);
       } finally {
@@ -4925,6 +5175,7 @@
       const content = document.getElementById('content');
       content.innerHTML = '';
 
+      if (currentMode === 'planner') { renderPlanYourRunDashboard(); return; }
       if (currentMode === 'stats') { renderStatsFullDashboard(); return; }
       if (currentMode === 'timeline') { renderTimelineDashboard(); return; }
       if (currentMode === 'bests') { renderPersonalBestsDashboard(); return; }
@@ -5462,14 +5713,91 @@
       `;
     }
 
+    function computeSafeRoutePadding() {
+      const mapEl = document.getElementById('map-wrapper') || document.getElementById('map');
+      const mapRect = mapEl
+        ? mapEl.getBoundingClientRect()
+        : { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight, width: window.innerWidth, height: window.innerHeight };
+
+      let padLeft = 48;
+      let padTop = 54;
+      let padRight = 48;
+      let padBottom = 225;
+
+      // 1. Left floating Course Analysis panel (#hud-gradient-box)
+      const gradBox = document.getElementById('hud-gradient-box');
+      const gradVisible = gradBox && gradBox.style.display !== 'none' && gradBox.offsetWidth > 0;
+      if (gradVisible) {
+        const gRect = gradBox.getBoundingClientRect();
+        if (courseAnalysisPanelCollapsed) {
+          padTop = Math.max(padTop, Math.round(gRect.bottom - mapRect.top) + 20);
+        } else {
+          const rightEdge = Math.round(gRect.right - mapRect.left) + 28;
+          if (mapRect.width - rightEdge - padRight >= 220) {
+            padLeft = Math.max(padLeft, rightEdge);
+          } else {
+            padTop = Math.max(padTop, Math.round(gRect.bottom - mapRect.top) + 20);
+          }
+        }
+      } else if (currentDetailItem && zavodniTrasy[currentDetailItem.id] && !courseAnalysisPanelCollapsed) {
+        // Async elevation fetch in progress -> pre-reserve expected panel width on desktop
+        const predictedLeft = (courseBreakdownExpanded ? 356 : 316) + 14 + 28;
+        if (mapRect.width - predictedLeft - padRight >= 240) {
+          padLeft = Math.max(padLeft, predictedLeft);
+        }
+      }
+
+      // 2. Top-right Course Deep-Dive button (#btn-course-deepdive)
+      const ddBtn = document.getElementById('btn-course-deepdive');
+      const ddVisible = ddBtn && ddBtn.style.display !== 'none' && ddBtn.offsetHeight > 0;
+      if (ddVisible && mapRect.height >= 600) {
+        const dRect = ddBtn.getBoundingClientRect();
+        padTop = Math.max(padTop, Math.round(dRect.bottom - mapRect.top) + 18);
+      }
+
+      // 3. Bottom floating HUD + elevation chart (#floating-hud-panel)
+      const hudEl = document.getElementById('floating-hud-panel');
+      if (hudEl && hudEl.style.display !== 'none' && hudEl.offsetHeight > 0) {
+        const hRect = hudEl.getBoundingClientRect();
+        const measuredBottom = Math.round(mapRect.bottom - hRect.top) + 24;
+        padBottom = Math.max(150, measuredBottom);
+      }
+
+      // Safety clamps so usable map area stays comfortable on smaller viewports
+      padLeft = Math.min(padLeft, Math.max(48, Math.round(mapRect.width * 0.52)));
+      padBottom = Math.min(padBottom, Math.max(120, Math.round(mapRect.height * 0.48)));
+      padTop = Math.min(padTop, Math.max(48, Math.round(mapRect.height * 0.28)));
+
+      return {
+        paddingTopLeft: [padLeft, padTop],
+        paddingBottomRight: [padRight, padBottom]
+      };
+    }
+
+    function fitRouteInSafeViewport({ animate = true, force = false } = {}) {
+      if (!currentDetailItem || !currentRouteLayer || !zavodniTrasy[currentDetailItem.id]) return;
+      if (!force && userInteractedInDetail) return;
+      const { paddingTopLeft, paddingBottomRight } = computeSafeRoutePadding();
+      runProgrammaticMapMove(() => {
+        map.fitBounds(currentRouteLayer.getBounds(), {
+          paddingTopLeft,
+          paddingBottomRight,
+          maxZoom: 13,
+          animate
+        });
+      });
+    }
+
     function toggleCourseAnalysisPanel() {
       courseAnalysisPanelCollapsed = !courseAnalysisPanelCollapsed;
       renderFloatingGradientBox(lastCourseAnalysisProfile, lastCourseAnalysisTotals);
+      setTimeout(() => fitRouteInSafeViewport({ animate: true, force: true }), 60);
     }
 
     function toggleCourseBreakdownBuckets() {
       courseBreakdownExpanded = !courseBreakdownExpanded;
       renderFloatingGradientBox(lastCourseAnalysisProfile, lastCourseAnalysisTotals);
+      setTimeout(() => fitRouteInSafeViewport({ animate: true, force: true }), 220);
     }
 
     function renderFloatingGradientBox(profileData, totalsOverride = null) {
@@ -5516,6 +5844,9 @@
         });
       }
       gradBox.style.display = 'flex';
+      if (currentDetailItem && currentRouteLayer && !userInteractedInDetail) {
+        requestAnimationFrame(() => fitRouteInSafeViewport({ animate: true, force: false }));
+      }
     }
 
 
@@ -5787,7 +6118,14 @@
 
     function setCddTab(tab) {
       cddActiveTab = tab === 'descents' ? 'descents' : 'climbs';
-      renderCourseDeepDiveBody();
+      const cddModal = document.getElementById('course-deepdive-modal');
+      if (cddModal && cddModal.style.display === 'flex') {
+        renderCourseDeepDiveBody();
+      }
+      const expModal = document.getElementById('expedition-detail-modal');
+      if (expModal && expModal.style.display === 'flex' && activeExpeditionState) {
+        renderExpeditionAnalyticsSection();
+      }
     }
 
     function gradeBandColor(avgGrade, isClimb) {
@@ -5804,26 +6142,18 @@
       }
     }
 
-    function renderCourseDeepDiveBody() {
-      const body = document.getElementById('cdd-body');
-      if (!body || !lastCourseAnalysisProfile) return;
+    function renderCourseDeepDiveInto(targetEl, profileData, totalsOverride = null, { prefix = 'cdd', onHoverCoords = null } = {}) {
+      if (!targetEl || !profileData) return null;
 
-      const data = computeCourseDeepDiveData(lastCourseAnalysisProfile, lastCourseAnalysisTotals);
+      const data = computeCourseDeepDiveData(profileData, totalsOverride);
       if (!data) {
-        body.innerHTML = `<div class="cdd-card" style="text-align:center; color:#64748b;">Not enough GPX elevation points to run deep terrain analysis.</div>`;
-        return;
+        targetEl.innerHTML = `<div class="cdd-card" style="text-align:center; color:#64748b;">Not enough GPX elevation points to run deep terrain analysis.</div>`;
+        return null;
       }
 
-      const titleEl = document.getElementById('cdd-title');
-      const subEl = document.getElementById('cdd-subtitle');
-      if (titleEl) titleEl.textContent = currentDetailItem ? currentDetailItem.name : 'Course Deep-Dive';
-      if (subEl) {
-        subEl.textContent = `${fmtDistVal(data.totalKm, 1)} · ${fmtEleVal(data.totalAscentM, { signed: true })} / ${fmtEleVal(data.totalDescentM, { negative: true })}`;
-      }
-
-      // 1. Dark-Stage Gradient-Colored Elevation Profile SVG (Running Atlas HUD aesthetic)
       const pDists = data.profileDistances;
       const pElevs = data.profileElevations;
+      const pCoords = profileData.coords || [];
       const minE = Math.min(...pElevs);
       const maxE = Math.max(...pElevs);
       const padMin = Math.floor((minE - (maxE - minE) * 0.08) / 50) * 50;
@@ -5865,13 +6195,13 @@
       for (let i = 0; i < pDists.length - 1; i++) {
         const dKm = pDists[i + 1] - pDists[i];
         const grade = dKm > 0.002 ? ((pElevs[i + 1] - pElevs[i]) / (dKm * 1000)) * 100 : 0;
-        let fill = 'rgba(148, 163, 184, 0.24)'; // flat cool slate
-        if (grade >= 12) fill = 'rgba(244, 63, 94, 0.72)';      // steep rose
-        else if (grade >= 6) fill = 'rgba(249, 115, 22, 0.56)';  // steady amber-orange
-        else if (grade >= 3) fill = 'rgba(56, 189, 248, 0.36)';  // gentle sky climb
-        else if (grade <= -12) fill = 'rgba(16, 185, 129, 0.68)'; // steep emerald descent
-        else if (grade <= -6) fill = 'rgba(45, 212, 191, 0.46)'; // steady teal descent
-        else if (grade <= -3) fill = 'rgba(52, 211, 153, 0.28)'; // gentle green descent
+        let fill = 'rgba(148, 163, 184, 0.24)';
+        if (grade >= 12) fill = 'rgba(244, 63, 94, 0.72)';
+        else if (grade >= 6) fill = 'rgba(249, 115, 22, 0.56)';
+        else if (grade >= 3) fill = 'rgba(56, 189, 248, 0.36)';
+        else if (grade <= -12) fill = 'rgba(16, 185, 129, 0.68)';
+        else if (grade <= -6) fill = 'rgba(45, 212, 191, 0.46)';
+        else if (grade <= -3) fill = 'rgba(52, 211, 153, 0.28)';
 
         const x1 = linePts[i][0].toFixed(1), y1 = linePts[i][1].toFixed(1);
         const x2 = linePts[i + 1][0].toFixed(1), y2 = linePts[i + 1][1].toFixed(1);
@@ -5880,7 +6210,6 @@
       }
       const topLineD = buildSmoothSvgPath(linePts);
 
-      // 2. Climbs / Descents Tab Content
       const isClimbTab = (cddActiveTab === 'climbs');
       const evData = isClimbTab ? data.climbs : data.descents;
       const evList = evData.list;
@@ -5890,7 +6219,6 @@
         const biggest = evList.length ? evList.reduce((a, b) => b.ele > a.ele ? b : a) : null;
         const steepest = evList.length ? evList.reduce((a, b) => b.avgGrade > a.avgGrade ? b : a) : null;
         const sting = data.theSting;
-
         tabKpiHtml = `
           <div class="cdd-kpi-3">
             <div class="cdd-kpi-box">
@@ -5914,7 +6242,6 @@
         const longest = evList.length ? evList.reduce((a, b) => b.km > a.km ? b : a) : null;
         const steepest = evList.length ? evList.reduce((a, b) => b.avgGrade > a.avgGrade ? b : a) : null;
         const tired = data.onTiredLegs;
-
         tabKpiHtml = `
           <div class="cdd-kpi-3">
             <div class="cdd-kpi-box">
@@ -5989,7 +6316,6 @@
             `;
           }).join('');
 
-      // 3. Atlas Effort Ring + 3 Tiles
       const eff = data.effort;
       const effUnitName = isMiles() ? 'MI-EFFORT' : 'KM-EFFORT';
       const effFlat = kmToDisplay(eff.flatKm);
@@ -6006,7 +6332,6 @@
       const segClimbLen = (effClimbPct / 100) * ringC;
       const segDescLen = (effDescPct / 100) * ringC;
 
-      // 4. Dual-Color Gradient Matrix (Atlas Blue for Uphill, Alpine Emerald for Downhill)
       const m = data.matrix;
       const cellBg = (count, isUp) => {
         if (!count) return '#f1f5f9';
@@ -6037,7 +6362,6 @@
       const upFootLabels = [...m.lenLabels].reverse().map(l => `<th style="padding-top:5px; color:#64748b;">${l}</th>`).join('');
       const downFootLabels = m.lenLabels.map(l => `<th style="padding-top:5px; color:#64748b;">${l}</th>`).join('');
 
-      // 5. Light Extremes & Gradient Breakdown
       const st = data.baseStats;
       const renderLightBuckets = (buckets, isUp) => {
         if (!buckets || !buckets.length) return `<div style="font-size:0.74rem; color:#94a3b8;">No sustained ${isUp ? 'uphill' : 'downhill'} &gt; 3%</div>`;
@@ -6057,21 +6381,20 @@
         }).join('');
       };
 
-      body.innerHTML = `
-        <!-- 1. DARK-STAGE INTERACTIVE TERRAIN PROFILE -->
+      targetEl.innerHTML = `
         <div class="cdd-card dark-stage">
           <div class="cdd-card-title">
             <span>Terrain &amp; Gradient Profile</span>
-            <span id="cdd-profile-readout" style="color:#38bdf8; text-transform:none; font-weight:800; font-size:0.78rem;">Min ${fmtEleVal(minE)} · Max ${fmtEleVal(maxE)}</span>
+            <span id="${prefix}-profile-readout" style="color:#38bdf8; text-transform:none; font-weight:800; font-size:0.78rem;">Min ${fmtEleVal(minE)} · Max ${fmtEleVal(maxE)}</span>
           </div>
-          <div id="cdd-profile-wrap" class="cdd-profile-wrap">
-            <div id="cdd-profile-tooltip" class="cdd-profile-tooltip"></div>
-            <svg id="cdd-profile-svg" width="100%" viewBox="0 0 ${svgW} ${svgH}" style="display:block; overflow:visible;">
+          <div id="${prefix}-profile-wrap" class="cdd-profile-wrap">
+            <div id="${prefix}-profile-tooltip" class="cdd-profile-tooltip"></div>
+            <svg id="${prefix}-profile-svg" width="100%" viewBox="0 0 ${svgW} ${svgH}" style="display:block; overflow:visible;">
               ${gridSvg}
               ${slicesSvg}
               <path d="${topLineD}" fill="none" stroke="#f8fafc" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
-              <line id="cdd-cursor-line" x1="0" y1="${mT}" x2="0" y2="${mT + plotH}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3" style="display:none;"/>
-              <circle id="cdd-cursor-dot" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2" style="display:none;"/>
+              <line id="${prefix}-cursor-line" x1="0" y1="${mT}" x2="0" y2="${mT + plotH}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3" style="display:none;"/>
+              <circle id="${prefix}-cursor-dot" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2" style="display:none;"/>
             </svg>
           </div>
           <div class="cdd-legend-row" style="color:#94a3b8; padding-top:0;">
@@ -6083,7 +6406,6 @@
           </div>
         </div>
 
-        <!-- 2. CLIMBS / DESCENTS EXPLORER -->
         <div class="cdd-card">
           <div class="cdd-tabs-bar">
             <div class="cdd-seg-switch">
@@ -6122,7 +6444,6 @@
           </div>
         </div>
 
-        <!-- 3. ATLAS EFFORT SCORE (RING + TILES) -->
         <div class="cdd-card">
           <div class="cdd-card-title">
             <span>Atlas ${effUnitName} Breakdown</span>
@@ -6171,7 +6492,6 @@
           </div>
         </div>
 
-        <!-- 4. DUAL-COLOR GRADIENT MATRIX + EXTREMES + BREAKDOWN -->
         <div class="cdd-3col-grid">
           <div class="cdd-light-subpanel">
             <div class="cdd-card-title"><span>Gradient Matrix</span></div>
@@ -6238,12 +6558,12 @@
         </div>
       `;
 
-      // Zero-lag distance-interpolated hover on the SVG profile
-      const pSvg = document.getElementById('cdd-profile-svg');
-      const pReadout = document.getElementById('cdd-profile-readout');
-      const pTip = document.getElementById('cdd-profile-tooltip');
-      const cLine = document.getElementById('cdd-cursor-line');
-      const cDot = document.getElementById('cdd-cursor-dot');
+      // Zero-lag distance-interpolated hover
+      const pSvg = document.getElementById(`${prefix}-profile-svg`);
+      const pReadout = document.getElementById(`${prefix}-profile-readout`);
+      const pTip = document.getElementById(`${prefix}-profile-tooltip`);
+      const cLine = document.getElementById(`${prefix}-cursor-line`);
+      const cDot = document.getElementById(`${prefix}-cursor-dot`);
 
       if (pSvg && pReadout && cLine && cDot) {
         const defaultTxt = `Min ${fmtEleVal(minE)} · Max ${fmtEleVal(maxE)}`;
@@ -6255,7 +6575,6 @@
           const ratio = (clampedSvgX - mL) / plotW;
           const targetKm = ratio * data.totalKm;
 
-          // Binary search pDists for targetKm -> exact 1:1 tracking with mouse
           let lo = 0, hi = pDists.length - 1;
           while (lo < hi - 1) {
             const mid = (lo + hi) >> 1;
@@ -6268,7 +6587,6 @@
           const interpEle = pElevs[lo] + (pElevs[hi] - pElevs[lo]) * frac;
           const py = toY(interpEle);
 
-          // Local smoothed grade over a ~200m window around lo
           const gLo = Math.max(0, lo - 1);
           const gHi = Math.min(pDists.length - 1, hi + 1);
           const gDist = pDists[gHi] - pDists[gLo];
@@ -6292,6 +6610,11 @@
             pTip.style.left = `${safeLeft.toFixed(1)}px`;
             pTip.style.display = 'block';
           }
+
+          if (onHoverCoords && pCoords[lo]) {
+            const c0 = pCoords[lo], c1 = pCoords[hi] || c0;
+            onHoverCoords([c0[0] + (c1[0] - c0[0]) * frac, c0[1] + (c1[1] - c0[1]) * frac]);
+          }
         };
 
         pSvg.addEventListener('pointermove', (e) => updateCursor(e.clientX));
@@ -6300,8 +6623,693 @@
           cDot.style.display = 'none';
           if (pTip) pTip.style.display = 'none';
           pReadout.textContent = defaultTxt;
+          if (onHoverCoords) onHoverCoords(null);
         });
       }
+
+      return data;
+    }
+
+    function renderCourseDeepDiveBody() {
+      const body = document.getElementById('cdd-body');
+      if (!body || !lastCourseAnalysisProfile) return;
+      const data = renderCourseDeepDiveInto(body, lastCourseAnalysisProfile, lastCourseAnalysisTotals, { prefix: 'cdd' });
+      const titleEl = document.getElementById('cdd-title');
+      const subEl = document.getElementById('cdd-subtitle');
+      if (titleEl) titleEl.textContent = currentDetailItem ? currentDetailItem.name : 'Course Deep-Dive';
+      if (subEl && data) {
+        subEl.textContent = `${fmtDistVal(data.totalKm, 1)} · ${fmtEleVal(data.totalAscentM, { signed: true })} / ${fmtEleVal(data.totalDescentM, { negative: true })}`;
+      }
+    }
+
+    // === V59: PLAN YOUR RUN (EXPEDITION PLANNER VIEW & MODAL) ===
+    let expeditionPreviewMap = null;
+    let expeditionHoverMarker = null;
+    let activeExpeditionState = null; // { isDraft, id, name, surface, notes, distance, elevation, coords, routeCoords, profile, totals, editMode }
+
+    function renderPlanYourRunDashboard() {
+      const container = document.getElementById('full-page-content');
+      currentDetailItem = null;
+      document.getElementById('floating-hud-panel').style.display = 'none';
+
+      const filtered = plannedExpeditions
+        .filter(e => plannerSurfaceFilter === 'all' || (e.surface || 'trail') === plannerSurfaceFilter)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const computeTileEffortLabel = (exp) => {
+        const d = parseMetricNumber(exp.distance);
+        const e = parseMetricNumber(exp.elevation);
+        if (isNaN(d) || d <= 0) return '—';
+        const eleM = isNaN(e) ? 0 : e;
+        // Approximate loop descent ≈ ascent when only stored elevation gain is known
+        const effKm = d + eleM / 100 + eleM / 200;
+        return `${kmToDisplay(effKm).toFixed(1)} ${isMiles() ? 'mi-eff' : 'km-eff'}`;
+      };
+
+      const tilesHtml = filtered.length === 0
+        ? `
+          <div class="stats-panel-card" style="text-align:center; padding:44px 24px;">
+            <div style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:6px;">No planned expeditions yet</div>
+            <p style="font-size:0.86rem; color:#64748b; max-width:460px; margin:0 auto;">
+              Drop a planned .GPX route into the box above to inspect climbs, descents, gradient matrix, and effort load — then save it here for quick access.
+            </p>
+          </div>
+        `
+        : `
+          <div class="planner-grid">
+            ${filtered.map(exp => {
+              const geo = detectGeoFromCoords(exp.coords, exp.name);
+              const surf = (exp.surface || 'trail').toLowerCase();
+              const surfLbl = exp.surfaceLabel || (surf === 'road' ? 'Road' : (surf === 'mixed' ? 'Mixed' : 'Trail'));
+              const surfColor = surf === 'road' ? '#475569' : (surf === 'mixed' ? '#d97706' : '#0f766e');
+              return `
+                <div class="planner-tile" onclick="openSavedExpedition('${exp.id}')">
+                  <div class="planner-tile-top">
+                    <div class="planner-tile-meta-row">
+                      <span style="display:inline-flex; align-items:center;">${geo.html}</span>
+                      <span class="badge" style="background:${surfColor}; color:#ffffff;">${surfLbl}</span>
+                    </div>
+                    <div class="planner-tile-title" title="${exp.name}">${exp.name}</div>
+                  </div>
+                  <div class="planner-tile-body">
+                    <div class="planner-tile-kpis">
+                      <div class="planner-tile-kpi">
+                        <small>Distance</small>
+                        <strong>${fmtStoredDist(exp.distance)}</strong>
+                      </div>
+                      <div class="planner-tile-kpi">
+                        <small>Ascent</small>
+                        <strong style="color:#007aff;">${fmtStoredEle(exp.elevation)}</strong>
+                      </div>
+                      <div class="planner-tile-kpi">
+                        <small>Effort</small>
+                        <strong style="color:#059669;">${computeTileEffortLabel(exp)}</strong>
+                      </div>
+                    </div>
+                    ${exp.notes ? `<div class="planner-tile-notes">${exp.notes}</div>` : ''}
+                  </div>
+                  <div class="planner-tile-footer">
+                    <span style="font-size:0.76rem; font-weight:800; color:#007aff;">Inspect Route &amp; Profile →</span>
+                    ${!isReadOnlyShared ? `<button type="button" class="action-btn-danger" style="padding:4px 9px; font-size:0.7rem;" onclick="event.stopPropagation(); deleteExpedition('${exp.id}')">Delete</button>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:14px; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h1 style="font-size:1.65rem; font-weight:800; color:#0f172a;">Plan Your Run</h1>
+            <p style="font-size:0.86rem; color:#64748b;">Upload a planned .GPX route to analyze climbs, descents, and effort load — and keep your upcoming expeditions organized separately from your Race Atlas.</p>
+          </div>
+          <button class="back-btn" onclick="switchPageMode('races')">← Back to Interactive Map</button>
+        </div>
+
+        <div id="planner-dropzone" class="planner-dropzone" onclick="document.getElementById('planner-gpx-input').click()">
+          <div class="planner-drop-left">
+            <div class="planner-drop-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size:1.02rem; font-weight:800; color:#0f172a;">Drop planned .GPX route here or click to upload</div>
+              <div style="font-size:0.8rem; color:#64748b; margin-top:2px;">Works with tracks (&lt;trkpt&gt;) and route exports (&lt;rtept&gt;) from Mapy.cz, Garmin, Strava, or Komoot.</div>
+            </div>
+          </div>
+          <button type="button" class="open-detail-btn" style="flex-shrink:0;" onclick="event.stopPropagation(); document.getElementById('planner-gpx-input').click();">Upload .GPX</button>
+          <input type="file" id="planner-gpx-input" accept=".gpx" style="display:none;" onchange="handlePlannerGpxFile(this.files[0]); this.value='';">
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="font-size:0.95rem; font-weight:800; color:#0f172a;">
+            Saved Expeditions <span style="color:#64748b; font-weight:700;">(${filtered.length})</span>
+          </div>
+          <div class="chips-group">
+            <button type="button" class="chip-btn ${plannerSurfaceFilter === 'all' ? 'active' : ''}" onclick="plannerSurfaceFilter='all'; renderPlanYourRunDashboard();">All</button>
+            <button type="button" class="chip-btn ${plannerSurfaceFilter === 'trail' ? 'active' : ''}" onclick="plannerSurfaceFilter='trail'; renderPlanYourRunDashboard();">Trail</button>
+            <button type="button" class="chip-btn ${plannerSurfaceFilter === 'road' ? 'active' : ''}" onclick="plannerSurfaceFilter='road'; renderPlanYourRunDashboard();">Road</button>
+            <button type="button" class="chip-btn ${plannerSurfaceFilter === 'mixed' ? 'active' : ''}" onclick="plannerSurfaceFilter='mixed'; renderPlanYourRunDashboard();">Mixed</button>
+          </div>
+        </div>
+
+        ${tilesHtml}
+      `;
+
+      // Wire drag-and-drop on #planner-dropzone
+      const dz = document.getElementById('planner-dropzone');
+      if (dz) {
+        dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+        dz.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dz.classList.remove('dragover');
+          const file = e.dataTransfer?.files?.[0];
+          if (file) handlePlannerGpxFile(file);
+        });
+      }
+    }
+
+    function parseGpxTextToRoute(xmlText, fallbackName = 'Planned Expedition') {
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(xmlText, 'text/xml');
+      let pts = xml.querySelectorAll('trkpt');
+      if (!pts || pts.length < 2) pts = xml.querySelectorAll('rtept');
+      if (!pts || pts.length < 2) return null;
+
+      const nameEl = xml.querySelector('trk > name') || xml.querySelector('rte > name') || xml.querySelector('metadata > name');
+      const gpxTitle = (nameEl && nameEl.textContent && nameEl.textContent.trim())
+        ? nameEl.textContent.trim()
+        : fallbackName.replace(/\.gpx$/i, '').replace(/[_-]+/g, ' ').trim();
+
+      const latlngs = [];
+      let totalDist = 0, totalGain = 0, totalLoss = 0, prevEle = null, hasEleCount = 0;
+
+      for (let i = 0; i < pts.length; i++) {
+        const lat = parseFloat(pts[i].getAttribute('lat'));
+        const lon = parseFloat(pts[i].getAttribute('lon'));
+        if (isNaN(lat) || isNaN(lon)) continue;
+
+        const eleEl = pts[i].querySelector('ele');
+        const eleVal = eleEl ? parseFloat(eleEl.textContent) : NaN;
+        if (!isNaN(eleVal)) {
+          latlngs.push([Number(lat.toFixed(5)), Number(lon.toFixed(5)), Number(eleVal.toFixed(1))]);
+          hasEleCount++;
+          if (prevEle !== null) {
+            const diff = eleVal - prevEle;
+            if (diff > 0) totalGain += diff;
+            else totalLoss += -diff;
+          }
+          prevEle = eleVal;
+        } else {
+          latlngs.push([Number(lat.toFixed(5)), Number(lon.toFixed(5))]);
+        }
+
+        if (latlngs.length > 1) {
+          const p1 = latlngs[latlngs.length - 2];
+          const p2 = latlngs[latlngs.length - 1];
+          const rad = Math.PI / 180;
+          const dLat = (p2[0] - p1[0]) * rad;
+          const dLon = (p2[1] - p1[1]) * rad;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos(p1[0] * rad) * Math.cos(p2[0] * rad) * Math.sin(dLon / 2) ** 2;
+          totalDist += 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+      }
+
+      if (latlngs.length < 2) return null;
+
+      // Downsample very large GPX files gently for smooth DB storage while preserving detail (~1200 pts max)
+      let storedCoords = latlngs;
+      if (latlngs.length > 1200) {
+        const step = latlngs.length / 1200;
+        storedCoords = [];
+        for (let idx = 0; idx < 1199; idx++) storedCoords.push(latlngs[Math.floor(idx * step)]);
+        storedCoords.push(latlngs[latlngs.length - 1]);
+      }
+
+      return {
+        name: gpxTitle || 'Planned Expedition',
+        routeCoords: storedCoords,
+        centerCoords: [storedCoords[0][0], storedCoords[0][1]],
+        totalDistKm: totalDist,
+        totalGainM: hasEleCount >= latlngs.length * 0.5 ? Math.round(totalGain) : null,
+        totalLossM: hasEleCount >= latlngs.length * 0.5 ? Math.round(totalLoss) : null
+      };
+    }
+
+    async function handlePlannerGpxFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const parsed = parseGpxTextToRoute(e.target.result, file.name);
+        if (!parsed) {
+          showToast('No trackpoints or route points found in this GPX file.', '⚠️');
+          return;
+        }
+
+        activeExpeditionState = {
+          isDraft: true,
+          id: null,
+          name: parsed.name,
+          surface: 'trail',
+          notes: '',
+          distance: `${parsed.totalDistKm.toFixed(1)} km`,
+          elevation: parsed.totalGainM !== null ? `+${parsed.totalGainM} m` : '',
+          coords: parsed.centerCoords,
+          routeCoords: parsed.routeCoords,
+          profile: null,
+          totals: parsed.totalGainM !== null ? { ascent: parsed.totalGainM, descent: parsed.totalLossM } : null,
+          editMode: true
+        };
+
+        openExpeditionModalShell();
+        await hydrateActiveExpeditionProfile();
+      };
+      reader.readAsText(file);
+    }
+
+    async function openSavedExpedition(expId) {
+      const exp = plannedExpeditions.find(e => String(e.id) === String(expId));
+      if (!exp) return;
+
+      activeExpeditionState = {
+        isDraft: false,
+        id: exp.id,
+        name: exp.name,
+        surface: exp.surface || 'trail',
+        notes: exp.notes || '',
+        distance: exp.distance || '',
+        elevation: exp.elevation || '',
+        coords: exp.coords,
+        routeCoords: zavodniTrasy[exp.id] || null,
+        profile: elevationProfiles[exp.id] || null,
+        totals: null,
+        editMode: false
+      };
+
+      openExpeditionModalShell();
+
+      if (!activeExpeditionState.routeCoords) {
+        const loaded = await ensureRouteLoaded(exp.id);
+        if (activeExpeditionState && String(activeExpeditionState.id) === String(exp.id)) {
+          activeExpeditionState.routeCoords = loaded;
+        }
+      }
+
+      if (activeExpeditionState && String(activeExpeditionState.id) === String(exp.id)) {
+        await hydrateActiveExpeditionProfile();
+      }
+    }
+
+    async function hydrateActiveExpeditionProfile() {
+      const st = activeExpeditionState;
+      if (!st) return;
+
+      renderExpeditionModalBody();
+
+      if (!st.routeCoords || st.routeCoords.length < 2) return;
+
+      if (!st.profile) {
+        try {
+          const prof = await fetchElevationProfileForCoords(st.routeCoords);
+          if (activeExpeditionState !== st) return;
+          st.profile = prof;
+          if (st.id) elevationProfiles[st.id] = prof;
+
+          // Update distance/elevation if GPX lacked <ele> tags originally
+          if (prof && prof.elevations && prof.elevations.length > 2) {
+            let g = 0, l = 0;
+            const eArr = prof.fullElevations || prof.elevations;
+            for (let i = 1; i < eArr.length; i++) {
+              const d = eArr[i] - eArr[i - 1];
+              if (d > 0) g += d;
+              else l += -d;
+            }
+            if (!st.totals) {
+              const storedGain = parseMetricNumber(st.elevation);
+              const netDelta = eArr[eArr.length - 1] - eArr[0];
+              if (!isNaN(storedGain) && storedGain > 0) {
+                st.totals = { ascent: Math.round(storedGain), descent: Math.max(0, Math.round(storedGain - netDelta)) };
+              } else {
+                st.totals = { ascent: Math.round(g), descent: Math.round(l) };
+                st.elevation = `+${Math.round(g)} m`;
+              }
+            }
+          }
+        } catch (err) {
+          console.warn('Expedition elevation fetch error:', err);
+        }
+      }
+
+      if (activeExpeditionState === st) {
+        renderExpeditionAnalyticsSection();
+      }
+    }
+
+    function openExpeditionModalShell() {
+      const modal = document.getElementById('expedition-detail-modal');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeExpeditionModal() {
+      const modal = document.getElementById('expedition-detail-modal');
+      if (modal) modal.style.display = 'none';
+      if (expeditionPreviewMap) {
+        expeditionPreviewMap.remove();
+        expeditionPreviewMap = null;
+        expeditionHoverMarker = null;
+      }
+      activeExpeditionState = null;
+    }
+
+    function toggleExpeditionEditMode() {
+      if (!activeExpeditionState) return;
+      activeExpeditionState.editMode = !activeExpeditionState.editMode;
+      renderExpeditionMetaCard();
+    }
+
+    function setExpeditionSurfaceChip(val) {
+      if (!activeExpeditionState) return;
+      activeExpeditionState.surface = val;
+      document.querySelectorAll('#exp-surface-chips .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.val === val);
+      });
+    }
+
+    function renderExpeditionMetaCard() {
+      const metaWrap = document.getElementById('exp-meta-container');
+      const st = activeExpeditionState;
+      if (!metaWrap || !st) return;
+
+      if (st.isDraft || st.editMode) {
+        const btnLabel = st.isDraft ? 'Save Expedition' : 'Save Changes';
+        metaWrap.innerHTML = `
+          <div class="exp-meta-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#007aff;">
+                ${st.isDraft ? 'New Planned Expedition — Ready to Save' : 'Edit Expedition Details'}
+              </span>
+              <div style="display:flex; gap:8px;">
+                ${!st.isDraft ? `<button type="button" class="pill-btn" onclick="toggleExpeditionEditMode()">Cancel</button>` : ''}
+                <button type="button" id="btn-save-expedition" class="open-detail-btn" style="padding:7px 16px; font-size:0.8rem;" onclick="saveActiveExpedition()">${btnLabel}</button>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:10px;">
+              <div>
+                <label class="form-group-label">Expedition Title</label>
+                <input id="exp-input-name" class="stepped-input" type="text" value="${(st.name || '').replace(/"/g, '&quot;')}" placeholder="e.g. Krušné hory Ridge Loop">
+              </div>
+              <div>
+                <label class="form-group-label">Surface</label>
+                <div class="chips-group" id="exp-surface-chips" style="margin-top:4px;">
+                  <div class="chip-btn ${st.surface === 'trail' ? 'active' : ''}" data-val="trail" onclick="setExpeditionSurfaceChip('trail')">Trail</div>
+                  <div class="chip-btn ${st.surface === 'road' ? 'active' : ''}" data-val="road" onclick="setExpeditionSurfaceChip('road')">Road</div>
+                  <div class="chip-btn ${st.surface === 'mixed' ? 'active' : ''}" data-val="mixed" onclick="setExpeditionSurfaceChip('mixed')">Mixed</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="form-group-label">Planning Notes (Optional)</label>
+              <textarea id="exp-input-notes" class="stepped-input" style="height:64px;" placeholder="Water sources, bailout points, gear notes...">${st.notes || ''}</textarea>
+            </div>
+          </div>
+        `;
+      } else {
+        const surfLbl = st.surface === 'road' ? 'Road' : (st.surface === 'mixed' ? 'Mixed' : 'Trail');
+        metaWrap.innerHTML = `
+          <div class="cdd-card" style="padding:14px 18px; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="badge" style="background:#eff6ff; color:#007aff; border:1px solid #bfdbfe;">${surfLbl}</span>
+                <span style="font-size:0.78rem; font-weight:700; color:#64748b;">Saved Planned Expedition</span>
+              </div>
+              ${!isReadOnlyShared ? `
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="action-btn-secondary" onclick="toggleExpeditionEditMode()">Edit Details</button>
+                  <button type="button" class="action-btn-danger" onclick="deleteExpedition('${st.id}')">Delete</button>
+                </div>
+              ` : ''}
+            </div>
+            ${st.notes ? `<p style="font-size:0.86rem; color:#334155; line-height:1.55; white-space:pre-line; margin:0;">${st.notes}</p>` : ''}
+          </div>
+        `;
+      }
+    }
+
+    function renderExpeditionModalBody() {
+      const body = document.getElementById('exp-modal-body');
+      const st = activeExpeditionState;
+      if (!body || !st) return;
+
+      document.getElementById('exp-modal-kicker').textContent = st.isDraft ? 'GPX Route Preview' : 'Planned Expedition';
+      document.getElementById('exp-modal-title').textContent = st.name || 'Planned Route';
+      const geo = detectGeoFromCoords(st.coords, st.name);
+      document.getElementById('exp-modal-subtitle').innerHTML = `${geo.country !== 'Unknown' ? geo.country + ' · ' : ''}${fmtStoredDist(st.distance)}${st.elevation ? ' · ' + fmtStoredEle(st.elevation) : ''}`;
+
+      if (expeditionPreviewMap) {
+        expeditionPreviewMap.remove();
+        expeditionPreviewMap = null;
+        expeditionHoverMarker = null;
+      }
+
+      body.innerHTML = `
+        <div id="exp-meta-container"></div>
+        <div class="exp-map-wrap">
+          <div id="expedition-preview-map"></div>
+        </div>
+        <div id="exp-analytics-container" style="display:flex; flex-direction:column; gap:18px;">
+          <div class="cdd-card" style="text-align:center; padding:26px; color:#64748b; font-weight:700;">
+            Loading route elevation &amp; terrain analytics...
+          </div>
+        </div>
+      `;
+
+      renderExpeditionMetaCard();
+
+      // Initialize Leaflet map inside Expedition Modal
+      setTimeout(() => {
+        const mapContainer = document.getElementById('expedition-preview-map');
+        if (!mapContainer || !activeExpeditionState) return;
+        const eMap = L.map(mapContainer, { zoomControl: true });
+        const topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 18 }).addTo(eMap);
+        const dark = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 16 });
+        const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 18 });
+        L.control.layers({ "Topographic": topo, "Dark Mode": dark, "Satellite": sat }).addTo(eMap);
+
+        const rc = activeExpeditionState.routeCoords;
+        if (Array.isArray(rc) && rc.length >= 2) {
+          const pairs = rc.map(c => [c[0], c[1]]);
+          const group = L.featureGroup([
+            L.polyline(pairs, { color: '#007aff', weight: 4, smoothFactor: 0.3, opacity: 0.95 }),
+            L.circleMarker(pairs[0], { radius: 6, fillColor: '#16a34a', color: '#ffffff', weight: 2, fillOpacity: 1 }).bindTooltip('Start'),
+            L.circleMarker(pairs[pairs.length - 1], { radius: 6, fillColor: '#dc2626', color: '#ffffff', weight: 2, fillOpacity: 1 }).bindTooltip('Finish')
+          ]).addTo(eMap);
+          eMap.fitBounds(group.getBounds(), { padding: [30, 30], maxZoom: 14 });
+        } else if (activeExpeditionState.coords) {
+          eMap.setView(activeExpeditionState.coords, 11);
+        }
+
+        expeditionPreviewMap = eMap;
+        setTimeout(() => { if (expeditionPreviewMap) expeditionPreviewMap.invalidateSize(); }, 100);
+      }, 30);
+
+      if (st.profile) {
+        renderExpeditionAnalyticsSection();
+      }
+    }
+
+    function renderExpeditionAnalyticsSection() {
+      const container = document.getElementById('exp-analytics-container');
+      const st = activeExpeditionState;
+      if (!container || !st) return;
+
+      if (!st.profile) {
+        container.innerHTML = `<div class="cdd-card" style="text-align:center; padding:24px; color:#64748b;">No elevation data available for this route.</div>`;
+        return;
+      }
+
+      const data = renderCourseDeepDiveInto(container, st.profile, st.totals, {
+        prefix: 'exp',
+        onHoverCoords: (latLng) => {
+          if (!expeditionPreviewMap) return;
+          if (!latLng) {
+            if (expeditionHoverMarker) {
+              expeditionPreviewMap.removeLayer(expeditionHoverMarker);
+              expeditionHoverMarker = null;
+            }
+            return;
+          }
+          if (!expeditionHoverMarker) {
+            expeditionHoverMarker = L.circleMarker(latLng, {
+              radius: 7, fillColor: '#38bdf8', color: '#ffffff', weight: 2.5, fillOpacity: 1
+            }).addTo(expeditionPreviewMap);
+          } else {
+            expeditionHoverMarker.setLatLng(latLng);
+          }
+        }
+      });
+
+      if (data) {
+        const subEl = document.getElementById('exp-modal-subtitle');
+        const geo = detectGeoFromCoords(st.coords, st.name);
+        if (subEl) {
+          subEl.textContent = `${geo.country !== 'Unknown' ? geo.country + ' · ' : ''}${fmtDistVal(data.totalKm, 1)} · ${fmtEleVal(data.totalAscentM, { signed: true })} / ${fmtEleVal(data.totalDescentM, { negative: true })}`;
+        }
+      }
+    }
+
+    async function saveActiveExpedition() {
+      const st = activeExpeditionState;
+      if (!st || isReadOnlyShared) return;
+
+      const nameEl = document.getElementById('exp-input-name');
+      const notesEl = document.getElementById('exp-input-notes');
+      const title = (nameEl ? nameEl.value.trim() : st.name) || 'Planned Expedition';
+      const notes = notesEl ? notesEl.value.trim() : (st.notes || '');
+      const surface = st.surface || 'trail';
+      const surfaceLabels = { trail: 'Trail', road: 'Road', mixed: 'Mixed' };
+
+      const btn = document.getElementById('btn-save-expedition');
+      if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      if (isDemoMode) {
+        if (st.isDraft) {
+          const newId = 'demo-exp-' + Date.now();
+          const newExp = {
+            id: newId,
+            name: title,
+            date: todayIso,
+            coords: st.coords,
+            status: 'expedition',
+            statusLabel: 'Planned Expedition',
+            surface,
+            surfaceLabel: surfaceLabels[surface] || 'Trail',
+            distance: st.distance,
+            elevation: st.elevation,
+            notes
+          };
+          plannedExpeditions.unshift(newExp);
+          if (st.routeCoords) zavodniTrasy[newId] = st.routeCoords;
+          if (st.profile) elevationProfiles[newId] = st.profile;
+          st.id = newId;
+          st.isDraft = false;
+        } else {
+          const idx = plannedExpeditions.findIndex(e => String(e.id) === String(st.id));
+          if (idx !== -1) {
+            plannedExpeditions[idx] = { ...plannedExpeditions[idx], name: title, surface, surfaceLabel: surfaceLabels[surface] || 'Trail', notes };
+          }
+        }
+        st.name = title;
+        st.notes = notes;
+        st.editMode = false;
+        document.getElementById('exp-modal-title').textContent = title;
+        renderExpeditionMetaCard();
+        if (currentMode === 'planner') renderPlanYourRunDashboard();
+        showToast('Planned expedition saved (Demo)!', '✨');
+        return;
+      }
+
+      if (!currentUser) {
+        showToast('Please sign in to save expeditions.', '⚠️');
+        if (btn) { btn.disabled = false; btn.textContent = 'Save Expedition'; }
+        return;
+      }
+
+      try {
+        const record = {
+          user_id: currentUser.id,
+          name: title,
+          date: todayIso,
+          status: 'expedition',
+          status_label: 'Planned Expedition',
+          surface,
+          surface_label: surfaceLabels[surface] || 'Trail',
+          distance: st.distance || null,
+          elevation: st.elevation || null,
+          notes: notes || null,
+          coords: st.coords,
+          is_memorable: false,
+          importance: 5
+        };
+        if (st.routeCoords && st.routeCoords.length >= 2) {
+          record.route_coords = st.routeCoords;
+        }
+
+        if (st.isDraft) {
+          const { data: inserted, error } = await supabaseClient.from('races').insert([record]).select(LIGHTWEIGHT_RACE_COLUMNS).single();
+          if (error) throw error;
+          const savedExp = {
+            id: inserted.id,
+            name: inserted.name,
+            date: inserted.date,
+            coords: inserted.coords,
+            status: 'expedition',
+            statusLabel: 'Planned Expedition',
+            surface: inserted.surface,
+            surfaceLabel: inserted.surface_label,
+            distance: inserted.distance,
+            elevation: inserted.elevation,
+            notes: inserted.notes
+          };
+          plannedExpeditions.unshift(savedExp);
+          if (st.routeCoords) {
+            zavodniTrasy[inserted.id] = st.routeCoords;
+            routeFetchChecked.add(String(inserted.id));
+          }
+          if (st.profile) elevationProfiles[inserted.id] = st.profile;
+          st.id = inserted.id;
+          st.isDraft = false;
+        } else {
+          const { error } = await supabaseClient
+            .from('races')
+            .update({ name: title, surface, surface_label: surfaceLabels[surface] || 'Trail', notes: notes || null })
+            .eq('id', st.id)
+            .eq('user_id', currentUser.id);
+          if (error) throw error;
+          const idx = plannedExpeditions.findIndex(e => String(e.id) === String(st.id));
+          if (idx !== -1) {
+            plannedExpeditions[idx] = { ...plannedExpeditions[idx], name: title, surface, surfaceLabel: surfaceLabels[surface] || 'Trail', notes };
+          }
+        }
+
+        saveActivitiesToCache(currentUser.id, races, plannedExpeditions);
+        st.name = title;
+        st.notes = notes;
+        st.editMode = false;
+        document.getElementById('exp-modal-title').textContent = title;
+        document.getElementById('exp-modal-kicker').textContent = 'Planned Expedition';
+        renderExpeditionMetaCard();
+        if (currentMode === 'planner') renderPlanYourRunDashboard();
+        showToast('Planned expedition saved!', '✨');
+      } catch (err) {
+        console.error('Save expedition error:', err);
+        showToast('Error saving expedition: ' + (err.message || 'Unknown error'), '⚠️');
+        if (btn) { btn.disabled = false; btn.textContent = st.isDraft ? 'Save Expedition' : 'Save Changes'; }
+      }
+    }
+
+    function deleteExpedition(expId) {
+      if (isReadOnlyShared) return;
+      const exp = plannedExpeditions.find(e => String(e.id) === String(expId));
+      const targetId = exp ? exp.id : expId;
+      openCustomConfirm({
+        title: 'Delete Planned Expedition?',
+        message: `Remove "${exp ? exp.name : 'this planned route'}" from your Plan Your Run list?`,
+        icon: '🗑️',
+        isDanger: true,
+        confirmText: 'Delete',
+        onConfirm: async () => {
+          if (isDemoMode) {
+            plannedExpeditions = plannedExpeditions.filter(e => String(e.id) !== String(targetId));
+            delete zavodniTrasy[targetId];
+            delete elevationProfiles[targetId];
+            if (activeExpeditionState && String(activeExpeditionState.id) === String(targetId)) closeExpeditionModal();
+            if (currentMode === 'planner') renderPlanYourRunDashboard();
+            showToast('Expedition removed.', '🗑️');
+            return;
+          }
+          if (!currentUser) return;
+          try {
+            const { error } = await supabaseClient.from('races').delete().eq('id', targetId).eq('user_id', currentUser.id);
+            if (error) throw error;
+            plannedExpeditions = plannedExpeditions.filter(e => String(e.id) !== String(targetId));
+            delete zavodniTrasy[targetId];
+            delete elevationProfiles[targetId];
+            saveActivitiesToCache(currentUser.id, races, plannedExpeditions);
+            if (activeExpeditionState && String(activeExpeditionState.id) === String(targetId)) closeExpeditionModal();
+            if (currentMode === 'planner') renderPlanYourRunDashboard();
+            showToast('Expedition deleted.', '🗑️');
+          } catch (err) {
+            showToast('Error deleting expedition: ' + (err.message || 'Unknown error'), '⚠️');
+          }
+        }
+      });
     }
 
     function renderFloatingElevationChart(item, profileData) {
@@ -6488,6 +7496,7 @@
 
     function showDetail(item) {
       currentDetailItem = item;
+      userInteractedInDetail = false;
       setDensityToggleVisible(false);
       clearElevationHoverMarker();
       clearCountryHighlight();
@@ -6515,14 +7524,7 @@
           L.circleMarker(latLngPairs[latLngPairs.length - 1], { radius: 6, fillColor: '#dc2626', color: '#fff', weight: 2, fillOpacity: 1 }).bindTooltip("Finish")
         ]).addTo(map);
 
-        runProgrammaticMapMove(() => {
-          map.fitBounds(currentRouteLayer.getBounds(), {
-            paddingTopLeft: [45, 45],
-            paddingBottomRight: [45, 225],
-            maxZoom: 13,
-            animate: true
-          });
-        });
+        fitRouteInSafeViewport({ animate: true, force: true });
       } else if (item.coords) {
         if (!map.hasLayer(markerLayerGroup)) markerLayerGroup.addTo(map);
         const layers = [];
@@ -6711,6 +7713,8 @@
 
     window.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
+        const expM = document.getElementById('expedition-detail-modal');
+        if (expM && expM.style.display === 'flex') { closeExpeditionModal(); return; }
         const cdd = document.getElementById('course-deepdive-modal');
         if (cdd && cdd.style.display === 'flex') { closeCourseDeepDiveModal(); return; }
       }
@@ -7495,7 +8499,7 @@
     let savedOwnAtlasSnapshot = null;
 
     function hydrateRacesArrayFromRows(rows, { storeRoutes = false } = {}) {
-      races = (rows || []).map(item => {
+      races = (rows || []).filter(item => item.status !== 'expedition').map(item => {
         if (storeRoutes && Array.isArray(item.route_coords) && item.route_coords.length >= 2) {
           zavodniTrasy[item.id] = item.route_coords;
           routeFetchChecked.add(String(item.id));
@@ -9317,7 +10321,7 @@
 
       hideMemorableExplainer();
 
-      if (['stats', 'timeline', 'bests', 'catalog', 'friends'].includes(mode)) {
+      if (['planner', 'stats', 'timeline', 'bests', 'catalog', 'friends'].includes(mode)) {
         mapWrapper.style.display = 'none';
         sidebar.style.display = 'none';
         fullPageView.style.display = 'block';
