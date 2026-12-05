@@ -8,6 +8,11 @@
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M32 8 L8 54 L20 54 L32 28 L44 54 L56 54 Z' fill='%23007aff'/%3E%3Cpath d='M4 36 Q18 26 32 33 T60 30' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M6 44 Q19 35 32 41 T58 38' stroke='%2338bdf8' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 
+  <!-- Handwritten signature font (matches About Us) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
   <!-- Supabase JS Client v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -66,7 +71,7 @@
       transition: all 0.22s ease;
     }
     .pillar-card:hover { border-color: #007aff; transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 122, 255, 0.12); }
-    
+
     .pillar-mockup {
       height: 140px; background: #0f172a; position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #1e293b;
@@ -85,17 +90,38 @@
     .step-card h4 { font-size: 1.08rem; font-weight: 700; color: #0f172a; }
     .step-card p { font-size: 0.86rem; color: #64748b; line-height: 1.55; }
 
-    /* Creator Card */
+    /* Creator Card (aligned with About Us) */
     .creator-card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 36px 32px;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 36px 34px;
       display: flex; align-items: center; gap: 32px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
     }
-    .creator-avatar { width: 124px; height: 124px; border-radius: 50%; object-fit: cover; border: 3px solid #007aff; box-shadow: 0 8px 24px rgba(0, 122, 255, 0.22); }
-    .creator-info { display: flex; flex-direction: column; gap: 8px; }
+    .creator-avatar-wrap {
+      flex-shrink: 0; width: 165px; height: 200px; border-radius: 14px; overflow: hidden;
+      border: 1px solid #e2e8f0; background: #f1f5f9;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+    }
+    .creator-avatar {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
+    }
+    .creator-info { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
     .creator-badge { font-size: 0.74rem; font-weight: 800; color: #007aff; letter-spacing: 1.5px; text-transform: uppercase; }
     .creator-name { font-size: 1.5rem; font-weight: 800; color: #0f172a; letter-spacing: -0.3px; }
-    .creator-bio { font-size: 0.94rem; color: #475569; line-height: 1.65; }
-    .creator-link { color: #007aff; text-decoration: none; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
+    .creator-bio { font-size: 0.94rem; color: #475569; line-height: 1.68; }
+    .creator-footer-row {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap; margin-top: 4px;
+    }
+    .creator-signature { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+    .creator-signature-hand {
+      font-family: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+      font-size: 2.15rem; font-weight: 700; color: #0f172a; line-height: 1;
+      transform: rotate(-2deg); transform-origin: left center; user-select: none;
+    }
+    .creator-signature-role {
+      font-size: 0.7rem; font-weight: 800; color: #64748b;
+      text-transform: uppercase; letter-spacing: 0.7px; margin-top: 3px;
+    }
+    .creator-link { color: #007aff; text-decoration: none; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 4px; }
     .creator-link:hover { text-decoration: underline; }
 
     /* CTA Banner */
@@ -148,6 +174,9 @@
       .hero-title { font-size: 2.1rem; }
       .pillars-grid, .steps-grid { grid-template-columns: 1fr; }
       .creator-card { flex-direction: column; text-align: center; gap: 20px; padding: 28px 20px; }
+      .creator-avatar-wrap { width: 136px; height: 164px; }
+      .creator-footer-row { justify-content: center; }
+      .creator-signature { align-items: center; }
       .content-wrap { padding: 40px 16px 40px; gap: 50px; }
       footer { flex-direction: column; gap: 14px; text-align: center; }
       footer a { margin: 0 8px; }
@@ -289,15 +318,24 @@
     <section>
       <div class="creator-card">
         <div class="creator-avatar-wrap">
-          <img class="creator-avatar" src="ondrej.jpg" alt="Ondřej Hradecký" onerror="this.src='https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=300&q=80'">
+          <img class="creator-avatar" src="ondra.jpeg" alt="Ondra — Creator of Running Atlas">
         </div>
         <div class="creator-info">
           <span class="creator-badge">Behind the Project</span>
-          <h3 class="creator-name">Ondřej Hradecký</h3>
+          <h3 class="creator-name">Built by a runner who wanted more than split times</h3>
           <p class="creator-bio">
-            Marathoner, steep mountain trail enthusiast, and the creator of Running Atlas. I started building this app for myself because I was missing a calm space free of social noise and algorithms — a place where you can look at a map and see every mountain range you've crossed and every finish line you still dream about.
+            I’m an enthusiastic 28-year-old runner whose midlife crisis clearly arrived about 15 years ahead of schedule — so I dove headfirst into planning all sorts of crazy challenges and pushing my own limits. I originally started building Running Atlas just for myself because I was missing a place to keep not just my results, but the actual memories and stories behind every race and run — before realizing plenty of other runners could use a blank canvas like this too.
           </p>
-          <a href="about.html" class="creator-link">Read the full story & manifesto ➔</a>
+          <div class="creator-footer-row">
+            <div class="creator-signature">
+              <div class="creator-signature-hand">Ondra</div>
+              <svg width="96" height="12" viewBox="0 0 114 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M3 10.5 C 27 3.5, 66 2.5, 110 7.5" stroke="#007aff" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+              <span class="creator-signature-role">Creator of Running Atlas</span>
+            </div>
+            <a href="about.html" class="creator-link">Read the full story ➔</a>
+          </div>
         </div>
       </div>
     </section>
@@ -331,7 +369,7 @@
 
       <form id="auth-form" onsubmit="event.preventDefault(); handleAuthSubmit();">
         <input id="auth-email" class="auth-input" type="email" placeholder="Email address" required autocomplete="email">
-        
+
         <div class="password-wrap">
           <input id="auth-pass" class="auth-input" type="password" placeholder="Password (min 6 characters)" required autocomplete="current-password">
           <button type="button" class="toggle-pass-btn" title="Show / Hide password" onclick="togglePasswordVisibility()">
