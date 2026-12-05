@@ -1353,202 +1353,244 @@
       background: #007aff; color: #ffffff;
     }
 
-    /* === V56: RIGHT FLOATING COURSE DEEP-DIVE BUTTON === */
+    /* === V57: PROMINENT RIGHT FLOATING COURSE DEEP-DIVE BUTTON === */
     #btn-course-deepdive {
       position: absolute; top: 86px; right: 14px; z-index: 1200;
-      display: none; align-items: center; gap: 8px;
-      padding: 9px 14px; border-radius: 11px;
-      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16); color: #f8fafc;
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.2px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-      cursor: pointer; transition: all 0.18s ease;
+      display: none; align-items: center; gap: 9px;
+      padding: 10px 16px; border-radius: 12px;
+      background: linear-gradient(135deg, #007aff 0%, #0284c7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff;
+      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.2px;
+      box-shadow: 0 10px 26px rgba(0, 122, 255, 0.44), 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
     }
     #btn-course-deepdive:hover {
-      border-color: #38bdf8; color: #38bdf8; transform: translateY(-1px);
-      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.35);
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 32px rgba(0, 122, 255, 0.56), 0 4px 10px rgba(15, 23, 42, 0.3);
     }
+    #btn-course-deepdive:active { transform: translateY(0); }
 
-    /* === V56: COURSE DEEP-DIVE MODAL === */
+    /* === V57: COURSE DEEP-DIVE MODAL (RUNNING ATLAS NATIVE DESIGN) === */
     #course-deepdive-modal {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.74);
-      backdrop-filter: blur(7px); z-index: 4400; align-items: center; justify-content: center; padding: 18px;
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(8px); z-index: 4400; align-items: center; justify-content: center; padding: 18px;
     }
     .cdd-dialog {
-      background: #f8f9fb; width: 100%; max-width: 980px; max-height: 92vh;
-      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
-      box-shadow: 0 28px 72px rgba(15, 23, 42, 0.5); border: 1px solid #cbd5e1;
+      background: #f1f5f9; width: 100%; max-width: 1020px; max-height: 92vh;
+      border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .cdd-header {
-      padding: 16px 24px; background: #0f172a; color: #ffffff;
+      padding: 18px 24px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; border-bottom: 1px solid #334155;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0;
     }
     .cdd-body {
       padding: 20px 24px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;
     }
     .cdd-card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
-      padding: 18px 20px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 18px 20px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
       display: flex; flex-direction: column; gap: 14px;
     }
+    .cdd-card.dark-stage {
+      background: #0f172a; border-color: #1e293b; color: #f8fafc;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    }
     .cdd-card-title {
-      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px;
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.95px;
       color: #64748b; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
+    .cdd-card.dark-stage .cdd-card-title { color: #94a3b8; }
+
+    /* Interactive Profile Stage (Zero-Lag) */
     .cdd-profile-wrap {
       position: relative; width: 100%; cursor: crosshair; user-select: none;
     }
+    .cdd-profile-tooltip {
+      position: absolute; top: 6px; left: 0; pointer-events: none; display: none;
+      background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #f8fafc; padding: 5px 10px; border-radius: 8px;
+      font-size: 0.74rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      white-space: nowrap; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transform: translateX(-50%); z-index: 10;
+    }
+
+    /* Tabs bar */
     .cdd-tabs-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .cdd-seg-switch {
-      display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 10px; gap: 3px;
+      display: inline-flex; background: #f1f5f9; border: 1px solid #e2e8f0; padding: 3px; border-radius: 11px; gap: 3px;
     }
     .cdd-seg-btn {
-      border: none; background: transparent; color: #475569;
+      border: none; background: transparent; color: #64748b;
       padding: 7px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 800;
       cursor: pointer; transition: all 0.15s ease;
     }
     .cdd-seg-btn:hover { color: #0f172a; }
     .cdd-seg-btn.active {
-      background: #ffffff; color: #007aff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+      background: #007aff; color: #ffffff; box-shadow: 0 3px 10px rgba(0, 122, 255, 0.28);
     }
 
-    /* Climbs / Descents 3-card KPI row */
+    /* Climbs / Descents 3-card KPI row (Atlas Accent Style) */
     .cdd-kpi-3 {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
     }
     .cdd-kpi-box {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;
-      display: flex; flex-direction: column; gap: 4px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #007aff;
+      border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 3px;
     }
+    .cdd-kpi-box.cyan { border-left-color: #0ea5e9; }
     .cdd-kpi-box.sting {
-      background: #fef2f2; border-color: #fecaca;
+      background: #fff1f2; border-color: #fecdd3; border-left-color: #e11d48;
     }
     .cdd-kpi-lbl {
-      font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #64748b;
+      font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.75px; color: #64748b;
     }
-    .cdd-kpi-box.sting .cdd-kpi-lbl { color: #b91c1c; }
+    .cdd-kpi-box.sting .cdd-kpi-lbl { color: #be123c; }
     .cdd-kpi-val {
-      font-size: 1.45rem; font-weight: 900; color: #0f172a; line-height: 1.15; font-variant-numeric: tabular-nums;
+      font-size: 1.42rem; font-weight: 900; color: #0f172a; line-height: 1.15; font-variant-numeric: tabular-nums;
     }
     .cdd-kpi-sub {
-      font-size: 0.76rem; color: #64748b; font-weight: 600; line-height: 1.35;
+      font-size: 0.74rem; color: #475569; font-weight: 600; line-height: 1.35;
     }
 
-    /* Climbs / Descents table */
-    .cdd-table-wrap {
-      width: 100%; overflow-x: auto;
-    }
-    .cdd-table {
-      width: 100%; border-collapse: collapse; font-size: 0.82rem;
-    }
+    /* Climbs / Descents Modern List Table */
+    .cdd-table-wrap { width: 100%; overflow-x: auto; }
+    .cdd-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 0.82rem; }
     .cdd-table th {
-      text-align: left; font-size: 0.65rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.7px; color: #94a3b8; padding: 0 10px 10px; border-bottom: 1px solid #e2e8f0;
+      text-align: left; font-size: 0.63rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.75px; color: #94a3b8; padding: 0 12px 6px;
     }
-    .cdd-table td {
-      padding: 11px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: #0f172a;
+    .cdd-table tbody tr {
+      background: #f8fafc; transition: background 0.14s ease;
     }
-    .cdd-table tr:last-child td { border-bottom: none; }
+    .cdd-table tbody tr:hover { background: #eff6ff; }
+    .cdd-table tbody td {
+      padding: 10px 12px; vertical-align: middle; color: #0f172a;
+      border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+    }
+    .cdd-table tbody td:first-child { border-left: 1px solid #e2e8f0; border-radius: 10px 0 0 10px; }
+    .cdd-table tbody td:last-child { border-right: 1px solid #e2e8f0; border-radius: 0 10px 10px 0; }
     .cdd-num-badge {
-      width: 26px; height: 26px; border-radius: 50%; color: #ffffff;
-      font-size: 0.76rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 8px; color: #ffffff;
+      font-size: 0.76rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-variant-numeric: tabular-nums;
     }
     .cdd-tag-pill {
-      display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 0.66rem; font-weight: 700;
-      background: #f1f5f9; color: #475569; margin-right: 4px; margin-top: 3px;
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.65rem; font-weight: 700;
+      background: #e2e8f0; color: #334155; margin-right: 4px; margin-top: 4px;
     }
-    .cdd-tag-pill.late { background: #fee2e2; color: #b91c1c; }
-    .cdd-tag-pill.accent { background: #eff6ff; color: #0369a1; }
+    .cdd-tag-pill.late { background: #ffe4e6; color: #be123c; }
+    .cdd-tag-pill.accent { background: #dbeafe; color: #1d4ed8; }
     .cdd-mini-bar-bg {
-      width: 100%; max-width: 110px; height: 5px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 5px;
+      width: 100%; max-width: 112px; height: 5px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 5px;
     }
-    .cdd-mini-bar-fill { height: 100%; border-radius: 99px; background: #475569; }
+    .cdd-mini-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #007aff, #38bdf8); }
     .cdd-grad-bar-track {
-      position: relative; width: 170px; height: 7px; border-radius: 99px;
-      background: linear-gradient(90deg, #dcfce7 0%, #fef3c7 40%, #fed7aa 70%, #fecaca 100%);
-      overflow: visible;
+      position: relative; width: 174px; height: 8px; border-radius: 99px;
+      background: #e2e8f0; overflow: visible;
     }
-    .cdd-grad-bar-fill {
-      height: 100%; border-radius: 99px;
-    }
-    .cdd-grad-tick {
-      position: absolute; top: -3px; width: 2px; height: 13px; background: #0f172a; border-radius: 1px;
+    .cdd-grad-bar-fill { height: 100%; border-radius: 99px; }
+    .cdd-grad-diamond {
+      position: absolute; top: 50%; width: 9px; height: 9px;
+      background: #0f172a; border: 1.5px solid #ffffff; border-radius: 2px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
     }
     .cdd-legend-row {
       display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
       font-size: 0.72rem; color: #64748b; font-weight: 600; padding-top: 4px;
     }
-    .cdd-legend-dot {
-      width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: -1px;
+    .cdd-legend-swatch {
+      width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: -1px;
     }
 
-    /* KM-Effort Card */
-    .cdd-effort-total {
-      display: flex; align-items: baseline; gap: 10px;
+    /* Atlas Effort Score Card (Ring + 3 Stat Tiles) */
+    .cdd-effort-layout {
+      display: grid; grid-template-columns: 164px 1fr; gap: 22px; align-items: center;
     }
-    .cdd-effort-num {
-      font-size: 2rem; font-weight: 900; color: #92581d; line-height: 1; font-variant-numeric: tabular-nums;
+    .cdd-effort-ring-wrap {
+      position: relative; width: 148px; height: 148px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
     }
+    .cdd-effort-ring-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .cdd-effort-ring-num {
+      font-size: 1.75rem; font-weight: 900; color: #0f172a; line-height: 1.05; font-variant-numeric: tabular-nums;
+    }
+    .cdd-effort-ring-lbl {
+      font-size: 0.6rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 2px;
+    }
+    .cdd-effort-tiles {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .cdd-effort-tile {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 4px; border-top: 3px solid #64748b;
+    }
+    .cdd-effort-tile.climb { border-top-color: #007aff; }
+    .cdd-effort-tile.descent { border-top-color: #10b981; }
+    .cdd-effort-tile-lbl { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #64748b; }
+    .cdd-effort-tile-val { font-size: 1.3rem; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .cdd-effort-tile-pct { font-size: 0.72rem; font-weight: 700; color: #64748b; }
     .cdd-effort-bar {
-      display: flex; width: 100%; height: 10px; border-radius: 99px; overflow: hidden; background: #e2e8f0;
-    }
-    .cdd-effort-rows {
-      display: flex; flex-direction: column; gap: 7px;
-    }
-    .cdd-effort-row {
-      display: flex; align-items: center; justify-content: space-between; font-size: 0.86rem; font-weight: 700; color: #334155;
+      display: flex; width: 100%; height: 8px; border-radius: 99px; overflow: hidden; background: #e2e8f0; gap: 2px;
     }
 
     /* 3-Panel Gradient Matrix + Extremes + Breakdown */
     .cdd-3col-grid {
-      display: grid; grid-template-columns: 1.25fr 0.95fr 1.1fr; gap: 16px;
+      display: grid; grid-template-columns: 1.3fr 0.9fr 1.1fr; gap: 16px;
     }
     .cdd-light-subpanel {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
       display: flex; flex-direction: column; gap: 12px;
     }
     .cdd-matrix-table {
-      width: 100%; border-collapse: collapse; table-layout: fixed;
+      width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed;
     }
     .cdd-matrix-table th, .cdd-matrix-table td {
-      text-align: center; font-size: 0.64rem; font-weight: 700; padding: 3px 1px;
-      border: 1px solid #f1f5f9; font-variant-numeric: tabular-nums;
+      text-align: center; font-size: 0.64rem; font-weight: 700; padding: 2px 1px;
+      font-variant-numeric: tabular-nums;
     }
     .cdd-matrix-table td.band-lbl {
-      background: #f8fafc; color: #475569; font-weight: 800; width: 34px; border-color: #e2e8f0;
+      background: #0f172a; color: #e2e8f0; font-weight: 800; width: 38px; border-radius: 5px;
     }
     .cdd-matrix-cell {
-      height: 24px; color: #ffffff; font-weight: 800; border-radius: 2px;
+      height: 24px; color: #ffffff; font-weight: 800; border-radius: 5px;
+      background: #f1f5f9;
     }
     .cdd-light-extreme-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
     }
     .cdd-light-extreme {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 11px;
-      display: flex; flex-direction: column; gap: 2px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 11px;
+      display: flex; flex-direction: column; gap: 3px;
     }
     .cdd-light-extreme-val {
       font-size: 1.15rem; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums;
     }
     .cdd-light-extreme-sub {
-      font-size: 0.7rem; color: #64748b; font-weight: 600; font-variant-numeric: tabular-nums;
+      font-size: 0.69rem; color: #64748b; font-weight: 600; font-variant-numeric: tabular-nums;
     }
     .cdd-light-bucket-track {
-      position: relative; height: 21px; border-radius: 4px; background: #f8fafc; overflow: hidden;
-      display: flex; align-items: center; padding: 0 7px;
+      position: relative; height: 22px; border-radius: 6px; background: #f1f5f9; overflow: hidden;
+      display: flex; align-items: center; padding: 0 8px;
     }
     .cdd-light-bucket-text {
       position: relative; z-index: 2; font-size: 0.7rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums;
     }
 
     @media (max-width: 900px) {
-      .cdd-kpi-3, .cdd-3col-grid { grid-template-columns: 1fr; }
+      .cdd-kpi-3, .cdd-3col-grid, .cdd-effort-layout, .cdd-effort-tiles { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
-      #btn-course-deepdive { top: 84px; right: 10px; padding: 7px 11px; font-size: 0.72rem; }
+      #btn-course-deepdive { top: 84px; right: 10px; padding: 8px 12px; font-size: 0.74rem; }
       .cdd-body { padding: 14px; }
     }
 
@@ -1738,8 +1780,9 @@
 
         <!-- RIGHT FLOATING COURSE DEEP-DIVE BUTTON (GPX ONLY) -->
         <button type="button" id="btn-course-deepdive" onclick="openCourseDeepDiveModal()" title="Open full GPX terrain, climbs &amp; effort breakdown">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18 L9.5 7.5 L14 14 L17 10.5 L21 18 Z"></path>
+            <line x1="2.5" y1="21" x2="21.5" y2="21" stroke-opacity="0.7"></line>
           </svg>
           <span>Course Deep-Dive</span>
         </button>
@@ -5749,15 +5792,15 @@
 
     function gradeBandColor(avgGrade, isClimb) {
       if (isClimb) {
-        if (avgGrade >= 18) return '#b91c1c';
-        if (avgGrade >= 12) return '#c2410c';
-        if (avgGrade >= 8) return '#854d0e';
-        return '#3f6212';
+        if (avgGrade >= 18) return '#e11d48';
+        if (avgGrade >= 12) return '#d97706';
+        if (avgGrade >= 8) return '#0284c7';
+        return '#0d9488';
       } else {
-        if (avgGrade >= 16) return '#b91c1c';
-        if (avgGrade >= 12) return '#c2410c';
-        if (avgGrade >= 8) return '#854d0e';
-        return '#3f6212';
+        if (avgGrade >= 16) return '#e11d48';
+        if (avgGrade >= 12) return '#d97706';
+        if (avgGrade >= 8) return '#0284c7';
+        return '#0d9488';
       }
     }
 
@@ -5778,7 +5821,7 @@
         subEl.textContent = `${fmtDistVal(data.totalKm, 1)} · ${fmtEleVal(data.totalAscentM, { signed: true })} / ${fmtEleVal(data.totalDescentM, { negative: true })}`;
       }
 
-      // 1. Gradient-Colored Elevation Profile SVG
+      // 1. Dark-Stage Gradient-Colored Elevation Profile SVG (Running Atlas HUD aesthetic)
       const pDists = data.profileDistances;
       const pElevs = data.profileElevations;
       const minE = Math.min(...pElevs);
@@ -5787,23 +5830,21 @@
       const padMax = Math.ceil((maxE + (maxE - minE) * 0.08) / 50) * 50;
       const spanE = Math.max(10, padMax - padMin);
 
-      const svgW = 880, svgH = 195, mL = 48, mR = 14, mT = 14, mB = 26;
+      const svgW = 900, svgH = 210, mL = 52, mR = 16, mT = 18, mB = 28;
       const plotW = svgW - mL - mR;
       const plotH = svgH - mT - mB;
 
       const toX = km => mL + (km / Math.max(0.01, data.totalKm)) * plotW;
       const toY = ele => mT + plotH - ((ele - padMin) / spanE) * plotH;
 
-      // Y-axis ticks (4 levels)
       let gridSvg = '';
       for (let t = 0; t <= 3; t++) {
         const valM = padMin + (spanE * t) / 3;
         const y = toY(valM);
-        gridSvg += `<line x1="${mL}" y1="${y.toFixed(1)}" x2="${svgW - mR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/>`;
-        gridSvg += `<text x="${mL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="700">${fmtEleVal(valM)}</text>`;
+        gridSvg += `<line x1="${mL}" y1="${y.toFixed(1)}" x2="${svgW - mR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3,4" stroke-width="1"/>`;
+        gridSvg += `<text x="${mL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="700">${fmtEleVal(valM)}</text>`;
       }
 
-      // X-axis ticks (6–8 clean steps)
       const dispTotal = kmToDisplay(data.totalKm);
       const roughStep = dispTotal / 7;
       const niceSteps = [0.5, 1, 2, 2.5, 5, 10, 15, 20, 25, 50];
@@ -5812,11 +5853,10 @@
         const dKm = isMiles() ? (dDisp / KM_TO_MI) : dDisp;
         if (dKm > data.totalKm) break;
         const x = toX(dKm);
-        gridSvg += `<line x1="${x.toFixed(1)}" y1="${mT}" x2="${x.toFixed(1)}" y2="${mT + plotH}" stroke="#f1f5f9" stroke-dasharray="3,3" stroke-width="1"/>`;
-        gridSvg += `<text x="${x.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">${dDisp.toFixed(stepDisp < 1 ? 1 : 0)}${distUnitLabel()}</text>`;
+        gridSvg += `<line x1="${x.toFixed(1)}" y1="${mT}" x2="${x.toFixed(1)}" y2="${mT + plotH}" stroke="rgba(148,163,184,0.10)" stroke-dasharray="3,4" stroke-width="1"/>`;
+        gridSvg += `<text x="${x.toFixed(1)}" y="${svgH - 7}" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">${dDisp.toFixed(stepDisp < 1 ? 1 : 0)}${distUnitLabel()}</text>`;
       }
 
-      // Colored gradient slices
       let slicesSvg = '';
       const linePts = [];
       for (let i = 0; i < pDists.length; i++) {
@@ -5825,13 +5865,13 @@
       for (let i = 0; i < pDists.length - 1; i++) {
         const dKm = pDists[i + 1] - pDists[i];
         const grade = dKm > 0.002 ? ((pElevs[i + 1] - pElevs[i]) / (dKm * 1000)) * 100 : 0;
-        let fill = 'rgba(229, 213, 181, 0.62)'; // flat sand
-        if (grade >= 12) fill = 'rgba(220, 38, 38, 0.68)';
-        else if (grade >= 6) fill = 'rgba(239, 68, 68, 0.45)';
-        else if (grade >= 3) fill = 'rgba(248, 113, 113, 0.30)';
-        else if (grade <= -12) fill = 'rgba(5, 150, 105, 0.65)';
-        else if (grade <= -6) fill = 'rgba(52, 211, 153, 0.48)';
-        else if (grade <= -3) fill = 'rgba(110, 231, 183, 0.34)';
+        let fill = 'rgba(148, 163, 184, 0.24)'; // flat cool slate
+        if (grade >= 12) fill = 'rgba(244, 63, 94, 0.72)';      // steep rose
+        else if (grade >= 6) fill = 'rgba(249, 115, 22, 0.56)';  // steady amber-orange
+        else if (grade >= 3) fill = 'rgba(56, 189, 248, 0.36)';  // gentle sky climb
+        else if (grade <= -12) fill = 'rgba(16, 185, 129, 0.68)'; // steep emerald descent
+        else if (grade <= -6) fill = 'rgba(45, 212, 191, 0.46)'; // steady teal descent
+        else if (grade <= -3) fill = 'rgba(52, 211, 153, 0.28)'; // gentle green descent
 
         const x1 = linePts[i][0].toFixed(1), y1 = linePts[i][1].toFixed(1);
         const x2 = linePts[i + 1][0].toFixed(1), y2 = linePts[i + 1][1].toFixed(1);
@@ -5858,7 +5898,7 @@
               <span class="cdd-kpi-val">${biggest ? fmtEleVal(biggest.ele, { signed: true }) : '—'}</span>
               <span class="cdd-kpi-sub">${biggest ? `Climb ${biggest.num} · ${fmtDistVal(biggest.km, 1)} at ${biggest.avgGrade.toFixed(1)}%` : 'No major climbs detected'}</span>
             </div>
-            <div class="cdd-kpi-box">
+            <div class="cdd-kpi-box cyan">
               <span class="cdd-kpi-lbl">Steepest Climb</span>
               <span class="cdd-kpi-val">${steepest ? `${steepest.avgGrade.toFixed(1)}% avg` : '—'}</span>
               <span class="cdd-kpi-sub">${steepest ? `Climb ${steepest.num} · pitches to ${steepest.maxGrade.toFixed(1)}%` : 'No steep climbs detected'}</span>
@@ -5882,7 +5922,7 @@
               <span class="cdd-kpi-val">${longest ? fmtDistVal(longest.km, 1) : '—'}</span>
               <span class="cdd-kpi-sub">${longest ? `Descent ${longest.num} · ${fmtEleVal(longest.ele, { negative: true })} in ${fmtDistVal(longest.km, 1)}` : 'No major descents detected'}</span>
             </div>
-            <div class="cdd-kpi-box">
+            <div class="cdd-kpi-box cyan">
               <span class="cdd-kpi-lbl">Steepest Descent</span>
               <span class="cdd-kpi-val">${steepest ? `${steepest.avgGrade.toFixed(1)}% avg` : '—'}</span>
               <span class="cdd-kpi-sub">${steepest ? `Descent ${steepest.num} · ${fmtEleVal(steepest.ele, { negative: true })} in ${fmtDistVal(steepest.km, 1)}` : 'No steep descents detected'}</span>
@@ -5909,13 +5949,13 @@
             const tags = [];
             if (isClimbTab && ev.num === biggestId) tags.push(`<span class="cdd-tag-pill accent">Biggest</span>`);
             if (!isClimbTab && ev.num === longestId) tags.push(`<span class="cdd-tag-pill accent">Longest</span>`);
-            if (ev.num === steepestId) tags.push(`<span class="cdd-tag-pill">Steepest average</span>`);
-            if (isClimbTab && ev.num === maxPitchId && ev.maxGrade >= 15) tags.push(`<span class="cdd-tag-pill">Steepest pitch ${ev.maxGrade.toFixed(1)}%</span>`);
-            if (ev.startKm >= data.totalKm * 0.65) tags.push(`<span class="cdd-tag-pill late">Late in the race</span>`);
+            if (ev.num === steepestId) tags.push(`<span class="cdd-tag-pill">Steepest avg</span>`);
+            if (isClimbTab && ev.num === maxPitchId && ev.maxGrade >= 15) tags.push(`<span class="cdd-tag-pill">Peak pitch ${ev.maxGrade.toFixed(1)}%</span>`);
+            if (ev.startKm >= data.totalKm * 0.65) tags.push(`<span class="cdd-tag-pill late">Late stage</span>`);
 
             const eleBarPct = Math.max(8, Math.round((ev.ele / maxEvEle) * 100));
             const avgBarPct = Math.min(100, Math.round((ev.avgGrade / 25) * 100));
-            const maxTickPct = Math.min(98, Math.round((ev.maxGrade / 25) * 100));
+            const maxTickPct = Math.min(97, Math.round((ev.maxGrade / 25) * 100));
 
             return `
               <tr>
@@ -5930,7 +5970,7 @@
                 </td>
                 <td style="font-variant-numeric:tabular-nums;">
                   <div style="font-weight:700; color:#334155;">${distUnitLabel()} ${fmtDistNum(ev.startKm, 1)}–${fmtDistNum(ev.endKm, 1)}</div>
-                  <div style="font-size:0.74rem; color:#94a3b8; font-weight:600;">${fmtDistVal(ev.km, 1)}</div>
+                  <div style="font-size:0.74rem; color:#64748b; font-weight:600;">${fmtDistVal(ev.km, 1)}</div>
                 </td>
                 <td style="font-variant-numeric:tabular-nums;">
                   <div style="font-weight:800; color:#0f172a;">${fmtEleVal(ev.ele, isClimbTab ? { signed: true } : { negative: true })}</div>
@@ -5939,9 +5979,9 @@
                 <td style="font-variant-numeric:tabular-nums;">
                   <div class="cdd-grad-bar-track">
                     <div class="cdd-grad-bar-fill" style="width:${avgBarPct}%; background:${badgeColor};"></div>
-                    <span class="cdd-grad-tick" style="left:${maxTickPct}%;" title="Max pitch ${ev.maxGrade.toFixed(1)}%"></span>
+                    <span class="cdd-grad-diamond" style="left:${maxTickPct}%;" title="Max pitch ${ev.maxGrade.toFixed(1)}%"></span>
                   </div>
-                  <div style="font-size:0.75rem; font-weight:700; color:#334155; margin-top:5px;">
+                  <div style="font-size:0.75rem; font-weight:700; color:#334155; margin-top:6px;">
                     ${ev.avgGrade.toFixed(1)}% avg <span style="color:#94a3b8;">·</span> max ${ev.maxGrade.toFixed(1)}%
                   </div>
                 </td>
@@ -5949,7 +5989,7 @@
             `;
           }).join('');
 
-      // 3. KM-Effort / MI-Effort Breakdown
+      // 3. Atlas Effort Ring + 3 Tiles
       const eff = data.effort;
       const effUnitName = isMiles() ? 'MI-EFFORT' : 'KM-EFFORT';
       const effFlat = kmToDisplay(eff.flatKm);
@@ -5960,31 +6000,42 @@
       const effClimbPct = (effClimb / Math.max(0.01, effTotal)) * 100;
       const effDescPct = Math.max(0, 100 - effFlatPct - effClimbPct);
 
-      // 4. Gradient Matrix HTML
+      const ringR = 56;
+      const ringC = 2 * Math.PI * ringR;
+      const segFlatLen = (effFlatPct / 100) * ringC;
+      const segClimbLen = (effClimbPct / 100) * ringC;
+      const segDescLen = (effDescPct / 100) * ringC;
+
+      // 4. Dual-Color Gradient Matrix (Atlas Blue for Uphill, Alpine Emerald for Downhill)
       const m = data.matrix;
-      const cellBg = (count) => {
-        if (!count) return 'transparent';
+      const cellBg = (count, isUp) => {
+        if (!count) return '#f1f5f9';
         const ratio = count / m.maxCount;
-        if (ratio >= 0.7) return '#007aff';
-        if (ratio >= 0.4) return '#0284c7';
-        if (ratio >= 0.2) return '#38bdf8';
-        return '#7dd3fc';
+        if (isUp) {
+          if (ratio >= 0.7) return '#1d4ed8';
+          if (ratio >= 0.4) return '#007aff';
+          if (ratio >= 0.2) return '#38bdf8';
+          return '#7dd3fc';
+        } else {
+          if (ratio >= 0.7) return '#047857';
+          if (ratio >= 0.4) return '#10b981';
+          if (ratio >= 0.2) return '#34d399';
+          return '#6ee7b7';
+        }
       };
 
       const matrixRowsHtml = m.bands.map((band, bIdx) => {
-        // Left side (Uphill): reversed columns (>5 -> 0.2)
         const upCells = [...m.up[bIdx]].reverse().map(cnt =>
-          `<td class="cdd-matrix-cell" style="background:${cellBg(cnt)}; color:${cnt ? '#ffffff' : 'transparent'};">${cnt || ''}</td>`
+          `<td class="cdd-matrix-cell" style="background:${cellBg(cnt, true)}; color:${cnt ? '#ffffff' : 'transparent'};">${cnt || ''}</td>`
         ).join('');
-        // Right side (Downhill): normal columns (0.2 -> >5)
         const downCells = m.down[bIdx].map(cnt =>
-          `<td class="cdd-matrix-cell" style="background:${cellBg(cnt)}; color:${cnt ? '#ffffff' : 'transparent'};">${cnt || ''}</td>`
+          `<td class="cdd-matrix-cell" style="background:${cellBg(cnt, false)}; color:${cnt ? '#ffffff' : 'transparent'};">${cnt || ''}</td>`
         ).join('');
         return `<tr>${upCells}<td class="band-lbl">${band.label}</td>${downCells}</tr>`;
       }).join('');
 
-      const upFootLabels = [...m.lenLabels].reverse().map(l => `<th style="padding-top:5px; border:none; color:#64748b;">${l}</th>`).join('');
-      const downFootLabels = m.lenLabels.map(l => `<th style="padding-top:5px; border:none; color:#64748b;">${l}</th>`).join('');
+      const upFootLabels = [...m.lenLabels].reverse().map(l => `<th style="padding-top:5px; color:#64748b;">${l}</th>`).join('');
+      const downFootLabels = m.lenLabels.map(l => `<th style="padding-top:5px; color:#64748b;">${l}</th>`).join('');
 
       // 5. Light Extremes & Gradient Breakdown
       const st = data.baseStats;
@@ -5992,12 +6043,12 @@
         if (!buckets || !buckets.length) return `<div style="font-size:0.74rem; color:#94a3b8;">No sustained ${isUp ? 'uphill' : 'downhill'} &gt; 3%</div>`;
         return buckets.map((b, i) => {
           const pct = Math.max(10, Math.round((b.km / st.maxBucketKm) * 100));
-          const alpha = Math.max(0.22, 0.55 - i * 0.06);
-          const bg = isUp ? `rgba(220, 38, 38, ${alpha.toFixed(2)})` : `rgba(16, 185, 129, ${alpha.toFixed(2)})`;
+          const alpha = Math.max(0.24, 0.58 - i * 0.06);
+          const bg = isUp ? `rgba(0, 122, 255, ${alpha.toFixed(2)})` : `rgba(16, 185, 129, ${alpha.toFixed(2)})`;
           return `
             <div style="display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px; margin-bottom:4px;">
               <div class="cdd-light-bucket-track">
-                <div style="position:absolute; left:0; top:0; bottom:0; width:${pct}%; background:${bg}; border-radius:4px;"></div>
+                <div style="position:absolute; left:0; top:0; bottom:0; width:${pct}%; background:${bg}; border-radius:6px;"></div>
                 <span class="cdd-light-bucket-text">${b.label} <span style="opacity:0.65; font-weight:600;">×${b.count}</span></span>
               </div>
               <span style="font-size:0.72rem; font-weight:800; color:#334155; font-variant-numeric:tabular-nums; min-width:46px; text-align:right;">${fmtDistVal(b.km, 1)}</span>
@@ -6007,24 +6058,32 @@
       };
 
       body.innerHTML = `
-        <!-- 1. COLORED TERRAIN ELEVATION PROFILE -->
-        <div class="cdd-card">
+        <!-- 1. DARK-STAGE INTERACTIVE TERRAIN PROFILE -->
+        <div class="cdd-card dark-stage">
           <div class="cdd-card-title">
             <span>Terrain &amp; Gradient Profile</span>
-            <span id="cdd-profile-readout" style="color:#007aff; text-transform:none; font-weight:800; font-size:0.78rem;">Min ${fmtEleVal(minE)} · Max ${fmtEleVal(maxE)}</span>
+            <span id="cdd-profile-readout" style="color:#38bdf8; text-transform:none; font-weight:800; font-size:0.78rem;">Min ${fmtEleVal(minE)} · Max ${fmtEleVal(maxE)}</span>
           </div>
           <div id="cdd-profile-wrap" class="cdd-profile-wrap">
-            <svg width="100%" viewBox="0 0 ${svgW} ${svgH}" style="display:block; overflow:visible;">
+            <div id="cdd-profile-tooltip" class="cdd-profile-tooltip"></div>
+            <svg id="cdd-profile-svg" width="100%" viewBox="0 0 ${svgW} ${svgH}" style="display:block; overflow:visible;">
               ${gridSvg}
               ${slicesSvg}
-              <path d="${topLineD}" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-              <line id="cdd-cursor-line" x1="0" y1="${mT}" x2="0" y2="${mT + plotH}" stroke="#007aff" stroke-width="1.4" stroke-dasharray="3,3" style="display:none;"/>
-              <circle id="cdd-cursor-dot" cx="0" cy="0" r="4" fill="#007aff" stroke="#ffffff" stroke-width="2" style="display:none;"/>
+              <path d="${topLineD}" fill="none" stroke="#f8fafc" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+              <line id="cdd-cursor-line" x1="0" y1="${mT}" x2="0" y2="${mT + plotH}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3" style="display:none;"/>
+              <circle id="cdd-cursor-dot" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2" style="display:none;"/>
             </svg>
+          </div>
+          <div class="cdd-legend-row" style="color:#94a3b8; padding-top:0;">
+            <span><span class="cdd-legend-swatch" style="background:#f43f5e;"></span>Steep Climb &gt;12%</span>
+            <span><span class="cdd-legend-swatch" style="background:#f97316;"></span>Climb 6–12%</span>
+            <span><span class="cdd-legend-swatch" style="background:#38bdf8;"></span>Gentle 3–6%</span>
+            <span><span class="cdd-legend-swatch" style="background:#64748b;"></span>Flat</span>
+            <span><span class="cdd-legend-swatch" style="background:#10b981;"></span>Descent</span>
           </div>
         </div>
 
-        <!-- 2. CLIMBS / DESCENTS SWITCHER + TABLE -->
+        <!-- 2. CLIMBS / DESCENTS EXPLORER -->
         <div class="cdd-card">
           <div class="cdd-tabs-bar">
             <div class="cdd-seg-switch">
@@ -6043,9 +6102,9 @@
               <thead>
                 <tr>
                   <th>${isClimbTab ? 'Climb' : 'Descent'}</th>
-                  <th>Where</th>
-                  <th>${isClimbTab ? 'D+' : 'D-'}</th>
-                  <th>Gradient</th>
+                  <th>Segment</th>
+                  <th>${isClimbTab ? 'Elevation Gain' : 'Elevation Loss'}</th>
+                  <th>Average &amp; Peak Grade</th>
                 </tr>
               </thead>
               <tbody>
@@ -6055,62 +6114,80 @@
           </div>
 
           <div class="cdd-legend-row">
-            <span><span class="cdd-legend-dot" style="background:#3f6212;"></span>Gentle &lt;8%</span>
-            <span><span class="cdd-legend-dot" style="background:#854d0e;"></span>Steady 8–12%</span>
-            <span><span class="cdd-legend-dot" style="background:#c2410c;"></span>Steep ${isClimbTab ? '12–18%' : '12–16%'}</span>
-            <span><span class="cdd-legend-dot" style="background:#b91c1c;"></span>Very steep ${isClimbTab ? '18%+' : '16%+'}</span>
-            <span style="margin-left:auto; color:#94a3b8;">Tick on each bar marks steepest pitch.</span>
+            <span><span class="cdd-legend-swatch" style="background:#0d9488;"></span>Gentle &lt;8%</span>
+            <span><span class="cdd-legend-swatch" style="background:#0284c7;"></span>Steady 8–12%</span>
+            <span><span class="cdd-legend-swatch" style="background:#d97706;"></span>Steep ${isClimbTab ? '12–18%' : '12–16%'}</span>
+            <span><span class="cdd-legend-swatch" style="background:#e11d48;"></span>Very steep ${isClimbTab ? '18%+' : '16%+'}</span>
+            <span style="margin-left:auto; color:#94a3b8;">Diamond marks steepest pitch.</span>
           </div>
         </div>
 
-        <!-- 3. KM-EFFORT BREAKDOWN -->
+        <!-- 3. ATLAS EFFORT SCORE (RING + TILES) -->
         <div class="cdd-card">
           <div class="cdd-card-title">
-            <span>${effUnitName} Breakdown</span>
-            <span style="text-transform:none; font-weight:600; color:#94a3b8;">100 m D+ = +1 km-effort · 200 m D- = +1 km-effort</span>
+            <span>Atlas ${effUnitName} Breakdown</span>
+            <span style="text-transform:none; font-weight:600; color:#94a3b8;">+1 km-effort per 100 m D+ · +1 per 200 m D-</span>
           </div>
-          <div class="cdd-effort-total">
-            <span class="cdd-effort-num">${effTotal.toFixed(1)}</span>
-            <span style="font-size:0.76rem; font-weight:800; color:#64748b; letter-spacing:0.8px;">${effUnitName} TOTAL</span>
-          </div>
-          <div class="cdd-effort-bar">
-            <div style="width:${effFlatPct.toFixed(1)}%; background:#52606d;"></div>
-            <div style="width:${effClimbPct.toFixed(1)}%; background:#92581d;"></div>
-            <div style="width:${effDescPct.toFixed(1)}%; background:#2563eb;"></div>
-          </div>
-          <div class="cdd-effort-rows">
-            <div class="cdd-effort-row">
-              <span><span class="cdd-legend-dot" style="background:#52606d;"></span>flat</span>
-              <span style="font-variant-numeric:tabular-nums;">${effFlat.toFixed(1)}</span>
+          <div class="cdd-effort-layout">
+            <div class="cdd-effort-ring-wrap">
+              <svg width="148" height="148" viewBox="0 0 148 148" style="transform:rotate(-90deg);">
+                <circle cx="74" cy="74" r="${ringR}" fill="none" stroke="#e2e8f0" stroke-width="13"/>
+                <circle cx="74" cy="74" r="${ringR}" fill="none" stroke="#475569" stroke-width="13"
+                  stroke-dasharray="${segFlatLen.toFixed(1)} ${ringC.toFixed(1)}" stroke-dashoffset="0"/>
+                <circle cx="74" cy="74" r="${ringR}" fill="none" stroke="#007aff" stroke-width="13"
+                  stroke-dasharray="${segClimbLen.toFixed(1)} ${ringC.toFixed(1)}" stroke-dashoffset="${(-segFlatLen).toFixed(1)}"/>
+                <circle cx="74" cy="74" r="${ringR}" fill="none" stroke="#10b981" stroke-width="13"
+                  stroke-dasharray="${segDescLen.toFixed(1)} ${ringC.toFixed(1)}" stroke-dashoffset="${(-(segFlatLen + segClimbLen)).toFixed(1)}"/>
+              </svg>
+              <div class="cdd-effort-ring-center">
+                <span class="cdd-effort-ring-num">${effTotal.toFixed(1)}</span>
+                <span class="cdd-effort-ring-lbl">${effUnitName}</span>
+              </div>
             </div>
-            <div class="cdd-effort-row">
-              <span><span class="cdd-legend-dot" style="background:#92581d;"></span>climb</span>
-              <span style="font-variant-numeric:tabular-nums;">${effClimb.toFixed(1)}</span>
-            </div>
-            <div class="cdd-effort-row">
-              <span><span class="cdd-legend-dot" style="background:#2563eb;"></span>descent</span>
-              <span style="font-variant-numeric:tabular-nums;">${effDesc.toFixed(1)}</span>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="cdd-effort-tiles">
+                <div class="cdd-effort-tile">
+                  <span class="cdd-effort-tile-lbl">Base Distance</span>
+                  <span class="cdd-effort-tile-val">${effFlat.toFixed(1)}</span>
+                  <span class="cdd-effort-tile-pct">${Math.round(effFlatPct)}% of load</span>
+                </div>
+                <div class="cdd-effort-tile climb">
+                  <span class="cdd-effort-tile-lbl">Climbing Load</span>
+                  <span class="cdd-effort-tile-val" style="color:#007aff;">+${effClimb.toFixed(1)}</span>
+                  <span class="cdd-effort-tile-pct">${Math.round(effClimbPct)}% of load</span>
+                </div>
+                <div class="cdd-effort-tile descent">
+                  <span class="cdd-effort-tile-lbl">Descent Load</span>
+                  <span class="cdd-effort-tile-val" style="color:#059669;">+${effDesc.toFixed(1)}</span>
+                  <span class="cdd-effort-tile-pct">${Math.round(effDescPct)}% of load</span>
+                </div>
+              </div>
+              <div class="cdd-effort-bar">
+                <div style="width:${effFlatPct.toFixed(1)}%; background:#475569; border-radius:99px;"></div>
+                <div style="width:${effClimbPct.toFixed(1)}%; background:#007aff; border-radius:99px;"></div>
+                <div style="width:${effDescPct.toFixed(1)}%; background:#10b981; border-radius:99px;"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 4. GRADIENT MATRIX + EXTREMES + GRADIENT BREAKDOWN -->
+        <!-- 4. DUAL-COLOR GRADIENT MATRIX + EXTREMES + BREAKDOWN -->
         <div class="cdd-3col-grid">
           <div class="cdd-light-subpanel">
             <div class="cdd-card-title"><span>Gradient Matrix</span></div>
-            <div style="display:grid; grid-template-columns:1fr 34px 1fr; text-align:center; font-size:0.64rem; font-weight:800; color:#64748b; letter-spacing:0.6px;">
-              <span>↑ UPHILL</span><span></span><span>↓ DOWNHILL</span>
+            <div style="display:grid; grid-template-columns:1fr 38px 1fr; text-align:center; font-size:0.64rem; font-weight:800; letter-spacing:0.6px;">
+              <span style="color:#007aff;">↑ UPHILL</span><span></span><span style="color:#059669;">↓ DOWNHILL</span>
             </div>
             <table class="cdd-matrix-table">
               <tbody>${matrixRowsHtml}</tbody>
               <tfoot>
-                <tr>${upFootLabels}<th style="padding-top:5px; border:none; color:#94a3b8;">km</th>${downFootLabels}</tr>
+                <tr>${upFootLabels}<th style="padding-top:5px; color:#94a3b8;">km</th>${downFootLabels}</tr>
               </tfoot>
             </table>
           </div>
 
           <div class="cdd-light-subpanel">
-            <div class="cdd-card-title"><span>Extremes</span></div>
+            <div class="cdd-card-title"><span>Course Extremes</span></div>
             <div class="cdd-light-extreme-grid">
               <div class="cdd-light-extreme">
                 <div class="ca-extreme-head">${buildSlopeIconSvg('up')}<span>Longest Climb</span></div>
@@ -6139,58 +6216,89 @@
             <div class="cdd-card-title"><span>Gradient Breakdown</span></div>
             <div style="display:flex; flex-direction:column; gap:5px;">
               <div class="ca-stack-labels" style="font-size:0.7rem;">
-                <span style="color:#dc2626;">${st.upPct}% / ${fmtDistNum(st.upKm, 1)}${distUnitLabel()}</span>
-                <span style="color:#a16207; text-align:center;">${st.flatPct}% / ${fmtDistNum(st.flatKm, 1)}${distUnitLabel()}</span>
-                <span style="color:#059669; text-align:right;">${st.downPct}% / ${fmtDistNum(st.downKm, 1)}${distUnitLabel()}</span>
+                <span style="color:#007aff;">↑ ${st.upPct}% / ${fmtDistNum(st.upKm, 1)}${distUnitLabel()}</span>
+                <span style="color:#64748b; text-align:center;">${st.flatPct}% / ${fmtDistNum(st.flatKm, 1)}${distUnitLabel()}</span>
+                <span style="color:#059669; text-align:right;">↓ ${st.downPct}% / ${fmtDistNum(st.downKm, 1)}${distUnitLabel()}</span>
               </div>
               <div class="ca-stack-bar" style="background:#f1f5f9;">
-                <div class="ca-stack-seg" style="width:${st.upPct}%; background:#ef4444;"></div>
-                <div class="ca-stack-seg" style="width:${st.flatPct}%; background:#e5c07b;"></div>
-                <div class="ca-stack-seg" style="width:${st.downPct}%; background:#34d399;"></div>
+                <div class="ca-stack-seg" style="width:${st.upPct}%; background:#007aff;"></div>
+                <div class="ca-stack-seg" style="width:${st.flatPct}%; background:#94a3b8;"></div>
+                <div class="ca-stack-seg" style="width:${st.downPct}%; background:#10b981;"></div>
               </div>
             </div>
             <div>
-              <div style="font-size:0.62rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:4px;">↑ Uphill</div>
+              <div style="font-size:0.62rem; font-weight:800; color:#007aff; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:4px;">↑ Uphill</div>
               ${renderLightBuckets(st.uphillBuckets, true)}
             </div>
             <div>
-              <div style="font-size:0.62rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:4px;">↓ Downhill</div>
+              <div style="font-size:0.62rem; font-weight:800; color:#059669; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:4px;">↓ Downhill</div>
               ${renderLightBuckets(st.downhillBuckets, false)}
             </div>
           </div>
         </div>
       `;
 
-      // Interactive hover on colored terrain profile
-      const pWrap = document.getElementById('cdd-profile-wrap');
+      // Zero-lag distance-interpolated hover on the SVG profile
+      const pSvg = document.getElementById('cdd-profile-svg');
       const pReadout = document.getElementById('cdd-profile-readout');
+      const pTip = document.getElementById('cdd-profile-tooltip');
       const cLine = document.getElementById('cdd-cursor-line');
       const cDot = document.getElementById('cdd-cursor-dot');
-      if (pWrap && pReadout && cLine && cDot) {
+
+      if (pSvg && pReadout && cLine && cDot) {
         const defaultTxt = `Min ${fmtEleVal(minE)} · Max ${fmtEleVal(maxE)}`;
-        pWrap.addEventListener('mousemove', (e) => {
-          const rect = pWrap.getBoundingClientRect();
-          const svgX = ((e.clientX - rect.left) / rect.width) * svgW;
-          const ratio = Math.max(0, Math.min(1, (svgX - mL) / plotW));
-          const idx = Math.min(pDists.length - 1, Math.round(ratio * (pDists.length - 1)));
-          const [px, py] = linePts[idx];
-          cLine.setAttribute('x1', px.toFixed(1));
-          cLine.setAttribute('x2', px.toFixed(1));
+        const updateCursor = (clientX) => {
+          const rect = pSvg.getBoundingClientRect();
+          if (!rect.width) return;
+          const svgX = ((clientX - rect.left) / rect.width) * svgW;
+          const clampedSvgX = Math.max(mL, Math.min(mL + plotW, svgX));
+          const ratio = (clampedSvgX - mL) / plotW;
+          const targetKm = ratio * data.totalKm;
+
+          // Binary search pDists for targetKm -> exact 1:1 tracking with mouse
+          let lo = 0, hi = pDists.length - 1;
+          while (lo < hi - 1) {
+            const mid = (lo + hi) >> 1;
+            if (pDists[mid] <= targetKm) lo = mid;
+            else hi = mid;
+          }
+          const d0 = pDists[lo], d1 = pDists[hi];
+          const segSpan = d1 - d0;
+          const frac = segSpan > 1e-6 ? Math.max(0, Math.min(1, (targetKm - d0) / segSpan)) : 0;
+          const interpEle = pElevs[lo] + (pElevs[hi] - pElevs[lo]) * frac;
+          const py = toY(interpEle);
+
+          // Local smoothed grade over a ~200m window around lo
+          const gLo = Math.max(0, lo - 1);
+          const gHi = Math.min(pDists.length - 1, hi + 1);
+          const gDist = pDists[gHi] - pDists[gLo];
+          const g = gDist > 0.005 ? ((pElevs[gHi] - pElevs[gLo]) / (gDist * 1000)) * 100 : 0;
+          const gSign = g >= 0 ? '+' : '';
+
+          cLine.setAttribute('x1', clampedSvgX.toFixed(1));
+          cLine.setAttribute('x2', clampedSvgX.toFixed(1));
           cLine.style.display = 'block';
-          cDot.setAttribute('cx', px.toFixed(1));
+          cDot.setAttribute('cx', clampedSvgX.toFixed(1));
           cDot.setAttribute('cy', py.toFixed(1));
           cDot.style.display = 'block';
 
-          const prevI = Math.max(0, idx - 1);
-          const nextI = Math.min(pDists.length - 1, idx + 1);
-          const dKm = pDists[nextI] - pDists[prevI];
-          const g = dKm > 0.005 ? ((pElevs[nextI] - pElevs[prevI]) / (dKm * 1000)) * 100 : 0;
-          const gSign = g >= 0 ? '+' : '';
-          pReadout.textContent = `${fmtDistVal(pDists[idx], 1)} · ${fmtEleVal(pElevs[idx])} · ${gSign}${g.toFixed(1)}%`;
-        });
-        pWrap.addEventListener('mouseleave', () => {
+          const labelTxt = `${fmtDistVal(targetKm, 1)} · ${fmtEleVal(interpEle)} · ${gSign}${g.toFixed(1)}%`;
+          pReadout.textContent = labelTxt;
+
+          if (pTip) {
+            const pxX = (clampedSvgX / svgW) * rect.width;
+            const safeLeft = Math.max(78, Math.min(rect.width - 78, pxX));
+            pTip.textContent = labelTxt;
+            pTip.style.left = `${safeLeft.toFixed(1)}px`;
+            pTip.style.display = 'block';
+          }
+        };
+
+        pSvg.addEventListener('pointermove', (e) => updateCursor(e.clientX));
+        pSvg.addEventListener('pointerleave', () => {
           cLine.style.display = 'none';
           cDot.style.display = 'none';
+          if (pTip) pTip.style.display = 'none';
           pReadout.textContent = defaultTxt;
         });
       }
