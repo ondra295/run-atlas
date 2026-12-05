@@ -834,9 +834,9 @@
     /* EDITORIAL JOURNAL DETAIL IN SIDEBAR + ELEVATION SPARKLINE */
     .detail-view-wrap { display: flex; flex-direction: column; gap: 14px; }
     .detail-hero-banner {
-      height: 130px; border-radius: 12px; overflow: hidden; background-size: cover; background-position: center;
-      position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      height: 220px; border-radius: 14px; overflow: hidden; background-size: cover; background-position: center;
+      position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.14);
     }
     .detail-hero-img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
@@ -1096,7 +1096,7 @@
       display: none; flex-direction: column; gap: 7px;
     }
     .cover-crop-stage {
-      position: relative; width: 100%; height: 130px; border-radius: 10px; overflow: hidden;
+      position: relative; width: 100%; height: 205px; border-radius: 10px; overflow: hidden;
       background: #0f172a; border: 1px solid #cbd5e1; cursor: grab; user-select: none; touch-action: none;
     }
     .cover-crop-stage:active { cursor: grabbing; }
@@ -1336,6 +1336,222 @@
       .cat-prev-grad-pills { grid-template-columns: 1fr; }
     }
 
+
+    /* === V56: GLOBAL UNIT TOGGLE (KM / MI) === */
+    .unit-toggle-pill {
+      display: inline-flex; align-items: center;
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 2px; gap: 2px;
+    }
+    .unit-toggle-btn {
+      border: none; background: transparent; color: #94a3b8;
+      padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease; letter-spacing: 0.4px;
+    }
+    .unit-toggle-btn:hover { color: #f8fafc; }
+    .unit-toggle-btn.active {
+      background: #007aff; color: #ffffff;
+    }
+
+    /* === V56: RIGHT FLOATING COURSE DEEP-DIVE BUTTON === */
+    #btn-course-deepdive {
+      position: absolute; top: 86px; right: 14px; z-index: 1200;
+      display: none; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 11px;
+      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16); color: #f8fafc;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.2px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    #btn-course-deepdive:hover {
+      border-color: #38bdf8; color: #38bdf8; transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.35);
+    }
+
+    /* === V56: COURSE DEEP-DIVE MODAL === */
+    #course-deepdive-modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(7px); z-index: 4400; align-items: center; justify-content: center; padding: 18px;
+    }
+    .cdd-dialog {
+      background: #f8f9fb; width: 100%; max-width: 980px; max-height: 92vh;
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 28px 72px rgba(15, 23, 42, 0.5); border: 1px solid #cbd5e1;
+    }
+    .cdd-header {
+      padding: 16px 24px; background: #0f172a; color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0;
+    }
+    .cdd-body {
+      padding: 20px 24px 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;
+    }
+    .cdd-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 18px 20px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .cdd-card-title {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px;
+      color: #64748b; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .cdd-profile-wrap {
+      position: relative; width: 100%; cursor: crosshair; user-select: none;
+    }
+    .cdd-tabs-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .cdd-seg-switch {
+      display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 10px; gap: 3px;
+    }
+    .cdd-seg-btn {
+      border: none; background: transparent; color: #475569;
+      padding: 7px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .cdd-seg-btn:hover { color: #0f172a; }
+    .cdd-seg-btn.active {
+      background: #ffffff; color: #007aff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Climbs / Descents 3-card KPI row */
+    .cdd-kpi-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .cdd-kpi-box {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .cdd-kpi-box.sting {
+      background: #fef2f2; border-color: #fecaca;
+    }
+    .cdd-kpi-lbl {
+      font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #64748b;
+    }
+    .cdd-kpi-box.sting .cdd-kpi-lbl { color: #b91c1c; }
+    .cdd-kpi-val {
+      font-size: 1.45rem; font-weight: 900; color: #0f172a; line-height: 1.15; font-variant-numeric: tabular-nums;
+    }
+    .cdd-kpi-sub {
+      font-size: 0.76rem; color: #64748b; font-weight: 600; line-height: 1.35;
+    }
+
+    /* Climbs / Descents table */
+    .cdd-table-wrap {
+      width: 100%; overflow-x: auto;
+    }
+    .cdd-table {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem;
+    }
+    .cdd-table th {
+      text-align: left; font-size: 0.65rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.7px; color: #94a3b8; padding: 0 10px 10px; border-bottom: 1px solid #e2e8f0;
+    }
+    .cdd-table td {
+      padding: 11px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: #0f172a;
+    }
+    .cdd-table tr:last-child td { border-bottom: none; }
+    .cdd-num-badge {
+      width: 26px; height: 26px; border-radius: 50%; color: #ffffff;
+      font-size: 0.76rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .cdd-tag-pill {
+      display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 0.66rem; font-weight: 700;
+      background: #f1f5f9; color: #475569; margin-right: 4px; margin-top: 3px;
+    }
+    .cdd-tag-pill.late { background: #fee2e2; color: #b91c1c; }
+    .cdd-tag-pill.accent { background: #eff6ff; color: #0369a1; }
+    .cdd-mini-bar-bg {
+      width: 100%; max-width: 110px; height: 5px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 5px;
+    }
+    .cdd-mini-bar-fill { height: 100%; border-radius: 99px; background: #475569; }
+    .cdd-grad-bar-track {
+      position: relative; width: 170px; height: 7px; border-radius: 99px;
+      background: linear-gradient(90deg, #dcfce7 0%, #fef3c7 40%, #fed7aa 70%, #fecaca 100%);
+      overflow: visible;
+    }
+    .cdd-grad-bar-fill {
+      height: 100%; border-radius: 99px;
+    }
+    .cdd-grad-tick {
+      position: absolute; top: -3px; width: 2px; height: 13px; background: #0f172a; border-radius: 1px;
+    }
+    .cdd-legend-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+      font-size: 0.72rem; color: #64748b; font-weight: 600; padding-top: 4px;
+    }
+    .cdd-legend-dot {
+      width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: -1px;
+    }
+
+    /* KM-Effort Card */
+    .cdd-effort-total {
+      display: flex; align-items: baseline; gap: 10px;
+    }
+    .cdd-effort-num {
+      font-size: 2rem; font-weight: 900; color: #92581d; line-height: 1; font-variant-numeric: tabular-nums;
+    }
+    .cdd-effort-bar {
+      display: flex; width: 100%; height: 10px; border-radius: 99px; overflow: hidden; background: #e2e8f0;
+    }
+    .cdd-effort-rows {
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .cdd-effort-row {
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.86rem; font-weight: 700; color: #334155;
+    }
+
+    /* 3-Panel Gradient Matrix + Extremes + Breakdown */
+    .cdd-3col-grid {
+      display: grid; grid-template-columns: 1.25fr 0.95fr 1.1fr; gap: 16px;
+    }
+    .cdd-light-subpanel {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .cdd-matrix-table {
+      width: 100%; border-collapse: collapse; table-layout: fixed;
+    }
+    .cdd-matrix-table th, .cdd-matrix-table td {
+      text-align: center; font-size: 0.64rem; font-weight: 700; padding: 3px 1px;
+      border: 1px solid #f1f5f9; font-variant-numeric: tabular-nums;
+    }
+    .cdd-matrix-table td.band-lbl {
+      background: #f8fafc; color: #475569; font-weight: 800; width: 34px; border-color: #e2e8f0;
+    }
+    .cdd-matrix-cell {
+      height: 24px; color: #ffffff; font-weight: 800; border-radius: 2px;
+    }
+    .cdd-light-extreme-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .cdd-light-extreme {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 11px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .cdd-light-extreme-val {
+      font-size: 1.15rem; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums;
+    }
+    .cdd-light-extreme-sub {
+      font-size: 0.7rem; color: #64748b; font-weight: 600; font-variant-numeric: tabular-nums;
+    }
+    .cdd-light-bucket-track {
+      position: relative; height: 21px; border-radius: 4px; background: #f8fafc; overflow: hidden;
+      display: flex; align-items: center; padding: 0 7px;
+    }
+    .cdd-light-bucket-text {
+      position: relative; z-index: 2; font-size: 0.7rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 900px) {
+      .cdd-kpi-3, .cdd-3col-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      #btn-course-deepdive { top: 84px; right: 10px; padding: 7px 11px; font-size: 0.72rem; }
+      .cdd-body { padding: 14px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1371,6 +1587,10 @@
       </div>
 
       <div class="top-bar-right" id="top-bar-actions">
+        <div id="unit-toggle-wrap" class="unit-toggle-pill" title="Switch distance &amp; elevation units">
+          <button type="button" id="btn-unit-km" class="unit-toggle-btn active" onclick="setUnitPref('km')">KM</button>
+          <button type="button" id="btn-unit-mi" class="unit-toggle-btn" onclick="setUnitPref('mi')">MI</button>
+        </div>
         <button id="btn-quick-tour" class="pill-btn" onclick="startContextualTour()" style="background:#1e293b; border-color:#334155; color:#38bdf8;" title="Interactive Map Guide">
           🗺️ Quick Tour
         </button>
@@ -1515,6 +1735,14 @@
 
         <!-- LEFT FLOATING GRADIENT BREAKDOWN BOX (GPX ONLY) -->
         <div id="hud-gradient-box"></div>
+
+        <!-- RIGHT FLOATING COURSE DEEP-DIVE BUTTON (GPX ONLY) -->
+        <button type="button" id="btn-course-deepdive" onclick="openCourseDeepDiveModal()" title="Open full GPX terrain, climbs &amp; effort breakdown">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          <span>Course Deep-Dive</span>
+        </button>
 
         <!-- FLOATING TELEMETRY HUD -->
         <div id="floating-hud-panel">
@@ -1991,6 +2219,21 @@
     </div>
   </div>
 
+  <!-- 3C. COURSE DEEP-DIVE MODAL (GPX TERRAIN, CLIMBS, DESCENTS, EFFORT, MATRIX) -->
+  <div id="course-deepdive-modal" onclick="if (event.target === this) closeCourseDeepDiveModal()">
+    <div class="cdd-dialog">
+      <div class="cdd-header">
+        <div style="min-width:0;">
+          <div style="font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.9px; color:#38bdf8; margin-bottom:2px;">GPX Course Analysis</div>
+          <h2 id="cdd-title" style="font-size:1.3rem; font-weight:900; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Course Deep-Dive</h2>
+          <div id="cdd-subtitle" style="font-size:0.8rem; color:#94a3b8; font-weight:600; margin-top:2px;"></div>
+        </div>
+        <button type="button" onclick="closeCourseDeepDiveModal()" style="background:rgba(255,255,255,0.12); border:none; color:#ffffff; width:34px; height:34px; border-radius:9px; font-size:1.25rem; cursor:pointer; flex-shrink:0;" title="Close">&times;</button>
+      </div>
+      <div id="cdd-body" class="cdd-body"></div>
+    </div>
+  </div>
+
   <!-- 4. FULLSCREEN PHOTO GALLERY LIGHTBOX -->
   <div id="photo-lightbox" onclick="if (event.target === this) closePhotoLightbox()">
     <button class="lightbox-close-btn" onclick="closePhotoLightbox()" title="Close (Esc)">&times;</button>
@@ -2060,6 +2303,86 @@
 
     let chipSelections = { status: 'done', surface: 'road', difficulty: 'stredni' };
     let userHomeCoords = JSON.parse(localStorage.getItem('runatlas_home_coords')) || null;
+
+    // === V56: GLOBAL UNIT PREFERENCE (KM / MI) ===
+    const KM_TO_MI = 0.6213711922;
+    const M_TO_FT = 3.280839895;
+    let userUnitPref = (localStorage.getItem('runatlas_unit_pref') === 'mi') ? 'mi' : 'km';
+
+    function isMiles() { return userUnitPref === 'mi'; }
+    function distUnitLabel() { return isMiles() ? 'mi' : 'km'; }
+    function eleUnitLabel() { return isMiles() ? 'ft' : 'm'; }
+
+    function kmToDisplay(km) { return isMiles() ? km * KM_TO_MI : km; }
+    function mToDisplay(m) { return isMiles() ? m * M_TO_FT : m; }
+
+    function fmtDistVal(km, decimals = 1) {
+      if (km == null || isNaN(km)) return '—';
+      return kmToDisplay(km).toFixed(decimals) + ' ' + distUnitLabel();
+    }
+
+    function fmtDistNum(km, decimals = 1) {
+      if (km == null || isNaN(km)) return '—';
+      return kmToDisplay(km).toFixed(decimals);
+    }
+
+    function fmtEleVal(m, { signed = false, negative = false } = {}) {
+      if (m == null || isNaN(m)) return '—';
+      const val = Math.round(mToDisplay(Math.abs(m)));
+      const prefix = negative ? '-' : (signed ? '+' : '');
+      return `${prefix}${val.toLocaleString()} ${eleUnitLabel()}`;
+    }
+
+    function fmtStoredDist(rawStr) {
+      if (!rawStr) return '-';
+      const n = parseMetricNumber(rawStr);
+      if (isNaN(n) || n <= 0) return rawStr;
+      if (!isMiles()) return rawStr;
+      const mi = n * KM_TO_MI;
+      return `${mi >= 100 ? Math.round(mi) : mi.toFixed(1)} mi`;
+    }
+
+    function fmtStoredEle(rawStr) {
+      if (!rawStr) return '-';
+      const n = parseMetricNumber(rawStr);
+      if (isNaN(n) || n <= 0) return rawStr;
+      if (!isMiles()) return rawStr;
+      const ft = Math.round(n * M_TO_FT);
+      const hasPlus = String(rawStr).trim().startsWith('+');
+      return `${hasPlus ? '+' : ''}${ft.toLocaleString()} ft`;
+    }
+
+    function syncUnitToggleUI() {
+      const btnKm = document.getElementById('btn-unit-km');
+      const btnMi = document.getElementById('btn-unit-mi');
+      if (btnKm) btnKm.classList.toggle('active', !isMiles());
+      if (btnMi) btnMi.classList.toggle('active', isMiles());
+    }
+
+    function setUnitPref(unit, { silent = false } = {}) {
+      const normalized = (unit === 'mi') ? 'mi' : 'km';
+      userUnitPref = normalized;
+      localStorage.setItem('runatlas_unit_pref', normalized);
+      if (currentUser && currentUser.id && !isDemoMode && !isReadOnlyShared) {
+        localStorage.setItem(`runatlas_unit_pref_${currentUser.id}`, normalized);
+        supabaseClient.auth.updateUser({ data: { unit_pref: normalized } }).catch(() => {});
+      }
+      syncUnitToggleUI();
+
+      // Re-render current views with updated units
+      if (currentDetailItem) {
+        showDetail(currentDetailItem);
+      } else {
+        renderAll();
+      }
+      const cddModal = document.getElementById('course-deepdive-modal');
+      if (cddModal && cddModal.style.display === 'flex') {
+        renderCourseDeepDiveBody();
+      }
+      if (!silent) {
+        showToast(`Units switched to ${normalized === 'mi' ? 'Miles & Feet (mi / ft)' : 'Kilometers & Meters (km / m)'}.`);
+      }
+    }
 
     // TOAST & DIALOGS
     function showToast(message, icon = '✨') {
@@ -2864,6 +3187,7 @@
       const sharedUser = params.get('u');
       const initialView = params.get('view');
 
+      syncUnitToggleUI();
       refreshHomeMarker();
       await loadFeaturedCatalogList();
 
@@ -2947,6 +3271,22 @@
           currentUser = user;
           const fallbackUsername = currentUser.email ? currentUser.email.split('@')[0] : 'Profile';
           document.getElementById('label-user').textContent = fallbackUsername;
+
+          // Restore Unit Preference (km / mi) from Supabase user account
+          const metaUnit = currentUser.user_metadata?.unit_pref;
+          const userUnitKey = `runatlas_unit_pref_${currentUser.id}`;
+          if (metaUnit === 'mi' || metaUnit === 'km') {
+            userUnitPref = metaUnit;
+            localStorage.setItem(userUnitKey, metaUnit);
+            localStorage.setItem('runatlas_unit_pref', metaUnit);
+          } else {
+            const localUnit = localStorage.getItem(userUnitKey) || localStorage.getItem('runatlas_unit_pref');
+            if (localUnit === 'mi' || localUnit === 'km') {
+              userUnitPref = localUnit;
+              supabaseClient.auth.updateUser({ data: { unit_pref: localUnit } }).catch(() => {});
+            }
+          }
+          syncUnitToggleUI();
 
           // Restore Home Base from Supabase user account (with automatic one-time migration from localStorage)
           const metaHome = currentUser.user_metadata?.home_coords;
@@ -3839,7 +4179,7 @@
             const groupItems = groupsMap.get(yKey);
             const isOpen = (openYearKey === yKey);
             const totalKm = Math.round(groupItems.reduce((acc, it) => acc + parseKm(it.distance), 0));
-            const kmText = totalKm > 0 ? ` • ${totalKm.toLocaleString()} km` : '';
+            const kmText = totalKm > 0 ? ` • ${Math.round(kmToDisplay(totalKm)).toLocaleString()} ${distUnitLabel()}` : '';
             const countText = `${groupItems.length} ${groupItems.length === 1 ? unitWord[0] : unitWord[1]}${kmText}`;
 
             const section = document.createElement('div');
@@ -3882,7 +4222,7 @@
       if (sidebarDensity === 'compact') {
         card.className = 'race-card-compact';
         card.style.setProperty('--card-accent', accent);
-        const metaParts = [item.distance, item.elevation, item.surfaceLabel || 'Road'].filter(Boolean);
+        const metaParts = [item.distance ? fmtStoredDist(item.distance) : '', item.elevation ? fmtStoredEle(item.elevation) : '', item.surfaceLabel || 'Road'].filter(Boolean);
         const photoIcon = hasPhoto ? `<span title="${photos.length} photo(s)" style="opacity:0.75;">📷</span>` : '';
         const rightPill = (item.status === 'done' && item.resultTime)
           ? `<span class="compact-time-pill" style="color:#16a34a; background:#dcfce7;">⏱️ ${item.resultTime}</span>`
@@ -3931,8 +4271,8 @@
           </div>
           <div class="card-title-text" title="${item.name}">${item.name}</div>
           <div class="card-stats-pill-row">
-            <span class="card-stat-pill">${item.distance || '-'}</span>
-            <span class="card-stat-pill">${item.elevation || '-'}</span>
+            <span class="card-stat-pill">${fmtStoredDist(item.distance)}</span>
+            <span class="card-stat-pill">${fmtStoredEle(item.elevation)}</span>
             <span class="card-stat-pill">${item.surfaceLabel || 'Road'}</span>
             ${item.status === 'done' && item.resultTime ? `<span class="card-stat-pill" style="color:#16a34a; font-weight:800; background:#dcfce7; border-color:#bbf7d0;">⏱️ ${item.resultTime}</span>` : ''}
             ${item.status === 'planned' && item.ambitionTime ? `<span class="card-stat-pill" style="color:#b45309; font-weight:800; background:#fef3c7; border-color:#fde68a;">🎯 ${item.ambitionTime}</span>` : ''}
@@ -4590,7 +4930,7 @@
 
       const homeDist = computeDistanceFromHome(item.coords);
       const hasHome = homeDist !== null;
-      const homeDistLabel = hasHome ? `${homeDist.toLocaleString()} km` : (isReadOnlyShared ? 'N/A' : 'Set Home Base ➔');
+      const homeDistLabel = hasHome ? `${Math.round(kmToDisplay(homeDist)).toLocaleString()} ${distUnitLabel()}` : (isReadOnlyShared ? 'N/A' : 'Set Home Base ➔');
       const homeSubLabel = hasHome ? 'From Home Base' : (isReadOnlyShared ? 'Distance' : 'Click to set your location');
       const homeClickAttr = (!hasHome && !isReadOnlyShared) ? `onclick="handleHomeBaseClick()"` : '';
       const homeClickableClass = (!hasHome && !isReadOnlyShared) ? 'clickable' : '';
@@ -4599,8 +4939,8 @@
         const geo = detectGeoFromCoords(item.coords, item.name);
         cluster.innerHTML = `
           <div class="hud-box">
-            <div class="hud-box-metric" style="color:${getMemorableSurfaceTheme(item.surface).hudColor};">${item.distance || '-'}</div>
-            <div class="hud-box-sub">${item.elevation || 'Flat / Rolling'}</div>
+            <div class="hud-box-metric" style="color:${getMemorableSurfaceTheme(item.surface).hudColor};">${fmtStoredDist(item.distance)}</div>
+            <div class="hud-box-sub">${item.elevation ? fmtStoredEle(item.elevation) : 'Flat / Rolling'}</div>
             <div class="hud-box-lbl">Distance & Climb</div>
           </div>
           <div class="hud-box">
@@ -4625,8 +4965,8 @@
             <div class="hud-box-lbl">Performance Result</div>
           </div>
           <div class="hud-box">
-            <div class="hud-box-metric" style="color:#f8fafc;">${item.distance || '-'}</div>
-            <div class="hud-box-sub">${item.elevation || '-'} &bull; ${item.surfaceLabel || 'Road'}</div>
+            <div class="hud-box-metric" style="color:#f8fafc;">${fmtStoredDist(item.distance)}</div>
+            <div class="hud-box-sub">${fmtStoredEle(item.elevation)} &bull; ${item.surfaceLabel || 'Road'}</div>
             <div class="hud-box-lbl">Course Profile</div>
           </div>
           <div class="hud-box" style="flex: 1.15;">
@@ -4666,7 +5006,7 @@
           </div>
           <div class="hud-box">
             <div class="hud-box-metric" style="color:#f8fafc;">${item.ambitionTime || 'Finish strong'}</div>
-            <div class="hud-box-sub">${item.distance || '-'} &bull; ${item.elevation || '-'}</div>
+            <div class="hud-box-sub">${fmtStoredDist(item.distance)} &bull; ${fmtStoredEle(item.elevation)}</div>
             <div class="hud-box-lbl">Target Goal & Course</div>
           </div>
           <div class="hud-box ${homeClickableClass}" ${homeClickAttr}>
@@ -4686,8 +5026,8 @@
             <div class="hud-box-lbl">Ideal Season & Terrain</div>
           </div>
           <div class="hud-box">
-            <div class="hud-box-metric" style="color:#f8fafc;">${item.distance || 'TBD'}</div>
-            <div class="hud-box-sub">${item.elevation || 'Mountain / City'}</div>
+            <div class="hud-box-metric" style="color:#f8fafc;">${item.distance ? fmtStoredDist(item.distance) : 'TBD'}</div>
+            <div class="hud-box-sub">${item.elevation ? fmtStoredEle(item.elevation) : 'Mountain / City'}</div>
             <div class="hud-box-lbl">Distance & Climb</div>
           </div>
           <div class="hud-box ${homeClickableClass}" ${homeClickAttr}>
@@ -4716,6 +5056,8 @@
       document.getElementById('hud-elevation-box').innerHTML = '';
       const gradBox = document.getElementById('hud-gradient-box');
       if (gradBox) { gradBox.style.display = 'none'; gradBox.innerHTML = ''; }
+      const ddBtn = document.getElementById('btn-course-deepdive');
+      if (ddBtn) ddBtn.style.display = 'none';
       document.getElementById('floating-hud-panel').style.display = 'none';
       document.querySelector('.map-bottom-controls').style.display = 'flex';
       if (currentRouteLayer) {
@@ -4968,7 +5310,7 @@
     }
 
     function buildCourseAnalysisMarkup(stats, { showHeaderToggle = true, expandBuckets = false, ascentOverride = null, descentOverride = null } = {}) {
-      const fmtKm = v => (v < 10 ? v.toFixed(1) : v.toFixed(1)) + ' km';
+      const fmtKm = v => fmtDistVal(v, 1);
       const lc = stats.longestClimb;
       const ld = stats.longestDescent;
       const sc = stats.steepestClimb;
@@ -4990,7 +5332,7 @@
                 <div class="ca-bucket-bar-fill" style="width:${pct}%; background:${bg};"></div>
                 <span class="ca-bucket-bar-text">${b.label} <span style="opacity:0.75; font-weight:600;">×${b.count}</span></span>
               </div>
-              <span class="ca-bucket-km">${b.km.toFixed(1)} km</span>
+              <span class="ca-bucket-km">${fmtDistVal(b.km, 1)}</span>
             </div>
           `;
         }).join('');
@@ -5020,11 +5362,11 @@
         <div class="ca-ascent-grid">
           <div class="ca-ascent-card up">
             <span class="ca-ascent-lbl">Ascent</span>
-            <span class="ca-ascent-val" style="color:#4ade80;">+${dispAscent.toLocaleString()} m</span>
+            <span class="ca-ascent-val" style="color:#4ade80;">${fmtEleVal(dispAscent, { signed: true })}</span>
           </div>
           <div class="ca-ascent-card down">
             <span class="ca-ascent-lbl">Descent</span>
-            <span class="ca-ascent-val" style="color:#fb923c;">-${dispDescent.toLocaleString()} m</span>
+            <span class="ca-ascent-val" style="color:#fb923c;">${fmtEleVal(dispDescent, { negative: true })}</span>
           </div>
         </div>
 
@@ -5032,33 +5374,33 @@
           <div class="ca-extreme-card">
             <div class="ca-extreme-head">${buildSlopeIconSvg('up')}<span>Longest Climb</span></div>
             <div class="ca-extreme-val">${lc ? fmtKm(lc.km) : '—'}</div>
-            <div class="ca-extreme-sub">${lc ? `${Math.round(lc.avgGrade)}% · ${Math.round(lc.ele)}m+` : 'Flat course'}</div>
+            <div class="ca-extreme-sub">${lc ? `${Math.round(lc.avgGrade)}% · ${fmtEleVal(lc.ele, { signed: true })}` : 'Flat course'}</div>
           </div>
 
           <div class="ca-extreme-card">
             <div class="ca-extreme-head">${buildSlopeIconSvg('down')}<span>Longest Descent</span></div>
             <div class="ca-extreme-val">${ld ? fmtKm(ld.km) : '—'}</div>
-            <div class="ca-extreme-sub">${ld ? `${Math.round(ld.avgGrade)}% · ${Math.round(ld.ele)}m-` : 'Flat course'}</div>
+            <div class="ca-extreme-sub">${ld ? `${Math.round(ld.avgGrade)}% · ${fmtEleVal(ld.ele, { negative: true })}` : 'Flat course'}</div>
           </div>
 
           <div class="ca-extreme-card">
             <div class="ca-extreme-head">${buildSlopeIconSvg('up')}<span>Steepest Climb</span></div>
             <div class="ca-extreme-val">${sc ? `${Math.round(sc.grade)}%` : '—'}</div>
-            <div class="ca-extreme-sub">${sc ? `${sc.km.toFixed(1)} km · ${Math.round(sc.ele)}m+` : 'Flat course'}</div>
+            <div class="ca-extreme-sub">${sc ? `${fmtKm(sc.km)} · ${fmtEleVal(sc.ele, { signed: true })}` : 'Flat course'}</div>
           </div>
 
           <div class="ca-extreme-card">
             <div class="ca-extreme-head">${buildSlopeIconSvg('down')}<span>Steepest Descent</span></div>
             <div class="ca-extreme-val">${sd ? `${Math.round(sd.grade)}%` : '—'}</div>
-            <div class="ca-extreme-sub">${sd ? `${sd.km.toFixed(1)} km · ${Math.round(sd.ele)}m-` : 'Flat course'}</div>
+            <div class="ca-extreme-sub">${sd ? `${fmtKm(sd.km)} · ${fmtEleVal(sd.ele, { negative: true })}` : 'Flat course'}</div>
           </div>
         </div>
 
         <div style="display:flex; flex-direction:column; gap:4px;">
           <div class="ca-stack-labels">
-            <span style="color:#f87171;">↑ ${stats.upPct}% / ${stats.upKm.toFixed(1)}km</span>
-            <span style="color:#fbbf24; text-align:center;">${stats.flatPct}% / ${stats.flatKm.toFixed(1)}km</span>
-            <span style="color:#34d399; text-align:right;">↓ ${stats.downPct}% / ${stats.downKm.toFixed(1)}km</span>
+            <span style="color:#f87171;">↑ ${stats.upPct}% / ${fmtDistNum(stats.upKm, 1)}${distUnitLabel()}</span>
+            <span style="color:#fbbf24; text-align:center;">${stats.flatPct}% / ${fmtDistNum(stats.flatKm, 1)}${distUnitLabel()}</span>
+            <span style="color:#34d399; text-align:right;">↓ ${stats.downPct}% / ${fmtDistNum(stats.downKm, 1)}${distUnitLabel()}</span>
           </div>
           <div class="ca-stack-bar">
             <div class="ca-stack-seg" style="width:${stats.upPct}%; background:#ef4444;"></div>
@@ -5092,10 +5434,12 @@
       if (!gradBox) return;
       lastCourseAnalysisProfile = profileData || null;
       lastCourseAnalysisTotals = totalsOverride || null;
+      const ddBtn = document.getElementById('btn-course-deepdive');
       if (!profileData) {
         gradBox.style.display = 'none';
         gradBox.classList.remove('collapsed');
         gradBox.innerHTML = '';
+        if (ddBtn) ddBtn.style.display = 'none';
         return;
       }
       const dists = profileData.fullDistances || profileData.distances;
@@ -5104,8 +5448,10 @@
       if (!stats) {
         gradBox.style.display = 'none';
         gradBox.innerHTML = '';
+        if (ddBtn) ddBtn.style.display = 'none';
         return;
       }
+      if (ddBtn) ddBtn.style.display = 'inline-flex';
 
       if (courseAnalysisPanelCollapsed) {
         gradBox.classList.add('collapsed');
@@ -5127,6 +5473,727 @@
         });
       }
       gradBox.style.display = 'flex';
+    }
+
+
+    // === V56: COURSE DEEP-DIVE ANALYTICS ENGINE & MODAL ===
+    let cddActiveTab = 'climbs';
+
+    function computeCourseDeepDiveData(profileData, totalsOverride = null) {
+      const dists = profileData.fullDistances || profileData.distances;
+      const rawElevs = profileData.fullElevations || profileData.elevations;
+      if (!Array.isArray(dists) || !Array.isArray(rawElevs) || dists.length < 4) return null;
+
+      const elevs = smoothElevationSeries(rawElevs, 1);
+      const totalKm = dists[dists.length - 1] || 0;
+      if (totalKm <= 0.1) return null;
+
+      const baseStats = computeDetailedCourseAnalysis(dists, rawElevs);
+      if (!baseStats) return null;
+
+      const totalAscentM = (totalsOverride && typeof totalsOverride.ascent === 'number')
+        ? totalsOverride.ascent : Math.round(baseStats.totalAscent || 0);
+      const totalDescentM = (totalsOverride && typeof totalsOverride.descent === 'number')
+        ? totalsOverride.descent : Math.round(baseStats.totalDescent || 0);
+
+      // 1. KM-Effort Breakdown (ITRA/UTMB standard: D+/100 + eccentric descent D-/200)
+      const effortFlatKm = totalKm;
+      const effortClimbKm = totalAscentM / 100;
+      const effortDescentKm = totalDescentM / 200;
+      const effortTotalKm = effortFlatKm + effortClimbKm + effortDescentKm;
+
+      // 2. Build ~100m segments with start/end km and elevation for climb/descent detection
+      const minWinKm = Math.max(0.08, Math.min(0.15, totalKm / 400));
+      const segs = [];
+      let anchor = 0;
+      for (let i = 1; i < dists.length; i++) {
+        const dKm = dists[i] - dists[anchor];
+        if (dKm < minWinKm && i < dists.length - 1) continue;
+        if (dKm > 0.01) {
+          const dEle = elevs[i] - elevs[anchor];
+          const grade = (dEle / (dKm * 1000)) * 100;
+          segs.push({
+            startKm: dists[anchor],
+            endKm: dists[i],
+            dKm,
+            dEle,
+            grade
+          });
+        }
+        anchor = i;
+      }
+
+      // Detect significant climbs / descents (merging short flat/counter interruptions <= 0.35 km)
+      const extractEvents = (isUp) => {
+        const raw = [];
+        let cur = null;
+        let flatGapKm = 0;
+        let flatGapEle = 0;
+
+        const finishCur = () => {
+          if (!cur) return;
+          const netEle = Math.abs(cur.ele);
+          const avgGrade = cur.km > 0.01 ? (netEle / (cur.km * 1000)) * 100 : 0;
+          if (cur.km >= 0.2 && netEle >= 15 && avgGrade >= 2.2) {
+            raw.push({
+              startKm: cur.startKm,
+              endKm: cur.endKm,
+              km: cur.km,
+              ele: netEle,
+              avgGrade,
+              maxGrade: Math.min(55, cur.maxGrade)
+            });
+          }
+          cur = null;
+          flatGapKm = 0;
+          flatGapEle = 0;
+        };
+
+        for (const s of segs) {
+          const g = isUp ? s.grade : -s.grade;
+          if (g >= 2.2) {
+            if (!cur) {
+              cur = {
+                startKm: s.startKm,
+                endKm: s.endKm,
+                km: s.dKm,
+                ele: Math.abs(s.dEle),
+                maxGrade: g
+              };
+            } else {
+              cur.endKm = s.endKm;
+              cur.km += flatGapKm + s.dKm;
+              cur.ele += flatGapEle + Math.abs(s.dEle);
+              cur.maxGrade = Math.max(cur.maxGrade, g);
+            }
+            flatGapKm = 0;
+            flatGapEle = 0;
+          } else if (cur) {
+            // Allow small flat/counter dip inside a sustained climb/descent
+            if (flatGapKm + s.dKm <= 0.35 && g > -4) {
+              flatGapKm += s.dKm;
+              flatGapEle += (isUp ? s.dEle : -s.dEle);
+            } else {
+              finishCur();
+            }
+          }
+        }
+        finishCur();
+
+        // Keep up to 10 most significant by elevation gain/loss, then order chronologically
+        const totalFound = raw.length;
+        let top = raw;
+        if (raw.length > 10) {
+          top = [...raw].sort((a, b) => b.ele - a.ele).slice(0, 10)
+            .sort((a, b) => a.startKm - b.startKm);
+        }
+        top.forEach((ev, idx) => { ev.num = idx + 1; });
+        return { list: top, totalFound };
+      };
+
+      const climbsRes = extractEvents(true);
+      const descentsRes = extractEvents(false);
+
+      // Compute "The Sting" (hardest back-to-back climbs within 2.5 km gap, or biggest late climb)
+      let theSting = null;
+      const cl = climbsRes.list;
+      if (cl.length >= 2) {
+        let bestPair = null;
+        for (let i = 0; i < cl.length - 1; i++) {
+          const gap = cl[i + 1].startKm - cl[i].endKm;
+          if (gap <= 2.5) {
+            const combEle = cl[i].ele + cl[i + 1].ele;
+            const lateWeight = 1 + (cl[i].startKm / totalKm) * 0.45;
+            const score = combEle * lateWeight;
+            if (!bestPair || score > bestPair.score) {
+              bestPair = {
+                score,
+                ele: combEle,
+                c1: cl[i],
+                c2: cl[i + 1],
+                spanKm: cl[i + 1].endKm - cl[i].startKm
+              };
+            }
+          }
+        }
+        if (bestPair) {
+          theSting = {
+            ele: bestPair.ele,
+            desc: `Climbs ${bestPair.c1.num} and ${bestPair.c2.num} back to back`,
+            startKm: bestPair.c1.startKm,
+            endKm: bestPair.c2.endKm,
+            spanKm: bestPair.spanKm
+          };
+        }
+      }
+      if (!theSting && cl.length > 0) {
+        const lateClimbs = cl.filter(c => c.startKm >= totalKm * 0.55);
+        const pick = (lateClimbs.length ? lateClimbs : cl).reduce((a, b) => b.ele > a.ele ? b : a);
+        theSting = {
+          ele: pick.ele,
+          desc: `Climb ${pick.num} late in the course`,
+          startKm: pick.startKm,
+          endKm: pick.endKm,
+          spanKm: pick.km
+        };
+      }
+
+      // Compute "On Tired Legs" (biggest descent in final 35% of the race)
+      let onTiredLegs = null;
+      const dl = descentsRes.list;
+      if (dl.length > 0) {
+        const lateDesc = dl.filter(d => d.startKm >= totalKm * 0.6);
+        onTiredLegs = (lateDesc.length ? lateDesc : dl).reduce((a, b) => b.ele > a.ele ? b : a);
+      }
+
+      // 3. Gradient Matrix (segment length bins x gradient bands, mirrored Uphill / Downhill)
+      const matrixBands = [
+        { label: '>40%', min: 40, max: 999 },
+        { label: '30%', min: 30, max: 40 },
+        { label: '25%', min: 25, max: 30 },
+        { label: '20%', min: 20, max: 25 },
+        { label: '15%', min: 15, max: 20 },
+        { label: '10%', min: 10, max: 15 },
+        { label: '3%', min: 3, max: 10 }
+      ];
+      // Length bins in km: [0.1–0.25, 0.25–0.4, 0.4–0.75, 0.75–1.5, 1.5–2.5, 2.5–4.5, >4.5]
+      const lenThresholds = [0.2, 0.3, 0.5, 1.0, 2.0, 3.0, 5.0];
+      const lenLabels = ['0.2', '0.3', '0.5', '1', '2', '3', '>5'];
+      const lenBinIndex = (km) => {
+        if (km < 0.25) return 0;
+        if (km < 0.4) return 1;
+        if (km < 0.75) return 2;
+        if (km < 1.5) return 3;
+        if (km < 2.5) return 4;
+        if (km < 4.5) return 5;
+        return 6;
+      };
+
+      const buildMatrixSide = (isUp) => {
+        const grid = matrixBands.map(() => Array(lenThresholds.length).fill(0));
+        let curBand = -1;
+        let curKm = 0;
+        const flush = () => {
+          if (curBand !== -1 && curKm >= 0.1) {
+            grid[curBand][lenBinIndex(curKm)] += 1;
+          }
+          curBand = -1;
+          curKm = 0;
+        };
+        for (const s of segs) {
+          const g = isUp ? s.grade : -s.grade;
+          const bIdx = matrixBands.findIndex(b => g >= b.min && g < b.max);
+          if (bIdx === curBand) {
+            curKm += s.dKm;
+          } else {
+            flush();
+            if (bIdx !== -1) {
+              curBand = bIdx;
+              curKm = s.dKm;
+            }
+          }
+        }
+        flush();
+        return grid;
+      };
+
+      const matrixUp = buildMatrixSide(true);
+      const matrixDown = buildMatrixSide(false);
+      let matrixMaxCount = 1;
+      [...matrixUp, ...matrixDown].forEach(row => row.forEach(v => { if (v > matrixMaxCount) matrixMaxCount = v; }));
+
+      return {
+        totalKm,
+        totalAscentM,
+        totalDescentM,
+        profileDistances: profileData.distances || dists,
+        profileElevations: smoothElevationSeries(profileData.elevations || rawElevs, 1),
+        baseStats,
+        effort: {
+          flatKm: effortFlatKm,
+          climbKm: effortClimbKm,
+          descentKm: effortDescentKm,
+          totalKm: effortTotalKm
+        },
+        climbs: climbsRes,
+        descents: descentsRes,
+        theSting,
+        onTiredLegs,
+        matrix: {
+          bands: matrixBands,
+          lenLabels,
+          up: matrixUp,
+          down: matrixDown,
+          maxCount: matrixMaxCount
+        }
+      };
+    }
+
+    function openCourseDeepDiveModal() {
+      if (!lastCourseAnalysisProfile) return;
+      const modal = document.getElementById('course-deepdive-modal');
+      if (!modal) return;
+      modal.style.display = 'flex';
+      renderCourseDeepDiveBody();
+    }
+
+    function closeCourseDeepDiveModal() {
+      const modal = document.getElementById('course-deepdive-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function setCddTab(tab) {
+      cddActiveTab = tab === 'descents' ? 'descents' : 'climbs';
+      renderCourseDeepDiveBody();
+    }
+
+    function gradeBandColor(avgGrade, isClimb) {
+      if (isClimb) {
+        if (avgGrade >= 18) return '#b91c1c';
+        if (avgGrade >= 12) return '#c2410c';
+        if (avgGrade >= 8) return '#854d0e';
+        return '#3f6212';
+      } else {
+        if (avgGrade >= 16) return '#b91c1c';
+        if (avgGrade >= 12) return '#c2410c';
+        if (avgGrade >= 8) return '#854d0e';
+        return '#3f6212';
+      }
+    }
+
+    function renderCourseDeepDiveBody() {
+      const body = document.getElementById('cdd-body');
+      if (!body || !lastCourseAnalysisProfile) return;
+
+      const data = computeCourseDeepDiveData(lastCourseAnalysisProfile, lastCourseAnalysisTotals);
+      if (!data) {
+        body.innerHTML = `<div class="cdd-card" style="text-align:center; color:#64748b;">Not enough GPX elevation points to run deep terrain analysis.</div>`;
+        return;
+      }
+
+      const titleEl = document.getElementById('cdd-title');
+      const subEl = document.getElementById('cdd-subtitle');
+      if (titleEl) titleEl.textContent = currentDetailItem ? currentDetailItem.name : 'Course Deep-Dive';
+      if (subEl) {
+        subEl.textContent = `${fmtDistVal(data.totalKm, 1)} · ${fmtEleVal(data.totalAscentM, { signed: true })} / ${fmtEleVal(data.totalDescentM, { negative: true })}`;
+      }
+
+      // 1. Gradient-Colored Elevation Profile SVG
+      const pDists = data.profileDistances;
+      const pElevs = data.profileElevations;
+      const minE = Math.min(...pElevs);
+      const maxE = Math.max(...pElevs);
+      const padMin = Math.floor((minE - (maxE - minE) * 0.08) / 50) * 50;
+      const padMax = Math.ceil((maxE + (maxE - minE) * 0.08) / 50) * 50;
+      const spanE = Math.max(10, padMax - padMin);
+
+      const svgW = 880, svgH = 195, mL = 48, mR = 14, mT = 14, mB = 26;
+      const plotW = svgW - mL - mR;
+      const plotH = svgH - mT - mB;
+
+      const toX = km => mL + (km / Math.max(0.01, data.totalKm)) * plotW;
+      const toY = ele => mT + plotH - ((ele - padMin) / spanE) * plotH;
+
+      // Y-axis ticks (4 levels)
+      let gridSvg = '';
+      for (let t = 0; t <= 3; t++) {
+        const valM = padMin + (spanE * t) / 3;
+        const y = toY(valM);
+        gridSvg += `<line x1="${mL}" y1="${y.toFixed(1)}" x2="${svgW - mR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/>`;
+        gridSvg += `<text x="${mL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="700">${fmtEleVal(valM)}</text>`;
+      }
+
+      // X-axis ticks (6–8 clean steps)
+      const dispTotal = kmToDisplay(data.totalKm);
+      const roughStep = dispTotal / 7;
+      const niceSteps = [0.5, 1, 2, 2.5, 5, 10, 15, 20, 25, 50];
+      const stepDisp = niceSteps.find(s => s >= roughStep) || Math.ceil(roughStep);
+      for (let dDisp = 0; dDisp <= dispTotal + 0.001; dDisp += stepDisp) {
+        const dKm = isMiles() ? (dDisp / KM_TO_MI) : dDisp;
+        if (dKm > data.totalKm) break;
+        const x = toX(dKm);
+        gridSvg += `<line x1="${x.toFixed(1)}" y1="${mT}" x2="${x.toFixed(1)}" y2="${mT + plotH}" stroke="#f1f5f9" stroke-dasharray="3,3" stroke-width="1"/>`;
+        gridSvg += `<text x="${x.toFixed(1)}" y="${svgH - 6}" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">${dDisp.toFixed(stepDisp < 1 ? 1 : 0)}${distUnitLabel()}</text>`;
+      }
+
+      // Colored gradient slices
+      let slicesSvg = '';
+      const linePts = [];
+      for (let i = 0; i < pDists.length; i++) {
+        linePts.push([toX(pDists[i]), toY(pElevs[i])]);
+      }
+      for (let i = 0; i < pDists.length - 1; i++) {
+        const dKm = pDists[i + 1] - pDists[i];
+        const grade = dKm > 0.002 ? ((pElevs[i + 1] - pElevs[i]) / (dKm * 1000)) * 100 : 0;
+        let fill = 'rgba(229, 213, 181, 0.62)'; // flat sand
+        if (grade >= 12) fill = 'rgba(220, 38, 38, 0.68)';
+        else if (grade >= 6) fill = 'rgba(239, 68, 68, 0.45)';
+        else if (grade >= 3) fill = 'rgba(248, 113, 113, 0.30)';
+        else if (grade <= -12) fill = 'rgba(5, 150, 105, 0.65)';
+        else if (grade <= -6) fill = 'rgba(52, 211, 153, 0.48)';
+        else if (grade <= -3) fill = 'rgba(110, 231, 183, 0.34)';
+
+        const x1 = linePts[i][0].toFixed(1), y1 = linePts[i][1].toFixed(1);
+        const x2 = linePts[i + 1][0].toFixed(1), y2 = linePts[i + 1][1].toFixed(1);
+        const yBot = (mT + plotH).toFixed(1);
+        slicesSvg += `<polygon points="${x1},${yBot} ${x1},${y1} ${x2},${y2} ${x2},${yBot}" fill="${fill}"/>`;
+      }
+      const topLineD = buildSmoothSvgPath(linePts);
+
+      // 2. Climbs / Descents Tab Content
+      const isClimbTab = (cddActiveTab === 'climbs');
+      const evData = isClimbTab ? data.climbs : data.descents;
+      const evList = evData.list;
+
+      let tabKpiHtml = '';
+      if (isClimbTab) {
+        const biggest = evList.length ? evList.reduce((a, b) => b.ele > a.ele ? b : a) : null;
+        const steepest = evList.length ? evList.reduce((a, b) => b.avgGrade > a.avgGrade ? b : a) : null;
+        const sting = data.theSting;
+
+        tabKpiHtml = `
+          <div class="cdd-kpi-3">
+            <div class="cdd-kpi-box">
+              <span class="cdd-kpi-lbl">Biggest Climb</span>
+              <span class="cdd-kpi-val">${biggest ? fmtEleVal(biggest.ele, { signed: true }) : '—'}</span>
+              <span class="cdd-kpi-sub">${biggest ? `Climb ${biggest.num} · ${fmtDistVal(biggest.km, 1)} at ${biggest.avgGrade.toFixed(1)}%` : 'No major climbs detected'}</span>
+            </div>
+            <div class="cdd-kpi-box">
+              <span class="cdd-kpi-lbl">Steepest Climb</span>
+              <span class="cdd-kpi-val">${steepest ? `${steepest.avgGrade.toFixed(1)}% avg` : '—'}</span>
+              <span class="cdd-kpi-sub">${steepest ? `Climb ${steepest.num} · pitches to ${steepest.maxGrade.toFixed(1)}%` : 'No steep climbs detected'}</span>
+            </div>
+            <div class="cdd-kpi-box sting">
+              <span class="cdd-kpi-lbl">The Sting</span>
+              <span class="cdd-kpi-val">${sting ? fmtEleVal(sting.ele, { signed: true }) : '—'}</span>
+              <span class="cdd-kpi-sub">${sting ? `${sting.desc}, ${distUnitLabel()} ${fmtDistNum(sting.startKm, 1)}–${fmtDistNum(sting.endKm, 1)} · ${fmtDistVal(sting.spanKm, 1)}` : 'Evenly distributed climbs'}</span>
+            </div>
+          </div>
+        `;
+      } else {
+        const longest = evList.length ? evList.reduce((a, b) => b.km > a.km ? b : a) : null;
+        const steepest = evList.length ? evList.reduce((a, b) => b.avgGrade > a.avgGrade ? b : a) : null;
+        const tired = data.onTiredLegs;
+
+        tabKpiHtml = `
+          <div class="cdd-kpi-3">
+            <div class="cdd-kpi-box">
+              <span class="cdd-kpi-lbl">Longest Descent</span>
+              <span class="cdd-kpi-val">${longest ? fmtDistVal(longest.km, 1) : '—'}</span>
+              <span class="cdd-kpi-sub">${longest ? `Descent ${longest.num} · ${fmtEleVal(longest.ele, { negative: true })} in ${fmtDistVal(longest.km, 1)}` : 'No major descents detected'}</span>
+            </div>
+            <div class="cdd-kpi-box">
+              <span class="cdd-kpi-lbl">Steepest Descent</span>
+              <span class="cdd-kpi-val">${steepest ? `${steepest.avgGrade.toFixed(1)}% avg` : '—'}</span>
+              <span class="cdd-kpi-sub">${steepest ? `Descent ${steepest.num} · ${fmtEleVal(steepest.ele, { negative: true })} in ${fmtDistVal(steepest.km, 1)}` : 'No steep descents detected'}</span>
+            </div>
+            <div class="cdd-kpi-box sting">
+              <span class="cdd-kpi-lbl">On Tired Legs</span>
+              <span class="cdd-kpi-val">${tired ? fmtEleVal(tired.ele, { negative: true }) : '—'}</span>
+              <span class="cdd-kpi-sub">${tired ? `Descent ${tired.num} · from ${distUnitLabel()} ${fmtDistNum(tired.startKm, 1)}` : 'No major late descents'}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const maxEvEle = Math.max(1, ...evList.map(e => e.ele));
+      const biggestId = evList.length ? evList.reduce((a, b) => b.ele > a.ele ? b : a).num : -1;
+      const longestId = evList.length ? evList.reduce((a, b) => b.km > a.km ? b : a).num : -1;
+      const steepestId = evList.length ? evList.reduce((a, b) => b.avgGrade > a.avgGrade ? b : a).num : -1;
+      const maxPitchId = evList.length ? evList.reduce((a, b) => b.maxGrade > a.maxGrade ? b : a).num : -1;
+
+      const tableRowsHtml = evList.length === 0
+        ? `<tr><td colspan="4" style="text-align:center; padding:24px; color:#64748b;">No sustained ${isClimbTab ? 'climbs' : 'descents'} found on this course.</td></tr>`
+        : evList.map(ev => {
+            const badgeColor = gradeBandColor(ev.avgGrade, isClimbTab);
+            const tags = [];
+            if (isClimbTab && ev.num === biggestId) tags.push(`<span class="cdd-tag-pill accent">Biggest</span>`);
+            if (!isClimbTab && ev.num === longestId) tags.push(`<span class="cdd-tag-pill accent">Longest</span>`);
+            if (ev.num === steepestId) tags.push(`<span class="cdd-tag-pill">Steepest average</span>`);
+            if (isClimbTab && ev.num === maxPitchId && ev.maxGrade >= 15) tags.push(`<span class="cdd-tag-pill">Steepest pitch ${ev.maxGrade.toFixed(1)}%</span>`);
+            if (ev.startKm >= data.totalKm * 0.65) tags.push(`<span class="cdd-tag-pill late">Late in the race</span>`);
+
+            const eleBarPct = Math.max(8, Math.round((ev.ele / maxEvEle) * 100));
+            const avgBarPct = Math.min(100, Math.round((ev.avgGrade / 25) * 100));
+            const maxTickPct = Math.min(98, Math.round((ev.maxGrade / 25) * 100));
+
+            return `
+              <tr>
+                <td>
+                  <div style="display:flex; align-items:flex-start; gap:10px;">
+                    <span class="cdd-num-badge" style="background:${badgeColor};">${ev.num}</span>
+                    <div>
+                      <div style="font-weight:800; color:#0f172a;">${isClimbTab ? 'Climb' : 'Descent'} ${ev.num}</div>
+                      ${tags.length ? `<div>${tags.join('')}</div>` : ''}
+                    </div>
+                  </div>
+                </td>
+                <td style="font-variant-numeric:tabular-nums;">
+                  <div style="font-weight:700; color:#334155;">${distUnitLabel()} ${fmtDistNum(ev.startKm, 1)}–${fmtDistNum(ev.endKm, 1)}</div>
+                  <div style="font-size:0.74rem; color:#94a3b8; font-weight:600;">${fmtDistVal(ev.km, 1)}</div>
+                </td>
+                <td style="font-variant-numeric:tabular-nums;">
+                  <div style="font-weight:800; color:#0f172a;">${fmtEleVal(ev.ele, isClimbTab ? { signed: true } : { negative: true })}</div>
+                  <div class="cdd-mini-bar-bg"><div class="cdd-mini-bar-fill" style="width:${eleBarPct}%;"></div></div>
+                </td>
+                <td style="font-variant-numeric:tabular-nums;">
+                  <div class="cdd-grad-bar-track">
+                    <div class="cdd-grad-bar-fill" style="width:${avgBarPct}%; background:${badgeColor};"></div>
+                    <span class="cdd-grad-tick" style="left:${maxTickPct}%;" title="Max pitch ${ev.maxGrade.toFixed(1)}%"></span>
+                  </div>
+                  <div style="font-size:0.75rem; font-weight:700; color:#334155; margin-top:5px;">
+                    ${ev.avgGrade.toFixed(1)}% avg <span style="color:#94a3b8;">·</span> max ${ev.maxGrade.toFixed(1)}%
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+      // 3. KM-Effort / MI-Effort Breakdown
+      const eff = data.effort;
+      const effUnitName = isMiles() ? 'MI-EFFORT' : 'KM-EFFORT';
+      const effFlat = kmToDisplay(eff.flatKm);
+      const effClimb = kmToDisplay(eff.climbKm);
+      const effDesc = kmToDisplay(eff.descentKm);
+      const effTotal = effFlat + effClimb + effDesc;
+      const effFlatPct = (effFlat / Math.max(0.01, effTotal)) * 100;
+      const effClimbPct = (effClimb / Math.max(0.01, effTotal)) * 100;
+      const effDescPct = Math.max(0, 100 - effFlatPct - effClimbPct);
+
+      // 4. Gradient Matrix HTML
+      const m = data.matrix;
+      const cellBg = (count) => {
+        if (!count) return 'transparent';
+        const ratio = count / m.maxCount;
+        if (ratio >= 0.7) return '#007aff';
+        if (ratio >= 0.4) return '#0284c7';
+        if (ratio >= 0.2) return '#38bdf8';
+        return '#7dd3fc';
+      };
+
+      const matrixRowsHtml = m.bands.map((band, bIdx) => {
+        // Left side (Uphill): reversed columns (>5 -> 0.2)
+        const upCells = [...m.up[bIdx]].reverse().map(cnt =>
+          `<td class="cdd-matrix-cell" style="background:${cellBg(cnt)}; color:${cnt ? '#ffffff' : 'transparent'};">${cnt || ''}</td>`
+        ).join('');
+        // Right side (Downhill): normal columns (0.2 -> >5)
+        const downCells = m.down[bIdx].map(cnt =>
+          `<td class="cdd-matrix-cell" style="background:${cellBg(cnt)}; color:${cnt ? '#ffffff' : 'transparent'};">${cnt || ''}</td>`
+        ).join('');
+        return `<tr>${upCells}<td class="band-lbl">${band.label}</td>${downCells}</tr>`;
+      }).join('');
+
+      const upFootLabels = [...m.lenLabels].reverse().map(l => `<th style="padding-top:5px; border:none; color:#64748b;">${l}</th>`).join('');
+      const downFootLabels = m.lenLabels.map(l => `<th style="padding-top:5px; border:none; color:#64748b;">${l}</th>`).join('');
+
+      // 5. Light Extremes & Gradient Breakdown
+      const st = data.baseStats;
+      const renderLightBuckets = (buckets, isUp) => {
+        if (!buckets || !buckets.length) return `<div style="font-size:0.74rem; color:#94a3b8;">No sustained ${isUp ? 'uphill' : 'downhill'} &gt; 3%</div>`;
+        return buckets.map((b, i) => {
+          const pct = Math.max(10, Math.round((b.km / st.maxBucketKm) * 100));
+          const alpha = Math.max(0.22, 0.55 - i * 0.06);
+          const bg = isUp ? `rgba(220, 38, 38, ${alpha.toFixed(2)})` : `rgba(16, 185, 129, ${alpha.toFixed(2)})`;
+          return `
+            <div style="display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px; margin-bottom:4px;">
+              <div class="cdd-light-bucket-track">
+                <div style="position:absolute; left:0; top:0; bottom:0; width:${pct}%; background:${bg}; border-radius:4px;"></div>
+                <span class="cdd-light-bucket-text">${b.label} <span style="opacity:0.65; font-weight:600;">×${b.count}</span></span>
+              </div>
+              <span style="font-size:0.72rem; font-weight:800; color:#334155; font-variant-numeric:tabular-nums; min-width:46px; text-align:right;">${fmtDistVal(b.km, 1)}</span>
+            </div>
+          `;
+        }).join('');
+      };
+
+      body.innerHTML = `
+        <!-- 1. COLORED TERRAIN ELEVATION PROFILE -->
+        <div class="cdd-card">
+          <div class="cdd-card-title">
+            <span>Terrain &amp; Gradient Profile</span>
+            <span id="cdd-profile-readout" style="color:#007aff; text-transform:none; font-weight:800; font-size:0.78rem;">Min ${fmtEleVal(minE)} · Max ${fmtEleVal(maxE)}</span>
+          </div>
+          <div id="cdd-profile-wrap" class="cdd-profile-wrap">
+            <svg width="100%" viewBox="0 0 ${svgW} ${svgH}" style="display:block; overflow:visible;">
+              ${gridSvg}
+              ${slicesSvg}
+              <path d="${topLineD}" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+              <line id="cdd-cursor-line" x1="0" y1="${mT}" x2="0" y2="${mT + plotH}" stroke="#007aff" stroke-width="1.4" stroke-dasharray="3,3" style="display:none;"/>
+              <circle id="cdd-cursor-dot" cx="0" cy="0" r="4" fill="#007aff" stroke="#ffffff" stroke-width="2" style="display:none;"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. CLIMBS / DESCENTS SWITCHER + TABLE -->
+        <div class="cdd-card">
+          <div class="cdd-tabs-bar">
+            <div class="cdd-seg-switch">
+              <button type="button" class="cdd-seg-btn ${isClimbTab ? 'active' : ''}" onclick="setCddTab('climbs')">Climbs (${data.climbs.totalFound})</button>
+              <button type="button" class="cdd-seg-btn ${!isClimbTab ? 'active' : ''}" onclick="setCddTab('descents')">Descents (${data.descents.totalFound})</button>
+            </div>
+            <span style="font-size:0.72rem; color:#64748b; font-weight:600;">
+              ${evData.totalFound > evList.length ? `Showing ${evList.length} largest of ${evData.totalFound} found` : `${evList.length} significant ${isClimbTab ? 'climbs' : 'descents'} detected`}
+            </span>
+          </div>
+
+          ${tabKpiHtml}
+
+          <div class="cdd-table-wrap">
+            <table class="cdd-table">
+              <thead>
+                <tr>
+                  <th>${isClimbTab ? 'Climb' : 'Descent'}</th>
+                  <th>Where</th>
+                  <th>${isClimbTab ? 'D+' : 'D-'}</th>
+                  <th>Gradient</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRowsHtml}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cdd-legend-row">
+            <span><span class="cdd-legend-dot" style="background:#3f6212;"></span>Gentle &lt;8%</span>
+            <span><span class="cdd-legend-dot" style="background:#854d0e;"></span>Steady 8–12%</span>
+            <span><span class="cdd-legend-dot" style="background:#c2410c;"></span>Steep ${isClimbTab ? '12–18%' : '12–16%'}</span>
+            <span><span class="cdd-legend-dot" style="background:#b91c1c;"></span>Very steep ${isClimbTab ? '18%+' : '16%+'}</span>
+            <span style="margin-left:auto; color:#94a3b8;">Tick on each bar marks steepest pitch.</span>
+          </div>
+        </div>
+
+        <!-- 3. KM-EFFORT BREAKDOWN -->
+        <div class="cdd-card">
+          <div class="cdd-card-title">
+            <span>${effUnitName} Breakdown</span>
+            <span style="text-transform:none; font-weight:600; color:#94a3b8;">100 m D+ = +1 km-effort · 200 m D- = +1 km-effort</span>
+          </div>
+          <div class="cdd-effort-total">
+            <span class="cdd-effort-num">${effTotal.toFixed(1)}</span>
+            <span style="font-size:0.76rem; font-weight:800; color:#64748b; letter-spacing:0.8px;">${effUnitName} TOTAL</span>
+          </div>
+          <div class="cdd-effort-bar">
+            <div style="width:${effFlatPct.toFixed(1)}%; background:#52606d;"></div>
+            <div style="width:${effClimbPct.toFixed(1)}%; background:#92581d;"></div>
+            <div style="width:${effDescPct.toFixed(1)}%; background:#2563eb;"></div>
+          </div>
+          <div class="cdd-effort-rows">
+            <div class="cdd-effort-row">
+              <span><span class="cdd-legend-dot" style="background:#52606d;"></span>flat</span>
+              <span style="font-variant-numeric:tabular-nums;">${effFlat.toFixed(1)}</span>
+            </div>
+            <div class="cdd-effort-row">
+              <span><span class="cdd-legend-dot" style="background:#92581d;"></span>climb</span>
+              <span style="font-variant-numeric:tabular-nums;">${effClimb.toFixed(1)}</span>
+            </div>
+            <div class="cdd-effort-row">
+              <span><span class="cdd-legend-dot" style="background:#2563eb;"></span>descent</span>
+              <span style="font-variant-numeric:tabular-nums;">${effDesc.toFixed(1)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. GRADIENT MATRIX + EXTREMES + GRADIENT BREAKDOWN -->
+        <div class="cdd-3col-grid">
+          <div class="cdd-light-subpanel">
+            <div class="cdd-card-title"><span>Gradient Matrix</span></div>
+            <div style="display:grid; grid-template-columns:1fr 34px 1fr; text-align:center; font-size:0.64rem; font-weight:800; color:#64748b; letter-spacing:0.6px;">
+              <span>↑ UPHILL</span><span></span><span>↓ DOWNHILL</span>
+            </div>
+            <table class="cdd-matrix-table">
+              <tbody>${matrixRowsHtml}</tbody>
+              <tfoot>
+                <tr>${upFootLabels}<th style="padding-top:5px; border:none; color:#94a3b8;">km</th>${downFootLabels}</tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="cdd-light-subpanel">
+            <div class="cdd-card-title"><span>Extremes</span></div>
+            <div class="cdd-light-extreme-grid">
+              <div class="cdd-light-extreme">
+                <div class="ca-extreme-head">${buildSlopeIconSvg('up')}<span>Longest Climb</span></div>
+                <div class="cdd-light-extreme-val">${st.longestClimb ? fmtDistVal(st.longestClimb.km, 1) : '—'}</div>
+                <div class="cdd-light-extreme-sub">${st.longestClimb ? `${Math.round(st.longestClimb.avgGrade)}% · ${fmtEleVal(st.longestClimb.ele, { signed: true })}` : 'Flat'}</div>
+              </div>
+              <div class="cdd-light-extreme">
+                <div class="ca-extreme-head">${buildSlopeIconSvg('down')}<span>Longest Descent</span></div>
+                <div class="cdd-light-extreme-val">${st.longestDescent ? fmtDistVal(st.longestDescent.km, 1) : '—'}</div>
+                <div class="cdd-light-extreme-sub">${st.longestDescent ? `${Math.round(st.longestDescent.avgGrade)}% · ${fmtEleVal(st.longestDescent.ele, { negative: true })}` : 'Flat'}</div>
+              </div>
+              <div class="cdd-light-extreme">
+                <div class="ca-extreme-head">${buildSlopeIconSvg('up')}<span>Steepest Climb</span></div>
+                <div class="cdd-light-extreme-val">${st.steepestClimb ? `${Math.round(st.steepestClimb.grade)}%` : '—'}</div>
+                <div class="cdd-light-extreme-sub">${st.steepestClimb ? `${fmtDistVal(st.steepestClimb.km, 1)} · ${fmtEleVal(st.steepestClimb.ele, { signed: true })}` : 'Flat'}</div>
+              </div>
+              <div class="cdd-light-extreme">
+                <div class="ca-extreme-head">${buildSlopeIconSvg('down')}<span>Steepest Descent</span></div>
+                <div class="cdd-light-extreme-val">${st.steepestDescent ? `${Math.round(st.steepestDescent.grade)}%` : '—'}</div>
+                <div class="cdd-light-extreme-sub">${st.steepestDescent ? `${fmtDistVal(st.steepestDescent.km, 1)} · ${fmtEleVal(st.steepestDescent.ele, { negative: true })}` : 'Flat'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cdd-light-subpanel">
+            <div class="cdd-card-title"><span>Gradient Breakdown</span></div>
+            <div style="display:flex; flex-direction:column; gap:5px;">
+              <div class="ca-stack-labels" style="font-size:0.7rem;">
+                <span style="color:#dc2626;">${st.upPct}% / ${fmtDistNum(st.upKm, 1)}${distUnitLabel()}</span>
+                <span style="color:#a16207; text-align:center;">${st.flatPct}% / ${fmtDistNum(st.flatKm, 1)}${distUnitLabel()}</span>
+                <span style="color:#059669; text-align:right;">${st.downPct}% / ${fmtDistNum(st.downKm, 1)}${distUnitLabel()}</span>
+              </div>
+              <div class="ca-stack-bar" style="background:#f1f5f9;">
+                <div class="ca-stack-seg" style="width:${st.upPct}%; background:#ef4444;"></div>
+                <div class="ca-stack-seg" style="width:${st.flatPct}%; background:#e5c07b;"></div>
+                <div class="ca-stack-seg" style="width:${st.downPct}%; background:#34d399;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.62rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:4px;">↑ Uphill</div>
+              ${renderLightBuckets(st.uphillBuckets, true)}
+            </div>
+            <div>
+              <div style="font-size:0.62rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:4px;">↓ Downhill</div>
+              ${renderLightBuckets(st.downhillBuckets, false)}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Interactive hover on colored terrain profile
+      const pWrap = document.getElementById('cdd-profile-wrap');
+      const pReadout = document.getElementById('cdd-profile-readout');
+      const cLine = document.getElementById('cdd-cursor-line');
+      const cDot = document.getElementById('cdd-cursor-dot');
+      if (pWrap && pReadout && cLine && cDot) {
+        const defaultTxt = `Min ${fmtEleVal(minE)} · Max ${fmtEleVal(maxE)}`;
+        pWrap.addEventListener('mousemove', (e) => {
+          const rect = pWrap.getBoundingClientRect();
+          const svgX = ((e.clientX - rect.left) / rect.width) * svgW;
+          const ratio = Math.max(0, Math.min(1, (svgX - mL) / plotW));
+          const idx = Math.min(pDists.length - 1, Math.round(ratio * (pDists.length - 1)));
+          const [px, py] = linePts[idx];
+          cLine.setAttribute('x1', px.toFixed(1));
+          cLine.setAttribute('x2', px.toFixed(1));
+          cLine.style.display = 'block';
+          cDot.setAttribute('cx', px.toFixed(1));
+          cDot.setAttribute('cy', py.toFixed(1));
+          cDot.style.display = 'block';
+
+          const prevI = Math.max(0, idx - 1);
+          const nextI = Math.min(pDists.length - 1, idx + 1);
+          const dKm = pDists[nextI] - pDists[prevI];
+          const g = dKm > 0.005 ? ((pElevs[nextI] - pElevs[prevI]) / (dKm * 1000)) * 100 : 0;
+          const gSign = g >= 0 ? '+' : '';
+          pReadout.textContent = `${fmtDistVal(pDists[idx], 1)} · ${fmtEleVal(pElevs[idx])} · ${gSign}${g.toFixed(1)}%`;
+        });
+        pWrap.addEventListener('mouseleave', () => {
+          cLine.style.display = 'none';
+          cDot.style.display = 'none';
+          pReadout.textContent = defaultTxt;
+        });
+      }
     }
 
     function renderFloatingElevationChart(item, profileData) {
@@ -5172,9 +6239,9 @@
         : Math.round(rawLoss);
 
       const elevDeltaHtml = (displayGain > 0 || displayLoss > 0)
-        ? ` &bull; <span style="color:#4ade80; text-transform:none;">+${displayGain.toLocaleString()} m</span> <span style="color:#64748b;">/</span> <span style="color:#fb923c; text-transform:none;">-${displayLoss.toLocaleString()} m</span>`
+        ? ` &bull; <span style="color:#4ade80; text-transform:none;">${fmtEleVal(displayGain, { signed: true })}</span> <span style="color:#64748b;">/</span> <span style="color:#fb923c; text-transform:none;">${fmtEleVal(displayLoss, { negative: true })}</span>`
         : '';
-      const defaultReadout = `Min ${Math.round(minE)} m / Max ${Math.round(maxE)} m${totalKm > 0 ? ' • ' + totalKm.toFixed(1) + ' km' : ''}`;
+      const defaultReadout = `Min ${fmtEleVal(minE)} / Max ${fmtEleVal(maxE)}${totalKm > 0 ? ' · ' + fmtDistVal(totalKm, 1) : ''}`;
 
       box.innerHTML = `
         <div class="hud-elev-header">
@@ -5219,8 +6286,8 @@
         cursorDot.setAttribute('cy', py.toFixed(1));
         cursorDot.style.display = 'block';
 
-        const kmTxt = totalKm > 0 ? `${dists[idx].toFixed(1)} km • ` : '';
-        readoutEl.textContent = `${kmTxt}${Math.round(rawElevs[idx])} m`;
+        const kmTxt = totalKm > 0 ? `${fmtDistVal(dists[idx], 1)} · ` : '';
+        readoutEl.textContent = `${kmTxt}${fmtEleVal(rawElevs[idx])}`;
 
         if (coords[idx]) {
           if (!elevHoverMarker) {
@@ -5384,7 +6451,6 @@
       const photos = getItemPhotos(item);
       const hasHeroPhoto = photos.length > 0;
       const geo = detectGeoFromCoords(item.coords, item.name);
-      const homeDist = computeDistanceFromHome(item.coords);
 
       const noPhotoHeroHtml = `
         <div class="detail-hero-nophoto" style="--hero-accent:${themeColor};">
@@ -5471,7 +6537,7 @@
 
           ${item.qualification ? `
             <div class="report-sheet-card" style="background:#f8fafc; border-color:#cbd5e1;">
-              <h4>🎟️ Qualification &amp; Entry</h4>
+              <h4>Qualification &amp; Entry</h4>
               <p style="font-weight:700; color:#0f172a;">${item.qualification}</p>
             </div>
           ` : ''}
@@ -5480,19 +6546,6 @@
             <div class="report-sheet-card">
               <h4>${item.isMemorable ? 'Trail & Experience Notes' : (item.status === 'done' ? 'Race Report & Course Notes' : (item.status === 'bucket' ? 'Course & Terrain Notes' : 'Preparation & Course Notes'))}</h4>
               <p style="white-space:pre-line;">${item.notes}</p>
-            </div>
-          ` : ''}
-
-          ${!item.isMemorable ? `
-            <div class="spec-sheet-grid">
-              <div class="spec-cell" style="${(homeDist === null && !isReadOnlyShared) ? 'cursor:pointer; border-color:#007aff;' : ''}" ${(homeDist === null && !isReadOnlyShared) ? 'onclick="handleHomeBaseClick()"' : ''}>
-                <small>Distance from Home</small>
-                <strong style="${(homeDist === null && !isReadOnlyShared) ? 'color:#007aff;' : ''}">${homeDist !== null ? homeDist.toLocaleString() + ' km' : (isReadOnlyShared ? '—' : 'Set Home Base ➔')}</strong>
-              </div>
-              <div class="spec-cell">
-                <small>${item.status === 'done' ? 'Placement' : 'Estimated Budget'}</small>
-                <strong>${item.status === 'done' ? (item.placement || 'Finisher') : (item.cost || '€€')}</strong>
-              </div>
             </div>
           ` : ''}
         </div>
@@ -5549,6 +6602,10 @@
     }
 
     window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const cdd = document.getElementById('course-deepdive-modal');
+        if (cdd && cdd.style.display === 'flex') { closeCourseDeepDiveModal(); return; }
+      }
       const lb = document.getElementById('photo-lightbox');
       if (!lb || !lb.classList.contains('show')) return;
       if (e.key === 'Escape') closePhotoLightbox();
@@ -5757,10 +6814,11 @@
 
     function formatPacePerKm(seconds, distKm) {
       if (!seconds || !distKm || distKm <= 0) return '';
-      const paceSec = Math.round(seconds / distKm);
+      const denom = isMiles() ? (distKm * KM_TO_MI) : distKm;
+      const paceSec = Math.round(seconds / denom);
       const mins = Math.floor(paceSec / 60);
       const secs = paceSec % 60;
-      return `${mins}:${secs.toString().padStart(2, '0')} /km`;
+      return `${mins}:${secs.toString().padStart(2, '0')} /${distUnitLabel()}`;
     }
 
     function renderPersonalBestsDashboard() {
