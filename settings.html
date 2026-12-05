@@ -848,12 +848,23 @@
 
             <div class="pref-row">
               <div>
+                <h4>Distance &amp; Elevation Units</h4>
+                <p>Default measurement system across maps, route profiles, and stats.</p>
+              </div>
+              <div class="seg-toggle">
+                <button type="button" id="pref-unit-km" class="seg-btn active" onclick="setUnitPref('km')">KM / m</button>
+                <button type="button" id="pref-unit-mi" class="seg-btn" onclick="setUnitPref('mi')">MI / ft</button>
+              </div>
+            </div>
+
+            <div class="pref-row">
+              <div>
                 <h4>Default Sidebar List Density</h4>
                 <p>Choose between photo cards or a compact single-row race list.</p>
               </div>
               <div class="seg-toggle">
-                <button type="button" id="pref-density-cards" class="seg-btn active" onclick="setDensityPref('cards')">▦ Cards</button>
-                <button type="button" id="pref-density-compact" class="seg-btn" onclick="setDensityPref('compact')">☰ Compact</button>
+                <button type="button" id="pref-density-cards" class="seg-btn active" onclick="setDensityPref('cards')">Cards</button>
+                <button type="button" id="pref-density-compact" class="seg-btn" onclick="setDensityPref('compact')">Compact</button>
               </div>
             </div>
           </section>
@@ -952,6 +963,23 @@
       }, 3000);
     }
 
+    function syncUnitButtons() {
+      const u = localStorage.getItem('runatlas_unit_pref') === 'mi' ? 'mi' : 'km';
+      document.getElementById('pref-unit-km').classList.toggle('active', u !== 'mi');
+      document.getElementById('pref-unit-mi').classList.toggle('active', u === 'mi');
+    }
+
+    async function setUnitPref(unit) {
+      const normalized = unit === 'mi' ? 'mi' : 'km';
+      localStorage.setItem('runatlas_unit_pref', normalized);
+      if (currentUser) {
+        localStorage.setItem(`runatlas_unit_pref_${currentUser.id}`, normalized);
+        await supabaseClient.auth.updateUser({ data: { unit_pref: normalized } }).catch(() => {});
+      }
+      syncUnitButtons();
+      showToast(`Units set to ${normalized === 'mi' ? 'Miles & Feet (mi / ft)' : 'Kilometers & Meters (km / m)'}.`);
+    }
+
     function syncDensityButtons() {
       const d = localStorage.getItem('runatlas_sidebar_density') || 'cards';
       document.getElementById('pref-density-cards').classList.toggle('active', d !== 'compact');
@@ -1027,6 +1055,7 @@
 
     async function initSettings() {
       syncDensityButtons();
+      syncUnitButtons();
 
       const { data: sessionData } = await supabaseClient.auth.getSession();
       const user = sessionData?.session?.user || (await supabaseClient.auth.getUser()).data?.user;
@@ -1036,6 +1065,14 @@
       }
       currentUser = user;
       document.getElementById('input-email').value = user.email || '';
+
+      // Restore Unit Preference from user_metadata
+      const metaUnit = user.user_metadata?.unit_pref;
+      if (metaUnit === 'mi' || metaUnit === 'km') {
+        localStorage.setItem('runatlas_unit_pref', metaUnit);
+        localStorage.setItem(`runatlas_unit_pref_${user.id}`, metaUnit);
+        syncUnitButtons();
+      }
 
       // Restore Home Base from user_metadata OR localStorage (matching app.html behavior)
       const metaHome = user.user_metadata?.home_coords;
