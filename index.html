@@ -73,8 +73,105 @@
     .pillar-card:hover { border-color: #007aff; transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 122, 255, 0.12); }
 
     .pillar-mockup {
-      height: 140px; background: #0f172a; position: relative; overflow: hidden;
-      display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #1e293b;
+      height: 192px; background: linear-gradient(155deg, #0b1220 0%, #111c33 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid #1e293b; padding: 14px;
+    }
+
+    /* Realistic Miniature UI Mockups */
+    .mk-map-canvas {
+      position: relative; width: 100%; height: 100%; border-radius: 11px;
+      background: radial-gradient(circle at 30% 35%, #17253e 0%, #0d1629 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18); overflow: hidden;
+    }
+    .mk-map-legend {
+      position: absolute; right: 8px; bottom: 8px;
+      background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(6px);
+      border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 7px;
+      padding: 4px 7px; display: flex; gap: 7px; align-items: center;
+      font-size: 0.6rem; font-weight: 700; color: #cbd5e1;
+    }
+    .mk-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-right: 3px; }
+    .mk-map-pill {
+      position: absolute; left: 8px; top: 8px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 7px; padding: 4px 8px; display: flex; align-items: center; gap: 5px;
+      font-size: 0.64rem; font-weight: 800; color: #f8fafc;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    .mk-cat-stack {
+      width: 100%; display: flex; flex-direction: column; gap: 8px;
+    }
+    .mk-cat-filters {
+      display: flex; gap: 5px; align-items: center;
+    }
+    .mk-cat-chip {
+      font-size: 0.6rem; font-weight: 800; padding: 3px 7px; border-radius: 99px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(148,163,184,0.2); color: #94a3b8;
+    }
+    .mk-cat-chip.active { background: #007aff; border-color: #007aff; color: #ffffff; }
+    .mk-cat-card {
+      background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 7px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .mk-cat-card.dim {
+      opacity: 0.62; padding: 7px 11px; gap: 0;
+    }
+    .mk-cat-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .mk-cat-title { font-size: 0.78rem; font-weight: 800; color: #f8fafc; }
+    .mk-cat-sub { font-size: 0.63rem; color: #94a3b8; font-weight: 600; margin-top: 1px; }
+    .mk-cat-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .mk-cat-btn {
+      font-size: 0.6rem; font-weight: 800; text-align: center; padding: 4px 4px; border-radius: 6px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(148, 163, 184, 0.22); color: #cbd5e1;
+    }
+    .mk-cat-btn.highlight {
+      background: rgba(0, 122, 255, 0.22); border-color: rgba(56, 189, 248, 0.5); color: #38bdf8;
+    }
+
+    .mk-gpx-panel {
+      width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+    }
+    .mk-gpx-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .mk-gpx-kpis { display: flex; gap: 6px; }
+    .mk-gpx-kpi {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px; padding: 3px 7px; font-size: 0.64rem; font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .mk-gpx-kpi.up { border-left: 2.5px solid #4ade80; color: #4ade80; }
+    .mk-gpx-kpi.down { border-left: 2.5px solid #fb923c; color: #fb923c; }
+    .mk-gpx-badge {
+      background: linear-gradient(135deg, #007aff, #0284c7); color: #ffffff;
+      font-size: 0.58rem; font-weight: 800; padding: 3px 7px; border-radius: 6px;
+      letter-spacing: 0.2px; white-space: nowrap;
+    }
+    .mk-gpx-chart-box {
+      flex: 1; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 9px; padding: 6px 8px 4px; position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .mk-gpx-tooltip {
+      position: absolute; top: 5px; right: 8px;
+      background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #38bdf8; font-size: 0.58rem; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mk-gpx-split {
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .mk-gpx-split-lbls {
+      display: flex; justify-content: space-between; font-size: 0.58rem; font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mk-gpx-split-bar {
+      display: flex; height: 5px; width: 100%; border-radius: 99px; overflow: hidden; gap: 2px;
     }
     .pillar-body { padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 10px; }
     .pillar-body h3 { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
@@ -239,49 +336,161 @@
       </div>
 
       <div class="pillars-grid">
+        <!-- PILLAR 1: GEOGRAPHIC MEMORY (MINI TOPO MAP + TEARDROP PINS + ARC) -->
         <div class="pillar-card">
           <div class="pillar-mockup">
-            <svg width="220" height="90" viewBox="0 0 220 90" fill="none">
-              <path d="M 10 70 Q 45 20 80 50 T 150 30 T 210 65" stroke="#38bdf8" stroke-width="3" fill="none"/>
-              <circle cx="80" cy="50" r="5" fill="#16a34a" stroke="#fff" stroke-width="2"/>
-              <circle cx="150" cy="30" r="5" fill="#007aff" stroke="#fff" stroke-width="2"/>
-              <rect x="55" y="10" width="75" height="22" rx="4" fill="#1e293b" stroke="#334155"/>
-              <text x="62" y="25" fill="#f8fafc" font-size="10" font-weight="700">Chamonix, FR</text>
-            </svg>
+            <div class="mk-map-canvas">
+              <svg width="100%" height="100%" viewBox="0 0 280 164" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <!-- Subtle topographic contour lines -->
+                <path d="M -10 130 Q 60 95, 130 118 T 290 92" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+                <path d="M -10 96 Q 75 58, 155 82 T 290 54" stroke="rgba(148,163,184,0.11)" stroke-width="1"/>
+                <path d="M -10 58 Q 85 26, 175 46 T 290 22" stroke="rgba(148,163,184,0.09)" stroke-width="1"/>
+                <path d="M 35 168 Q 105 124, 195 142 T 295 128" stroke="rgba(148,163,184,0.10)" stroke-width="1"/>
+
+                <!-- Dashed geodesic travel arc from Home Base to Bucket List race -->
+                <path d="M 142 90 Q 186 42, 232 62" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.75"/>
+
+                <!-- Active GPX trail route snippet near Chamonix -->
+                <path d="M 48 112 C 62 96, 74 102, 86 84 C 95 72, 108 82, 118 74" stroke="#007aff" stroke-width="2.6" stroke-linecap="round"/>
+
+                <!-- Pin 1: Completed (Green teardrop with checkmark) -->
+                <g transform="translate(74, 56)">
+                  <path d="M12 1C5.9 1 1 5.9 1 12c0 7.7 11 19 11 19s11-11.3 11-19C23 5.9 18.1 1 12 1z" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M8.5 12.2 L11 14.7 L16 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Pin 2: Planned (Orange teardrop) -->
+                <g transform="translate(130, 62)">
+                  <path d="M12 1C5.9 1 1 5.9 1 12c0 7.7 11 19 11 19s11-11.3 11-19C23 5.9 18.1 1 12 1z" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+                  <circle cx="12" cy="11.5" r="3.8" fill="#ffffff"/>
+                </g>
+
+                <!-- Pin 3: Bucket List (Blue teardrop) -->
+                <g transform="translate(221, 35) scale(0.92)">
+                  <path d="M12 1C5.9 1 1 5.9 1 12c0 7.7 11 19 11 19s11-11.3 11-19C23 5.9 18.1 1 12 1z" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                  <circle cx="12" cy="11.5" r="3.4" fill="#ffffff"/>
+                </g>
+
+                <!-- Pin 4: Memorable Run (Teal mountain pin) -->
+                <g transform="translate(36, 88) scale(0.88)">
+                  <path d="M12 1C5.9 1 1 5.9 1 12c0 7.7 11 19 11 19s11-11.3 11-19C23 5.9 18.1 1 12 1z" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M6.8 15.5 L10.6 8.8 L13.2 12.6 L14.8 10.4 L17.4 15.5 Z" fill="#ffffff"/>
+                </g>
+              </svg>
+
+              <div class="mk-map-pill">
+                <span style="width:7px; height:7px; border-radius:50%; background:#16a34a;"></span>
+                <span>Chamonix · 171 km</span>
+              </div>
+
+              <div class="mk-map-legend">
+                <span><span class="mk-dot" style="background:#16a34a;"></span>Done</span>
+                <span><span class="mk-dot" style="background:#ea580c;"></span>Planned</span>
+                <span><span class="mk-dot" style="background:#0284c7;"></span>Bucket</span>
+              </div>
+            </div>
           </div>
           <div class="pillar-body">
             <h3>Geographic Memory</h3>
-            <p>Every road marathon, trail summit, and vacation long run on a single topographic canvas. Zoom into city streets or survey your lifetime footprint across mountain ranges.</p>
+            <p>Every road marathon, trail summit, and memorable non-race run on a single topographic canvas. Filter by status, continent, or country and survey your entire running footprint.</p>
           </div>
         </div>
 
+        <!-- PILLAR 2: 1-CLICK RACE CATALOG (MINI CATALOG CARDS + ACTION ROW) -->
         <div class="pillar-card">
           <div class="pillar-mockup">
-            <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:10px 14px; width:88%; display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <strong style="color:#fff; font-size:0.85rem; display:block;">Berlin Marathon</strong>
-                <span style="color:#94a3b8; font-size:0.72rem;">42.2 km &bull; Road &bull; Sept</span>
+            <div class="mk-cat-stack">
+              <div class="mk-cat-filters">
+                <span class="mk-cat-chip active">All Races</span>
+                <span class="mk-cat-chip">Europe</span>
+                <span class="mk-cat-chip">Trail</span>
+                <span class="mk-cat-chip">Road</span>
               </div>
-              <span style="background:rgba(52,199,89,0.2); color:#4ade80; font-size:0.68rem; font-weight:800; padding:3px 7px; border-radius:4px;">1-CLICK</span>
+
+              <div class="mk-cat-card">
+                <div class="mk-cat-row">
+                  <div>
+                    <div class="mk-cat-title">UTMB Mont-Blanc</div>
+                    <div class="mk-cat-sub">Chamonix, FR &bull; 171 km &bull; +10,000 m</div>
+                  </div>
+                  <span style="background:rgba(56,189,248,0.16); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); font-size:0.58rem; font-weight:800; padding:2px 6px; border-radius:5px;">TRAIL</span>
+                </div>
+                <div class="mk-cat-actions">
+                  <div class="mk-cat-btn">+ Completed</div>
+                  <div class="mk-cat-btn">+ Planned</div>
+                  <div class="mk-cat-btn highlight">★ Bucket List</div>
+                </div>
+              </div>
+
+              <div class="mk-cat-card dim">
+                <div class="mk-cat-row">
+                  <div>
+                    <div class="mk-cat-title" style="font-size:0.74rem;">Berlin Marathon</div>
+                    <div class="mk-cat-sub">Berlin, DE &bull; 42.2 km &bull; +45 m</div>
+                  </div>
+                  <span style="background:rgba(74,222,128,0.16); color:#4ade80; font-size:0.58rem; font-weight:800; padding:2px 6px; border-radius:5px;">IN ATLAS ✓</span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="pillar-body">
             <h3>1-Click Race Catalog</h3>
-            <p>No need to search for old GPX files. Select from curated World Marathon Majors, European alpine sky-races, and iconic global classics to light up your map in seconds.</p>
+            <p>No need to hunt for old GPX files. Preview official routes and add World Marathon Majors, alpine ultras, and global classics to your atlas in a single click.</p>
           </div>
         </div>
 
+        <!-- PILLAR 3: GPX TRACKS & COURSE DEEP-DIVE (GRADIENT PROFILE + COURSE ANALYSIS) -->
         <div class="pillar-card">
           <div class="pillar-mockup">
-            <svg width="220" height="90" viewBox="0 0 220 90" fill="none">
-              <path d="M 10 75 L 45 60 L 85 25 L 125 55 L 165 35 L 210 75 Z" fill="rgba(0,122,255,0.2)" stroke="#007aff" stroke-width="2.5"/>
-              <text x="18" y="30" fill="#38bdf8" font-size="12" font-weight="800">↗ +1,420 m</text>
-              <text x="140" y="70" fill="#94a3b8" font-size="10" font-weight="600">Garmin GPX</text>
-            </svg>
+            <div class="mk-gpx-panel">
+              <div class="mk-gpx-top">
+                <div class="mk-gpx-kpis">
+                  <span class="mk-gpx-kpi up">+3,200 m</span>
+                  <span class="mk-gpx-kpi down">-3,200 m</span>
+                </div>
+                <span class="mk-gpx-badge">Course Deep-Dive</span>
+              </div>
+
+              <div class="mk-gpx-chart-box">
+                <span class="mk-gpx-tooltip">24.8 km · 1,840 m · +11.2%</span>
+                <svg width="100%" height="74" viewBox="0 0 260 74" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <!-- Horizontal grid lines -->
+                  <line x1="0" y1="20" x2="260" y2="20" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="46" x2="260" y2="46" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
+                  <!-- Gradient-colored elevation slices matching Course Deep-Dive -->
+                  <polygon points="0,72 0,62 34,50 34,72" fill="rgba(56,189,248,0.34)"/>
+                  <polygon points="34,72 34,50 68,26 68,72" fill="rgba(249,115,22,0.52)"/>
+                  <polygon points="68,72 68,26 92,14 92,72" fill="rgba(244,63,94,0.68)"/>
+                  <polygon points="92,72 92,14 134,48 134,72" fill="rgba(16,185,129,0.52)"/>
+                  <polygon points="134,72 134,48 164,46 164,72" fill="rgba(148,163,184,0.22)"/>
+                  <polygon points="164,72 164,46 196,22 196,72" fill="rgba(249,115,22,0.54)"/>
+                  <polygon points="196,72 196,22 224,38 224,72" fill="rgba(45,212,191,0.44)"/>
+                  <polygon points="224,72 224,38 260,64 260,72" fill="rgba(16,185,129,0.50)"/>
+                  <!-- Crisp white elevation ridge line -->
+                  <polyline points="0,62 34,50 68,26 92,14 134,48 164,46 196,22 224,38 260,64" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+                  <!-- Live scrub crosshair -->
+                  <line x1="92" y1="8" x2="92" y2="72" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
+                  <circle cx="92" cy="14" r="3.8" fill="#38bdf8" stroke="#ffffff" stroke-width="1.6"/>
+                </svg>
+              </div>
+
+              <div class="mk-gpx-split">
+                <div class="mk-gpx-split-lbls">
+                  <span style="color:#f87171;">↑ 41% Uphill</span>
+                  <span style="color:#fbbf24;">19% Flat</span>
+                  <span style="color:#34d399;">↓ 40% Downhill</span>
+                </div>
+                <div class="mk-gpx-split-bar">
+                  <div style="width:41%; background:#ef4444; border-radius:99px;"></div>
+                  <div style="width:19%; background:#e5c07b; border-radius:99px;"></div>
+                  <div style="width:40%; background:#34d399; border-radius:99px;"></div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="pillar-body">
-            <h3>Watch Tracks & Elevation</h3>
-            <p>Import .GPX tracks from Garmin, Apple Watch, or Strava. Relive elevation profiles, official split targets vs. finish times, and memorable notes in clean dark mode.</p>
+            <h3>GPX Tracks &amp; Course Deep-Dive</h3>
+            <p>Import .GPX files from Garmin, Apple Watch, Strava, or Mapy.cz. Explore interactive elevation profiles, climb &amp; descent breakdowns, KM-Effort load, and plan future expeditions.</p>
           </div>
         </div>
       </div>
