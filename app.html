@@ -1089,6 +1089,152 @@
       #floating-hud-panel { left: 12px; right: 12px; bottom: 70px; }
       .status-selector-grid { grid-template-columns: 1fr; }
     }
+
+    /* === V51: COVER PHOTO CROP PICKER === */
+    .cover-crop-wrap {
+      margin-top: 8px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
+      display: none; flex-direction: column; gap: 7px;
+    }
+    .cover-crop-stage {
+      position: relative; width: 100%; height: 130px; border-radius: 10px; overflow: hidden;
+      background: #0f172a; border: 1px solid #cbd5e1; cursor: grab; user-select: none; touch-action: none;
+    }
+    .cover-crop-stage:active { cursor: grabbing; }
+    .cover-crop-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      pointer-events: none; user-select: none;
+    }
+    .cover-crop-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.72) 100%);
+      display: flex; align-items: flex-end; justify-content: space-between; padding: 10px 12px;
+    }
+    .cover-crop-hint {
+      font-size: 0.7rem; font-weight: 700; color: #f8fafc;
+      background: rgba(15,23,42,0.68); padding: 3px 8px; border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .cover-crop-controls {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .cover-crop-preset {
+      background: #ffffff; border: 1px solid #cbd5e1; color: #334155;
+      padding: 4px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .cover-crop-preset:hover, .cover-crop-preset.active {
+      background: #eff6ff; border-color: #007aff; color: #007aff;
+    }
+
+    /* === V51: LEFT FLOATING GRADIENT BOX OVER MAP === */
+    #hud-gradient-box {
+      position: absolute; top: 16px; left: 16px; z-index: 1200;
+      display: none; flex-direction: column; gap: 8px;
+      width: 222px; padding: 12px 14px; border-radius: 14px;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14); color: #f8fafc;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      pointer-events: auto;
+    }
+    .hud-grad-title {
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: #94a3b8; display: flex; align-items: center; justify-content: space-between;
+    }
+    .hud-grad-rows { display: flex; flex-direction: column; gap: 7px; }
+    .hud-grad-row { display: flex; flex-direction: column; gap: 3px; }
+    .hud-grad-row-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .hud-grad-lbl { color: #cbd5e1; }
+    .hud-grad-val { font-weight: 900; font-variant-numeric: tabular-nums; }
+    .hud-grad-bar-bg {
+      width: 100%; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden;
+    }
+    .hud-grad-bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+
+    /* === V51: CATALOG PREVIEW MODAL === */
+    #catalog-preview-modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px); z-index: 4200; align-items: center; justify-content: center; padding: 18px;
+    }
+    .cat-prev-dialog {
+      background: #ffffff; width: 100%; max-width: 780px; max-height: 90vh;
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.45); border: 1px solid #cbd5e1;
+    }
+    .cat-prev-header {
+      padding: 16px 22px; background: #0f172a; color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .cat-prev-body {
+      padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
+      background: #f8f9fb;
+    }
+    .cat-prev-map-wrap {
+      position: relative; width: 100%; height: 290px; border-radius: 14px; overflow: hidden;
+      border: 1px solid #cbd5e1; background: #cbd5e1;
+    }
+    #catalog-preview-map { width: 100%; height: 100%; }
+    .cat-prev-elev-card {
+      background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 12px 16px;
+      display: flex; flex-direction: column; gap: 8px; border: 1px solid #1e293b;
+    }
+    .cat-prev-grad-pills {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .cat-prev-grad-pill {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .cat-prev-grad-pill span.lbl { font-size: 0.66rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+    .cat-prev-grad-pill span.val { font-size: 0.95rem; font-weight: 900; }
+    .cat-prev-footer {
+      padding: 14px 22px; background: #ffffff; border-top: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .cat-more-info-btn {
+      width: 100%; margin-bottom: 8px; padding: 7px 12px; border-radius: 8px;
+      background: #f0f9ff; border: 1px solid #bae6fd; color: #0369a1;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: all 0.15s ease;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .cat-more-info-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+
+    /* === V51: FRIENDS DASHBOARD & RAIL BADGE === */
+    .rail-badge-dot {
+      position: absolute; top: 4px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 99px; background: #ef4444; color: #ffffff; font-size: 0.64rem; font-weight: 900;
+      display: none; align-items: center; justify-content: center; line-height: 1;
+    }
+    .friends-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+    .friend-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04); display: flex; flex-direction: column; gap: 12px;
+    }
+    .friend-card-top { display: flex; align-items: center; gap: 12px; }
+    .friend-avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #007aff, #38bdf8);
+      color: #ffffff; font-weight: 900; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; text-transform: uppercase;
+    }
+    .friend-meta { min-width: 0; flex: 1; }
+    .friend-name { font-size: 0.94rem; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .friend-handle { font-size: 0.76rem; font-weight: 600; color: #64748b; }
+    .friend-actions { display: flex; gap: 8px; }
+    .share-link-box {
+      display: flex; align-items: center; gap: 8px; background: #f8fafc;
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 6px 10px; flex-wrap: wrap;
+    }
+    .share-link-input {
+      flex: 1; min-width: 180px; border: none; background: transparent;
+      font-size: 0.82rem; font-weight: 700; color: #0f172a; outline: none;
+    }
+    @media (max-width: 768px) {
+      #hud-gradient-box { top: 10px; left: 10px; width: 192px; padding: 9px 11px; }
+      .cat-prev-map-wrap { height: 220px; }
+      .cat-prev-grad-pills { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1135,6 +1281,7 @@
 
         <div id="profile-dropdown" class="profile-dropdown-menu">
           <a class="dropdown-item" href="settings.html" onclick="return guardDemoLink(event, 'Account Settings')">⚙️ Account Settings</a>
+          <button class="dropdown-item" onclick="copyPrivateShareLink()">🔗 Copy Private Share Link</button>
           <button class="dropdown-item" onclick="exportDataJson()">📦 Export Atlas JSON</button>
           <div style="height:1px; background:#334155; margin:3px 0;"></div>
           <button class="dropdown-item danger" onclick="handleLogout()">🚪 Log Out</button>
@@ -1210,6 +1357,19 @@
           <span>Explore Catalog</span>
         </button>
 
+        <button id="rail-friends" class="rail-btn" style="position:relative;" onclick="switchPageMode('friends')">
+          <span class="rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <span>Friends</span>
+          <span id="friends-req-badge" class="rail-badge-dot">0</span>
+        </button>
+
         <div class="rail-spacer"></div>
         <div style="height: 1px; background: #334155; margin: 4px 4px;"></div>
 
@@ -1251,6 +1411,9 @@
       <!-- MAP & HUD OVERLAY -->
       <div id="map-wrapper">
         <div id="map"></div>
+
+        <!-- LEFT FLOATING GRADIENT BREAKDOWN BOX (GPX ONLY) -->
+        <div id="hud-gradient-box"></div>
 
         <!-- FLOATING TELEMETRY HUD -->
         <div id="floating-hud-panel">
@@ -1647,6 +1810,25 @@
             <span id="modal-photos-status" style="font-size:0.72rem; font-weight:700; color:#64748b;"></span>
           </div>
           <div id="modal-photo-grid" class="modal-photo-grid"></div>
+
+          <div id="cover-crop-wrap" class="cover-crop-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label class="form-group-label" style="margin:0;">Cover Photo Framing (Drag to adjust crop)</label>
+              <span id="cover-crop-pos-label" style="font-size:0.7rem; font-weight:700; color:#64748b;">50% / 50%</span>
+            </div>
+            <div id="cover-crop-stage" class="cover-crop-stage" title="Drag up or down to position the cover photo">
+              <img id="cover-crop-img" src="" alt="Cover preview">
+              <div class="cover-crop-overlay">
+                <span class="cover-crop-hint">↕ Drag image to frame cover</span>
+              </div>
+            </div>
+            <div class="cover-crop-controls">
+              <button type="button" class="cover-crop-preset" onclick="setCoverCropPreset(15)">Top</button>
+              <button type="button" class="cover-crop-preset" onclick="setCoverCropPreset(50)">Center</button>
+              <button type="button" class="cover-crop-preset" onclick="setCoverCropPreset(85)">Bottom</button>
+              <input id="cover-crop-slider-y" type="range" min="0" max="100" value="50" style="flex:1; accent-color:#007aff;" oninput="setCoverCropY(parseInt(this.value, 10))" title="Vertical crop position">
+            </div>
+          </div>
         </div>
 
         <div>
@@ -1675,6 +1857,38 @@
     </div>
   </div>
 
+
+  <!-- 3B. CATALOG RACE PREVIEW MODAL ("MORE INFO") -->
+  <div id="catalog-preview-modal" onclick="if (event.target === this) closeCatalogPreviewModal()">
+    <div class="cat-prev-dialog">
+      <div class="cat-prev-header">
+        <div style="min-width:0;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+            <span id="cat-prev-continent" class="badge" style="background:rgba(56,189,248,0.18); color:#38bdf8; border:1px solid rgba(56,189,248,0.35);">Europe</span>
+            <span id="cat-prev-month" style="font-size:0.72rem; font-weight:700; color:#cbd5e1;">📅 Annual</span>
+          </div>
+          <h2 id="cat-prev-title" style="font-size:1.3rem; font-weight:900; line-height:1.2;">Race Preview</h2>
+          <div id="cat-prev-location" style="font-size:0.8rem; color:#94a3b8; font-weight:600; margin-top:2px;">📍 Location</div>
+        </div>
+        <button type="button" onclick="closeCatalogPreviewModal()" style="background:rgba(255,255,255,0.12); border:none; color:#ffffff; width:34px; height:34px; border-radius:9px; font-size:1.25rem; cursor:pointer; flex-shrink:0;" title="Close">&times;</button>
+      </div>
+
+      <div class="cat-prev-body">
+        <div class="cat-prev-map-wrap">
+          <div id="catalog-preview-map"></div>
+        </div>
+
+        <div id="cat-prev-elev-card" class="cat-prev-elev-card" style="display:none;"></div>
+
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:10px;">
+          <div id="cat-prev-pills" class="card-stats-pill-row" style="flex-wrap:wrap;"></div>
+          <p id="cat-prev-desc" style="font-size:0.88rem; color:#334155; line-height:1.6; margin:0;"></p>
+        </div>
+      </div>
+
+      <div id="cat-prev-footer" class="cat-prev-footer"></div>
+    </div>
+  </div>
 
   <!-- 4. FULLSCREEN PHOTO GALLERY LIGHTBOX -->
   <div id="photo-lightbox" onclick="if (event.target === this) closePhotoLightbox()">
@@ -2545,6 +2759,7 @@
     async function initApp() {
       const params = new URLSearchParams(window.location.search);
       isDemoMode = params.get('demo') === 'true';
+      const sharedToken = params.get('share');
       const sharedUser = params.get('u');
       const initialView = params.get('view');
 
@@ -2620,14 +2835,14 @@
         const { data: sessionData } = await supabaseClient.auth.getSession();
         if (sessionData && sessionData.session && sessionData.session.user) {
           user = sessionData.session.user;
-        } else if (!sharedUser) {
+        } else if (!sharedUser && !sharedToken) {
           const { data: userData } = await supabaseClient.auth.getUser();
           user = userData?.user || null;
         }
 
         if (!user) {
-          if (!sharedUser) { window.location.href = 'index.html'; return; }
-        } else if (!sharedUser) {
+          if (!sharedUser && !sharedToken) { window.location.href = 'index.html'; return; }
+        } else if (!sharedUser && !sharedToken) {
           currentUser = user;
           const fallbackUsername = currentUser.email ? currentUser.email.split('@')[0] : 'Profile';
           document.getElementById('label-user').textContent = fallbackUsername;
@@ -2655,7 +2870,7 @@
           // Instant paint from local cache (if available) while fresh data loads in parallel
           const hadCache = hydrateActivitiesFromCache(currentUser.id);
           if (hadCache) {
-            if (initialView && ['races', 'memorable', 'timeline', 'bests', 'stats', 'catalog'].includes(initialView)) {
+            if (initialView && ['races', 'memorable', 'timeline', 'bests', 'stats', 'catalog', 'friends'].includes(initialView)) {
               switchPageMode(initialView, { autoCenter: false });
             } else {
               renderAll();
@@ -2663,16 +2878,18 @@
             }
           }
 
-          // Load profile and lightweight races in parallel
+          // Load profile, lightweight races, and friend requests in parallel
           const [profileRes] = await Promise.all([
-            supabaseClient.from('profiles').select('username, display_name').eq('id', currentUser.id).single(),
-            loadActivitiesFromDB(currentUser.id)
+            supabaseClient.from('profiles').select('username, display_name, share_token').eq('id', currentUser.id).single(),
+            loadActivitiesFromDB(currentUser.id),
+            refreshFriendsData().catch(() => {})
           ]);
           autoFitInitialMapView();
 
           const profile = profileRes?.data;
-          if (profile?.username) {
-            document.getElementById('label-user').textContent = profile.username;
+          if (profile) {
+            currentUserProfile = profile;
+            if (profile.username) document.getElementById('label-user').textContent = profile.username;
           }
 
           const userTourKey = `runatlas_tour_completed_${currentUser.id}`;
@@ -2680,10 +2897,43 @@
           if (races.length > 0) {
             markTourSeen();
           }
-          if (initialView && ['races', 'memorable', 'timeline', 'bests', 'stats', 'catalog'].includes(initialView) && currentMode !== initialView) {
+          if (initialView && ['races', 'memorable', 'timeline', 'bests', 'stats', 'catalog', 'friends'].includes(initialView) && currentMode !== initialView) {
             switchPageMode(initialView);
           } else if (!tourAlreadySeen && races.length === 0) {
             setTimeout(() => startContextualTour(), 500);
+          }
+          return;
+        }
+
+        if (sharedToken) {
+          isReadOnlyShared = true;
+          userHomeCoords = null;
+          refreshHomeMarker();
+          document.getElementById('btn-add-activity').style.display = 'none';
+          document.getElementById('btn-profile').style.display = 'none';
+          document.getElementById('floating-home-btn').style.display = 'none';
+          const railFriends = document.getElementById('rail-friends');
+          if (railFriends) railFriends.style.display = 'none';
+
+          const { data: profRows } = await supabaseClient.rpc('get_shared_profile_by_token', { p_token: sharedToken });
+          const profile = Array.isArray(profRows) ? profRows[0] : profRows;
+          const banner = document.getElementById('context-mode-banner');
+          banner.style.display = 'flex';
+          if (profile) {
+            const label = profile.display_name || profile.username || 'Runner';
+            banner.innerHTML = `<span>🌍 Viewing shared Running Atlas of <strong>${label}</strong></span> <a href="index.html">Create Your Own Atlas ➔</a>`;
+            document.getElementById('main-title').textContent = `${label}'s Atlas`;
+            const { data: sharedRaces } = await supabaseClient.rpc('get_shared_races_by_token', { p_token: sharedToken });
+            hydrateRacesArrayFromRows(sharedRaces || [], { storeRoutes: true });
+            if (initialView && ['races', 'memorable', 'timeline', 'bests', 'stats', 'catalog'].includes(initialView)) {
+              switchPageMode(initialView);
+            } else {
+              renderAll();
+              autoFitInitialMapView();
+            }
+          } else {
+            banner.innerHTML = `<span>⚠️ This share link is invalid or has been reset.</span> <a href="index.html">Go to Running Atlas ➔</a>`;
+            renderAll();
           }
           return;
         }
@@ -3378,6 +3628,30 @@
       'Oceania': `<svg class="geo-continent-svg" viewBox="0 0 100 68" fill="currentColor" aria-hidden="true"><path d="M84.2 48.4 L86.5 49.5 L87.6 52.0 L87.8 51.3 L88.4 51.7 L88.7 52.8 L90.5 53.4 L92.0 53.0 L91.3 55.2 L90.2 55.2 L88.7 58.2 L87.7 58.8 L86.9 58.2 L87.6 57.1 L87.2 56.3 L85.8 55.7 L86.8 54.6 L87.0 52.6 Z M76.2 64.9 L78.5 62.4 L82.2 60.0 L83.5 57.8 L84.5 57.1 L85.0 58.3 L86.0 57.7 L86.4 58.9 L84.4 61.2 L84.8 62.0 L82.7 62.5 L81.6 64.9 L79.9 66.0 L76.4 65.4 Z M6.1 36.2 L6.5 36.5 L6.2 35.5 L7.2 36.2 L6.1 33.7 L7.1 29.9 L7.3 30.8 L10.5 28.4 L16.0 26.9 L17.8 24.8 L17.9 23.4 L18.8 22.2 L19.3 23.3 L19.8 23.2 L19.5 22.4 L19.9 21.7 L20.4 22.0 L20.6 20.9 L22.3 19.0 L24.2 18.4 L25.9 19.9 L27.4 20.0 L27.2 19.3 L28.8 16.6 L31.4 15.9 L31.4 15.2 L30.4 14.7 L31.1 14.5 L35.0 16.1 L36.6 15.6 L37.2 16.3 L35.9 17.7 L35.3 20.1 L40.3 23.6 L41.5 24.0 L42.3 23.6 L43.4 20.2 L43.4 16.4 L44.5 13.8 L46.3 19.4 L47.2 18.9 L48.3 20.1 L49.6 25.8 L52.9 27.9 L53.9 30.7 L55.4 30.9 L55.6 32.4 L58.2 35.0 L59.0 40.4 L58.2 44.3 L54.8 50.1 L54.4 52.6 L52.1 53.2 L49.5 55.0 L47.6 54.1 L47.7 53.4 L46.0 54.6 L42.0 53.5 L40.6 50.8 L38.7 50.0 L38.9 48.4 L38.2 49.2 L37.0 49.5 L38.4 47.2 L38.3 46.2 L36.4 47.8 L35.9 49.0 L34.9 48.4 L34.9 47.6 L33.6 45.6 L29.8 44.0 L22.9 45.1 L20.4 46.2 L19.7 47.5 L14.7 47.6 L12.2 49.2 L10.4 49.2 L8.3 48.0 L8.3 47.1 L9.2 46.6 L9.2 44.2 Z M52.2 6.7 L52.3 6.3 L54.1 6.4 L54.6 5.6 L54.7 6.4 L55.4 6.3 L56.5 5.3 L56.4 4.4 L57.5 4.6 L57.0 6.3 L54.7 7.5 Z M42.5 2.1 L47.2 4.0 L49.1 6.3 L51.3 7.2 L51.6 8.0 L50.5 8.1 L50.7 9.1 L52.7 11.5 L53.5 11.5 L53.5 12.2 L55.4 13.3 L55.3 13.7 L51.6 13.1 L49.2 10.1 L47.5 9.4 L45.6 10.3 L45.7 11.4 L44.7 11.9 L42.6 11.6 Z M49.2 61.5 L47.5 57.4 L49.6 58.0 L52.1 57.6 L51.6 61.0 L51.2 60.7 L50.3 61.6 Z"/></svg>`,
     };
 
+    function parsePhotoUrlWithPos(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') {
+        return { cleanUrl: '', posX: 50, posY: 50, objectPosition: '50% 50%' };
+      }
+      const trimmed = rawUrl.trim();
+      const match = trimmed.match(/#pos=(\d{1,3}),(\d{1,3})$/);
+      if (!match) {
+        return { cleanUrl: trimmed, posX: 50, posY: 50, objectPosition: '50% 50%' };
+      }
+      const posX = Math.max(0, Math.min(100, parseInt(match[1], 10)));
+      const posY = Math.max(0, Math.min(100, parseInt(match[2], 10)));
+      const cleanUrl = trimmed.slice(0, match.index);
+      return { cleanUrl, posX, posY, objectPosition: `${posX}% ${posY}%` };
+    }
+
+    function attachPhotoPos(rawUrl, posX, posY) {
+      const { cleanUrl } = parsePhotoUrlWithPos(rawUrl);
+      if (!cleanUrl) return '';
+      const x = Math.max(0, Math.min(100, Math.round(posX)));
+      const y = Math.max(0, Math.min(100, Math.round(posY)));
+      if (x === 50 && y === 50) return cleanUrl;
+      return `${cleanUrl}#pos=${x},${y}`;
+    }
+
     function getItemPhotos(item) {
       const list = [];
       if (Array.isArray(item.images)) {
@@ -3537,8 +3811,9 @@
 
       const geo = detectGeoFromCoords(item.coords, item.name);
       const multiBadge = photos.length > 1 ? `<span class="card-photo-count">📷 ${photos.length}</span>` : '';
+      const coverInfo = hasPhoto ? parsePhotoUrlWithPos(photos[0]) : null;
       const thumbHtml = hasPhoto
-        ? `<div class="card-thumb-left"><img class="card-thumb-img" src="${photos[0]}" alt="" loading="lazy" onerror="const c = this.closest('.race-card-rich'); this.parentElement.remove(); if (c) c.classList.add('no-photo');">${multiBadge}</div>`
+        ? `<div class="card-thumb-left"><img class="card-thumb-img" src="${coverInfo.cleanUrl}" style="object-position:${coverInfo.objectPosition};" alt="" loading="lazy" onerror="const c = this.closest('.race-card-rich'); this.parentElement.remove(); if (c) c.classList.add('no-photo');">${multiBadge}</div>`
         : '';
 
       card.innerHTML = `
@@ -4170,6 +4445,7 @@
       if (currentMode === 'timeline') { renderTimelineDashboard(); return; }
       if (currentMode === 'bests') { renderPersonalBestsDashboard(); return; }
       if (currentMode === 'catalog') { renderExploreCatalogDashboard(); return; }
+      if (currentMode === 'friends') { renderFriendsDashboard(); return; }
 
       const isRace = (currentMode === 'races');
 
@@ -4337,6 +4613,8 @@
       clearCountryHighlight();
       document.getElementById('hud-elevation-box').style.display = 'none';
       document.getElementById('hud-elevation-box').innerHTML = '';
+      const gradBox = document.getElementById('hud-gradient-box');
+      if (gradBox) { gradBox.style.display = 'none'; gradBox.innerHTML = ''; }
       document.getElementById('floating-hud-panel').style.display = 'none';
       document.querySelector('.map-bottom-controls').style.display = 'flex';
       if (currentRouteLayer) {
@@ -4357,7 +4635,7 @@
       }, 40);
     }
 
-    function sampleRouteWithDistances(coords, maxSamples = 60) {
+    function sampleRouteWithDistances(coords, maxSamples = 95) {
       if (!coords || coords.length < 2) return null;
       const rad = Math.PI / 180;
       const cumDist = [0];
@@ -4373,10 +4651,169 @@
       const sampledDistances = [];
       for (let i = 0; i < n; i++) {
         const idx = Math.min(coords.length - 1, Math.round((i * (coords.length - 1)) / (n - 1)));
-        sampledCoords.push(coords[idx]);
+        sampledCoords.push([coords[idx][0], coords[idx][1]]);
         sampledDistances.push(cumDist[idx]);
       }
-      return { coords: sampledCoords, distances: sampledDistances };
+      return { coords: sampledCoords, distances: sampledDistances, fullDistances: cumDist };
+    }
+
+    function extractEmbeddedElevationProfile(routeCoords, maxSamples = 150) {
+      if (!Array.isArray(routeCoords) || routeCoords.length < 3) return null;
+      let validEleCount = 0;
+      for (let i = 0; i < routeCoords.length; i++) {
+        if (Array.isArray(routeCoords[i]) && routeCoords[i].length >= 3 && typeof routeCoords[i][2] === 'number' && !isNaN(routeCoords[i][2])) {
+          validEleCount++;
+        }
+      }
+      if (validEleCount < routeCoords.length * 0.8) return null;
+
+      const rad = Math.PI / 180;
+      const fullDistances = [0];
+      const fullElevations = [Number(routeCoords[0][2]) || 0];
+      for (let i = 1; i < routeCoords.length; i++) {
+        const p1 = routeCoords[i - 1], p2 = routeCoords[i];
+        const dLat = (p2[0] - p1[0]) * rad;
+        const dLon = (p2[1] - p1[1]) * rad;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(p1[0] * rad) * Math.cos(p2[0] * rad) * Math.sin(dLon / 2) ** 2;
+        fullDistances.push(fullDistances[i - 1] + 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        const eleVal = (typeof p2[2] === 'number' && !isNaN(p2[2])) ? p2[2] : fullElevations[i - 1];
+        fullElevations.push(eleVal);
+      }
+
+      const n = Math.min(maxSamples, routeCoords.length);
+      const coords = [], distances = [], elevations = [];
+      for (let i = 0; i < n; i++) {
+        const idx = Math.min(routeCoords.length - 1, Math.round((i * (routeCoords.length - 1)) / (n - 1)));
+        coords.push([routeCoords[idx][0], routeCoords[idx][1]]);
+        distances.push(fullDistances[idx]);
+        elevations.push(fullElevations[idx]);
+      }
+      return { coords, distances, elevations, fullDistances, fullElevations };
+    }
+
+    function smoothElevationSeries(elevs, radius = 1) {
+      if (!Array.isArray(elevs) || elevs.length < 5) return elevs || [];
+      return elevs.map((_, i) => {
+        let sum = 0, cnt = 0;
+        for (let k = -radius; k <= radius; k++) {
+          const j = i + k;
+          if (j >= 0 && j < elevs.length) { sum += elevs[j]; cnt++; }
+        }
+        return sum / cnt;
+      });
+    }
+
+    function buildSmoothSvgPath(xy) {
+      if (!xy || xy.length < 2) return '';
+      let d = `M ${xy[0][0].toFixed(1)} ${xy[0][1].toFixed(1)}`;
+      for (let i = 0; i < xy.length - 1; i++) {
+        const p0 = xy[Math.max(0, i - 1)];
+        const p1 = xy[i];
+        const p2 = xy[i + 1];
+        const p3 = xy[Math.min(xy.length - 1, i + 2)];
+        const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+        const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+        const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function computeRouteGradientStats(distancesKm, elevationsM, steepThreshold = 20, flatThreshold = 2) {
+      if (!Array.isArray(distancesKm) || !Array.isArray(elevationsM) || distancesKm.length < 2) return null;
+      const totalKm = distancesKm[distancesKm.length - 1] || 0;
+      if (totalKm <= 0.05) return null;
+
+      // Aggregate into ~80m windows so raw GPS jitter doesn't create artificial steep spikes
+      const minSegKm = 0.08;
+      let steepClimbKm = 0;
+      let steepDescentKm = 0;
+      let flatKm = 0;
+      let anchorIdx = 0;
+
+      for (let i = 1; i < distancesKm.length; i++) {
+        const segKm = distancesKm[i] - distancesKm[anchorIdx];
+        if (segKm < minSegKm && i < distancesKm.length - 1) continue;
+        if (segKm > 0.005) {
+          const dEle = elevationsM[i] - elevationsM[anchorIdx];
+          const gradePct = (dEle / (segKm * 1000)) * 100;
+          if (gradePct >= steepThreshold) steepClimbKm += segKm;
+          else if (gradePct <= -steepThreshold) steepDescentKm += segKm;
+          else if (Math.abs(gradePct) <= flatThreshold) flatKm += segKm;
+        }
+        anchorIdx = i;
+      }
+
+      const flatPct = Math.max(0, Math.min(100, Math.round((flatKm / totalKm) * 100)));
+      const climbPct = Math.min(100, (steepClimbKm / totalKm) * 100);
+      const descentPct = Math.min(100, (steepDescentKm / totalKm) * 100);
+      return {
+        totalKm,
+        steepClimbKm,
+        steepDescentKm,
+        flatKm,
+        flatPct,
+        climbPct,
+        descentPct
+      };
+    }
+
+    function renderFloatingGradientBox(profileData) {
+      const gradBox = document.getElementById('hud-gradient-box');
+      if (!gradBox) return;
+      if (!profileData) {
+        gradBox.style.display = 'none';
+        gradBox.innerHTML = '';
+        return;
+      }
+      const dists = profileData.fullDistances || profileData.distances;
+      const elevs = profileData.fullElevations || profileData.elevations;
+      const stats = computeRouteGradientStats(dists, elevs, 20, 2);
+      if (!stats) {
+        gradBox.style.display = 'none';
+        gradBox.innerHTML = '';
+        return;
+      }
+
+      gradBox.innerHTML = `
+        <div class="hud-grad-title">
+          <span>📐 Course Gradient</span>
+          <span style="color:#64748b;">GPX</span>
+        </div>
+        <div class="hud-grad-rows">
+          <div class="hud-grad-row">
+            <div class="hud-grad-row-top">
+              <span class="hud-grad-lbl">⛰️ Climb &gt; 20%</span>
+              <span class="hud-grad-val" style="color:#f87171;">${stats.steepClimbKm.toFixed(1)} km</span>
+            </div>
+            <div class="hud-grad-bar-bg">
+              <div class="hud-grad-bar-fill" style="width:${Math.max(stats.steepClimbKm > 0 ? 6 : 0, stats.climbPct).toFixed(1)}%; background:#ef4444;"></div>
+            </div>
+          </div>
+
+          <div class="hud-grad-row">
+            <div class="hud-grad-row-top">
+              <span class="hud-grad-lbl">⛷️ Descent &gt; 20%</span>
+              <span class="hud-grad-val" style="color:#fb923c;">${stats.steepDescentKm.toFixed(1)} km</span>
+            </div>
+            <div class="hud-grad-bar-bg">
+              <div class="hud-grad-bar-fill" style="width:${Math.max(stats.steepDescentKm > 0 ? 6 : 0, stats.descentPct).toFixed(1)}%; background:#f97316;"></div>
+            </div>
+          </div>
+
+          <div class="hud-grad-row">
+            <div class="hud-grad-row-top">
+              <span class="hud-grad-lbl">🛣️ Flat (-2% to +2%)</span>
+              <span class="hud-grad-val" style="color:#38bdf8;">${stats.flatPct}%</span>
+            </div>
+            <div class="hud-grad-bar-bg">
+              <div class="hud-grad-bar-fill" style="width:${stats.flatPct}%; background:#38bdf8;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      gradBox.style.display = 'flex';
     }
 
     function renderFloatingElevationChart(item, profileData) {
@@ -4384,10 +4821,12 @@
       if (!currentDetailItem || currentDetailItem.id !== item.id) return;
       if (!profileData || !profileData.elevations || profileData.elevations.length < 3) {
         box.style.display = 'none';
+        renderFloatingGradientBox(null);
         return;
       }
 
-      const elevs = profileData.elevations;
+      const rawElevs = profileData.elevations;
+      const elevs = smoothElevationSeries(rawElevs, 1);
       const dists = profileData.distances || elevs.map((_, i) => i);
       const coords = profileData.coords || [];
       const minE = Math.min(...elevs);
@@ -4395,23 +4834,23 @@
       const span = (maxE - minE) || 1;
       const totalKm = dists[dists.length - 1] || 0;
 
-      const w = 800, h = 58, padTop = 6, padBot = 6;
+      const w = 800, h = 62, padTop = 6, padBot = 6;
       const xy = elevs.map((e, idx) => {
         const x = (idx / (elevs.length - 1)) * w;
         const y = h - padBot - ((e - minE) / span) * (h - padTop - padBot);
         return [x, y];
       });
 
-      const linePts = xy.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-      const fillPts = `0,${h} ${linePts} ${w},${h}`;
+      const smoothLineD = buildSmoothSvgPath(xy);
+      const smoothFillD = `${smoothLineD} L ${w} ${h} L 0 ${h} Z`;
 
       let rawGain = 0, rawLoss = 0;
-      for (let i = 1; i < elevs.length; i++) {
-        const diff = elevs[i] - elevs[i - 1];
+      for (let i = 1; i < rawElevs.length; i++) {
+        const diff = rawElevs[i] - rawElevs[i - 1];
         if (diff > 0) rawGain += diff;
         else rawLoss += -diff;
       }
-      const netDelta = elevs[elevs.length - 1] - elevs[0];
+      const netDelta = rawElevs[rawElevs.length - 1] - rawElevs[0];
       const parsedLoggedGain = parseMetricNumber(item.elevation);
       const hasLoggedGain = !isNaN(parsedLoggedGain) && parsedLoggedGain > 0;
       const displayGain = hasLoggedGain ? Math.round(parsedLoggedGain) : Math.round(rawGain);
@@ -4433,18 +4872,21 @@
           <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
             <defs>
               <linearGradient id="hudElevGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.44"/>
                 <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
               </linearGradient>
             </defs>
-            <polygon points="${fillPts}" fill="url(#hudElevGrad)" />
-            <polyline points="${linePts}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="${smoothFillD}" fill="url(#hudElevGrad)" />
+            <path d="${smoothLineD}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
             <line id="hud-elev-cursor-line" x1="0" y1="0" x2="0" y2="${h}" stroke="#f8fafc" stroke-width="1.5" stroke-dasharray="3,3" style="display:none; opacity:0.75;" />
             <circle id="hud-elev-cursor-dot" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2" style="display:none;" />
           </svg>
         </div>
       `;
       box.style.display = 'flex';
+
+      // Render left floating gradient box whenever GPX elevation data is ready
+      renderFloatingGradientBox(profileData);
 
       const wrap = document.getElementById('hud-elev-svg-wrap');
       const readoutEl = document.getElementById('hud-elev-readout');
@@ -4465,7 +4907,7 @@
         cursorDot.style.display = 'block';
 
         const kmTxt = totalKm > 0 ? `${dists[idx].toFixed(1)} km • ` : '';
-        readoutEl.textContent = `${kmTxt}${Math.round(elevs[idx])} m`;
+        readoutEl.textContent = `${kmTxt}${Math.round(rawElevs[idx])} m`;
 
         if (coords[idx]) {
           if (!elevHoverMarker) {
@@ -4486,12 +4928,34 @@
       });
     }
 
+    async function fetchElevationProfileForCoords(routeCoords) {
+      // 1. Instant path if routeCoords already includes embedded elevation [lat, lon, ele]
+      const embedded = extractEmbeddedElevationProfile(routeCoords, 150);
+      if (embedded) return embedded;
+
+      // 2. Otherwise query Open-Meteo with up to 95 points (high smoothness within GET limit)
+      const sampled = sampleRouteWithDistances(routeCoords, 95);
+      if (!sampled) return null;
+      const lats = sampled.coords.map(c => c[0].toFixed(4)).join(',');
+      const lngs = sampled.coords.map(c => c[1].toFixed(4)).join(',');
+      const res = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lngs}`);
+      if (!res.ok) throw new Error('Elevation API unavailable');
+      const json = await res.json();
+      if (!json || !Array.isArray(json.elevation) || json.elevation.length < 3) throw new Error('Invalid elevation data');
+      return {
+        elevations: json.elevation,
+        distances: sampled.distances,
+        coords: sampled.coords
+      };
+    }
+
     async function loadAndRenderFloatingElevation(item) {
       const box = document.getElementById('hud-elevation-box');
       const routeCoords = zavodniTrasy[item.id];
       if (!routeCoords || routeCoords.length < 2) {
         box.style.display = 'none';
         box.innerHTML = '';
+        renderFloatingGradientBox(null);
         return;
       }
 
@@ -4509,30 +4973,27 @@
         return;
       }
 
+      // Check embedded elevation first (instant, no loading flash!)
+      const embedded = extractEmbeddedElevationProfile(routeCoords, 150);
+      if (embedded) {
+        elevationProfiles[item.id] = embedded;
+        renderFloatingElevationChart(item, embedded);
+        return;
+      }
+
       box.innerHTML = `<div class="hud-elev-header"><span>⛰️ Elevation Profile</span><span style="color:#64748b;">Loading terrain data...</span></div>`;
       box.style.display = 'flex';
-
-      const sampled = sampleRouteWithDistances(routeCoords, 60);
-      if (!sampled) { box.style.display = 'none'; return; }
+      renderFloatingGradientBox(null);
 
       try {
-        const lats = sampled.coords.map(c => c[0].toFixed(4)).join(',');
-        const lngs = sampled.coords.map(c => c[1].toFixed(4)).join(',');
-        const res = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lngs}`);
-        if (!res.ok) throw new Error('Elevation API unavailable');
-        const json = await res.json();
-        if (!json || !Array.isArray(json.elevation) || json.elevation.length < 3) throw new Error('Invalid elevation data');
-
-        const profileObj = {
-          elevations: json.elevation,
-          distances: sampled.distances,
-          coords: sampled.coords
-        };
+        const profileObj = await fetchElevationProfileForCoords(routeCoords);
+        if (!profileObj) { box.style.display = 'none'; return; }
         elevationProfiles[item.id] = profileObj;
         renderFloatingElevationChart(item, profileObj);
       } catch (err) {
         if (currentDetailItem && currentDetailItem.id === item.id) {
           box.style.display = 'none';
+          renderFloatingGradientBox(null);
         }
       }
     }
@@ -4559,10 +5020,11 @@
         if (map.hasLayer(markerLayerGroup)) map.removeLayer(markerLayerGroup);
 
         const coords = zavodniTrasy[item.id];
+        const latLngPairs = coords.map(c => [c[0], c[1]]);
         currentRouteLayer = L.featureGroup([
-          L.polyline(coords, { color: '#007aff', weight: 4.5 }),
-          L.circleMarker(coords[0], { radius: 6, fillColor: '#16a34a', color: '#fff', weight: 2, fillOpacity: 1 }).bindTooltip("Start"),
-          L.circleMarker(coords[coords.length - 1], { radius: 6, fillColor: '#dc2626', color: '#fff', weight: 2, fillOpacity: 1 }).bindTooltip("Finish")
+          L.polyline(latLngPairs, { color: '#007aff', weight: 4.2, smoothFactor: 0.25, lineCap: 'round', lineJoin: 'round', opacity: 0.95 }),
+          L.circleMarker(latLngPairs[0], { radius: 6, fillColor: '#16a34a', color: '#fff', weight: 2, fillOpacity: 1 }).bindTooltip("Start"),
+          L.circleMarker(latLngPairs[latLngPairs.length - 1], { radius: 6, fillColor: '#dc2626', color: '#fff', weight: 2, fillOpacity: 1 }).bindTooltip("Finish")
         ]).addTo(map);
 
         runProgrammaticMapMove(() => {
@@ -4630,19 +5092,23 @@
       window._currentDetailPhotos = photos;
       window._currentDetailTitle = item.name;
 
+      const heroCoverInfo = hasHeroPhoto ? parsePhotoUrlWithPos(photos[0]) : null;
       const galleryStripHtml = photos.length > 1 ? `
         <div class="detail-gallery-strip">
-          ${photos.map((url, idx) => `
+          ${photos.map((url, idx) => {
+            const pInfo = parsePhotoUrlWithPos(url);
+            return `
             <div class="detail-gallery-thumb" onclick="openPhotoLightbox(${idx})" title="Open photo ${idx + 1} of ${photos.length}">
-              <img src="${url}" alt="" loading="lazy">
+              <img src="${pInfo.cleanUrl}" alt="" loading="lazy">
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       ` : '';
 
       const heroHtml = hasHeroPhoto ? `
         <div class="detail-hero-banner" id="detail-hero-box" style="cursor:pointer;" onclick="openPhotoLightbox(0)" title="Click to view full photo${photos.length > 1 ? ' gallery' : ''}">
-          <img class="detail-hero-img" src="${photos[0]}" alt="" onerror="const box = document.getElementById('detail-hero-box'); if (box && window._currentDetailNoPhotoHtml) box.outerHTML = window._currentDetailNoPhotoHtml;">
+          <img class="detail-hero-img" src="${heroCoverInfo.cleanUrl}" style="object-position:${heroCoverInfo.objectPosition};" alt="" onerror="const box = document.getElementById('detail-hero-box'); if (box && window._currentDetailNoPhotoHtml) box.outerHTML = window._currentDetailNoPhotoHtml;">
           ${photos.length > 1 ? `<div class="detail-hero-photo-badge">📷 ${photos.length} photos</div>` : ''}
           <div class="detail-hero-overlay"></div>
           <div class="detail-hero-content">
@@ -4762,7 +5228,7 @@
     function updateLightboxView() {
       const photos = window._currentDetailPhotos || [];
       if (photos.length === 0) return;
-      document.getElementById('lightbox-img').src = photos[lightboxIndex];
+      document.getElementById('lightbox-img').src = parsePhotoUrlWithPos(photos[lightboxIndex]).cleanUrl;
       document.getElementById('lightbox-title').textContent = window._currentDetailTitle || '';
       document.getElementById('lightbox-counter').textContent = photos.length > 1 ? `${lightboxIndex + 1} / ${photos.length}` : '';
       document.getElementById('lightbox-prev-btn').style.display = photos.length > 1 ? 'flex' : 'none';
@@ -5351,6 +5817,9 @@
                 </div>
 
                 <div style="padding: 0 16px 16px;">
+                  <button type="button" class="cat-more-info-btn" onclick="openCatalogPreviewModal('${r.id}')">
+                    🗺️ More Info &amp; Route Preview
+                  </button>
                   ${alreadyInAtlas ? `
                     <button class="open-detail-btn" style="width:100%; background:#16a34a;" onclick="selectSpotlightRace('${alreadyInAtlas.id}')">
                       ✅ In Your Atlas (${alreadyInAtlas.statusLabel || alreadyInAtlas.status}) — View on Map ➔
@@ -5370,6 +5839,645 @@
           }).join('')}
         </div>
       `;
+    }
+
+
+    // =====================================================================
+    // V51: CATALOG "MORE INFO" ROUTE PREVIEW MODAL
+    // =====================================================================
+    let catalogPreviewMap = null;
+    let catalogPreviewLayer = null;
+
+    async function openCatalogPreviewModal(catalogId) {
+      const r = featuredRacesList.find(x => String(x.id) === String(catalogId));
+      if (!r) return;
+
+      const modal = document.getElementById('catalog-preview-modal');
+      const monthNames = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      document.getElementById('cat-prev-continent').textContent = r.continent || 'World';
+      document.getElementById('cat-prev-month').textContent = `📅 ${monthNames[r.month] || 'Annual'}`;
+      document.getElementById('cat-prev-title').textContent = r.name;
+      document.getElementById('cat-prev-location').textContent = `📍 ${r.location}`;
+      document.getElementById('cat-prev-desc').textContent = r.desc || '';
+
+      const diffMap = { snadna: 'Easy', stredni: 'Moderate', tezka: 'Hard' };
+      document.getElementById('cat-prev-pills').innerHTML = `
+        <span class="card-stat-pill">📏 ${r.distance}</span>
+        <span class="card-stat-pill">⛰️ ${r.elevation}</span>
+        <span class="card-stat-pill" style="text-transform:capitalize;">🏃 ${r.surface || 'road'}</span>
+        ${r.difficulty ? `<span class="card-stat-pill">🔥 ${diffMap[r.difficulty] || r.difficulty}</span>` : ''}
+        <span class="card-stat-pill">💰 ${r.cost || '€€'}</span>
+      `;
+
+      const alreadyInAtlas = findMatchingRaceInAtlas(r);
+      const footer = document.getElementById('cat-prev-footer');
+      if (alreadyInAtlas) {
+        footer.innerHTML = `
+          <span style="font-size:0.82rem; font-weight:700; color:#16a34a;">✅ Already in your Atlas</span>
+          <button type="button" class="open-detail-btn" style="background:#16a34a;" onclick="closeCatalogPreviewModal(); selectSpotlightRace('${alreadyInAtlas.id}');">View on My Map ➔</button>
+        `;
+      } else if (isReadOnlyShared) {
+        footer.innerHTML = `
+          <span style="font-size:0.8rem; color:#64748b;">Sign in to add races to your atlas.</span>
+          <button type="button" class="pill-btn" onclick="closeCatalogPreviewModal()">Close</button>
+        `;
+      } else {
+        footer.innerHTML = `
+          <span style="font-size:0.78rem; font-weight:700; color:#64748b;">Add to your atlas:</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="cat-act-btn" onclick="closeCatalogPreviewModal(); quickAddFromSpotlight('${r.id}', 'done')">🏁 Completed</button>
+            <button type="button" class="cat-act-btn" onclick="closeCatalogPreviewModal(); quickAddFromSpotlight('${r.id}', 'planned')">📅 Plan It</button>
+            <button type="button" class="cat-act-btn" onclick="closeCatalogPreviewModal(); quickAddFromSpotlight('${r.id}', 'bucket')">⭐️ Bucket List</button>
+          </div>
+        `;
+      }
+
+      const elevCard = document.getElementById('cat-prev-elev-card');
+      elevCard.style.display = 'none';
+      elevCard.innerHTML = '';
+
+      modal.style.display = 'flex';
+
+      // Init or reset Leaflet preview map
+      setTimeout(async () => {
+        if (!catalogPreviewMap) {
+          catalogPreviewMap = L.map('catalog-preview-map', { zoomControl: true, attributionControl: false });
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 18 }).addTo(catalogPreviewMap);
+        }
+        catalogPreviewMap.invalidateSize();
+        if (catalogPreviewLayer) {
+          catalogPreviewMap.removeLayer(catalogPreviewLayer);
+          catalogPreviewLayer = null;
+        }
+
+        const routesMap = await loadCatalogRoutesMap();
+        const catTrack = r.route_coords || routesMap[r.id] || routesMap[r.name];
+
+        if (Array.isArray(catTrack) && catTrack.length >= 2) {
+          const latLngs = catTrack.map(c => [c[0], c[1]]);
+          catalogPreviewLayer = L.featureGroup([
+            L.polyline(latLngs, { color: '#007aff', weight: 4, smoothFactor: 0.25, lineCap: 'round', lineJoin: 'round' }),
+            L.circleMarker(latLngs[0], { radius: 6, fillColor: '#16a34a', color: '#fff', weight: 2, fillOpacity: 1 }).bindTooltip('Start'),
+            L.circleMarker(latLngs[latLngs.length - 1], { radius: 6, fillColor: '#dc2626', color: '#fff', weight: 2, fillOpacity: 1 }).bindTooltip('Finish')
+          ]).addTo(catalogPreviewMap);
+          catalogPreviewMap.fitBounds(catalogPreviewLayer.getBounds(), { padding: [26, 26], maxZoom: 13 });
+
+          // Load & render smooth elevation + gradient breakdown
+          elevCard.style.display = 'flex';
+          elevCard.innerHTML = `<div class="hud-elev-header"><span>⛰️ Official Course Elevation &amp; Gradient</span><span style="color:#94a3b8;">Loading...</span></div>`;
+          try {
+            const prof = await fetchElevationProfileForCoords(catTrack);
+            if (!prof || !prof.elevations || prof.elevations.length < 3) {
+              elevCard.style.display = 'none';
+              return;
+            }
+            const smoothed = smoothElevationSeries(prof.elevations, 1);
+            const minE = Math.min(...smoothed), maxE = Math.max(...smoothed);
+            const span = (maxE - minE) || 1;
+            const w = 700, h = 72, pad = 6;
+            const xy = smoothed.map((e, i) => [
+              (i / (smoothed.length - 1)) * w,
+              h - pad - ((e - minE) / span) * (h - pad * 2)
+            ]);
+            const dLine = buildSmoothSvgPath(xy);
+            const dFill = `${dLine} L ${w} ${h} L 0 ${h} Z`;
+            const gStats = computeRouteGradientStats(prof.fullDistances || prof.distances, prof.fullElevations || prof.elevations, 20, 2);
+
+            elevCard.innerHTML = `
+              <div class="hud-elev-header">
+                <span>⛰️ Official Course Elevation Profile</span>
+                <span style="color:#38bdf8;">Min ${Math.round(minE)} m / Max ${Math.round(maxE)} m</span>
+              </div>
+              <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="catPrevGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.03"/>
+                  </linearGradient>
+                </defs>
+                <path d="${dFill}" fill="url(#catPrevGrad)" />
+                <path d="${dLine}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              ${gStats ? `
+                <div class="cat-prev-grad-pills">
+                  <div class="cat-prev-grad-pill">
+                    <span class="lbl">⛰️ Climb &gt; 20%</span>
+                    <span class="val" style="color:#f87171;">${gStats.steepClimbKm.toFixed(1)} km</span>
+                  </div>
+                  <div class="cat-prev-grad-pill">
+                    <span class="lbl">⛷️ Descent &gt; 20%</span>
+                    <span class="val" style="color:#fb923c;">${gStats.steepDescentKm.toFixed(1)} km</span>
+                  </div>
+                  <div class="cat-prev-grad-pill">
+                    <span class="lbl">🛣️ Flat (-2% to +2%)</span>
+                    <span class="val" style="color:#38bdf8;">${gStats.flatPct}%</span>
+                  </div>
+                </div>
+              ` : ''}
+            `;
+          } catch (e) {
+            elevCard.style.display = 'none';
+          }
+        } else if (r.coords) {
+          catalogPreviewLayer = L.featureGroup([
+            L.circleMarker(r.coords, { radius: 8, fillColor: '#007aff', color: '#fff', weight: 2.5, fillOpacity: 1 })
+          ]).addTo(catalogPreviewMap);
+          catalogPreviewMap.setView(r.coords, 11);
+        }
+      }, 60);
+    }
+
+    function closeCatalogPreviewModal() {
+      const modal = document.getElementById('catalog-preview-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    // =====================================================================
+    // V51: FRIENDS SECTION, REQUESTS, PRIVATE SHARE LINK & PASSIVE VIEWING
+    // =====================================================================
+    let currentUserProfile = null;
+    let friendshipsState = { accepted: [], incoming: [], outgoing: [] };
+    let friendSearchResults = [];
+    let friendSearchQuery = '';
+    let friendSearchLoading = false;
+    let viewingFriendProfile = null;
+    let savedOwnAtlasSnapshot = null;
+
+    function hydrateRacesArrayFromRows(rows, { storeRoutes = false } = {}) {
+      races = (rows || []).map(item => {
+        if (storeRoutes && Array.isArray(item.route_coords) && item.route_coords.length >= 2) {
+          zavodniTrasy[item.id] = item.route_coords;
+          routeFetchChecked.add(String(item.id));
+        }
+        return {
+          id: item.id,
+          name: item.name,
+          date: item.date,
+          month: item.month,
+          coords: item.coords,
+          status: item.status,
+          statusLabel: item.status_label,
+          surface: item.surface,
+          surfaceLabel: item.surface_label,
+          difficulty: item.difficulty,
+          distance: item.distance,
+          elevation: item.elevation,
+          importance: item.importance || 5,
+          why: item.why,
+          notes: item.notes,
+          qualification: item.qualification || null,
+          images: item.images || (item.image_url ? [item.image_url] : []),
+          image_url: item.image_url || (item.images && item.images[0]) || null,
+          resultTime: item.result_time || item.how_it_went,
+          ambitionTime: item.ambition_time,
+          placement: item.placement,
+          satisfaction: item.satisfaction || 8,
+          course_satisfaction: item.course_satisfaction || 9,
+          expectations: item.expectations,
+          repeat: item.repeat || 'yes',
+          cost: item.cost || '€€',
+          logisticsTransport: item.logistics_transport,
+          isMemorable: !!item.is_memorable
+        };
+      });
+    }
+
+    function getMyPrivateShareUrl() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      if (currentUserProfile && currentUserProfile.share_token) {
+        return `${base}?share=${encodeURIComponent(currentUserProfile.share_token)}`;
+      }
+      return '';
+    }
+
+    async function copyPrivateShareLink() {
+      const dropdown = document.getElementById('profile-dropdown');
+      if (dropdown) dropdown.classList.remove('open');
+      if (isDemoMode || !currentUser) {
+        showToast('Create a free account to share your personal atlas!', '🔒');
+        return;
+      }
+      const url = getMyPrivateShareUrl();
+      if (!url) {
+        showToast('Share token not ready yet — run the SQL migration in Supabase.', '⚠️');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Private share link copied to clipboard!', '🔗');
+      } catch (e) {
+        prompt('Copy your private Running Atlas share link:', url);
+      }
+    }
+
+    function updateFriendsBadgeUI() {
+      const badge = document.getElementById('friends-req-badge');
+      if (!badge) return;
+      const count = friendshipsState.incoming.length;
+      if (count > 0) {
+        badge.textContent = count > 9 ? '9+' : String(count);
+        badge.style.display = 'inline-flex';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    async function refreshFriendsData() {
+      if (isDemoMode || !currentUser) return;
+      const { data: rows, error } = await supabaseClient
+        .from('friendships')
+        .select('id, requester_id, addressee_id, status, created_at')
+        .or(`requester_id.eq.${currentUser.id},addressee_id.eq.${currentUser.id}`)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.warn('Friendships query error:', error.message);
+        return;
+      }
+
+      const otherIds = new Set();
+      (rows || []).forEach(r => {
+        otherIds.add(r.requester_id === currentUser.id ? r.addressee_id : r.requester_id);
+      });
+
+      let profMap = {};
+      if (otherIds.size > 0) {
+        const { data: profs } = await supabaseClient.rpc('get_profiles_by_ids', { p_ids: Array.from(otherIds) });
+        (profs || []).forEach(p => { profMap[p.id] = p; });
+      }
+
+      const accepted = [], incoming = [], outgoing = [];
+      (rows || []).forEach(r => {
+        const otherId = r.requester_id === currentUser.id ? r.addressee_id : r.requester_id;
+        const p = profMap[otherId] || { id: otherId, username: 'runner', display_name: 'Runner' };
+        const entry = { friendshipId: r.id, ...p, created_at: r.created_at };
+        if (r.status === 'accepted') accepted.push(entry);
+        else if (r.addressee_id === currentUser.id) incoming.push(entry);
+        else outgoing.push(entry);
+      });
+
+      friendshipsState = { accepted, incoming, outgoing };
+      updateFriendsBadgeUI();
+      if (currentMode === 'friends') renderFriendsDashboard();
+    }
+
+    let friendSearchTimer = null;
+    function handleFriendSearchInput(val) {
+      friendSearchQuery = val;
+      clearTimeout(friendSearchTimer);
+      if (!val || val.trim().length < 2) {
+        friendSearchResults = [];
+        friendSearchLoading = false;
+        renderFriendsSearchResultsOnly();
+        return;
+      }
+      friendSearchLoading = true;
+      renderFriendsSearchResultsOnly();
+      friendSearchTimer = setTimeout(() => executeFriendSearch(val.trim()), 280);
+    }
+
+    async function executeFriendSearch(q) {
+      if (isDemoMode || !currentUser || !q || q.length < 2) return;
+      try {
+        const { data, error } = await supabaseClient.rpc('search_runners', { search_query: q });
+        if (error) throw error;
+        friendSearchResults = data || [];
+      } catch (e) {
+        console.warn('Search runners error:', e.message);
+        friendSearchResults = [];
+      }
+      friendSearchLoading = false;
+      renderFriendsSearchResultsOnly();
+    }
+
+    function getFriendshipRelation(otherUserId) {
+      const acc = friendshipsState.accepted.find(x => x.id === otherUserId);
+      if (acc) return { type: 'accepted', entry: acc };
+      const inc = friendshipsState.incoming.find(x => x.id === otherUserId);
+      if (inc) return { type: 'incoming', entry: inc };
+      const out = friendshipsState.outgoing.find(x => x.id === otherUserId);
+      if (out) return { type: 'outgoing', entry: out };
+      return { type: 'none', entry: null };
+    }
+
+    async function sendFriendRequest(targetUserId) {
+      if (isDemoMode || !currentUser) return;
+      const { error } = await supabaseClient
+        .from('friendships')
+        .insert({ requester_id: currentUser.id, addressee_id: targetUserId, status: 'pending' });
+      if (error) {
+        showToast('Could not send request: ' + error.message, '⚠️');
+        return;
+      }
+      showToast('Friend request sent!', '✉️');
+      await refreshFriendsData();
+      renderFriendsSearchResultsOnly();
+    }
+
+    async function acceptFriendRequest(friendshipId) {
+      if (isDemoMode || !currentUser) return;
+      const { error } = await supabaseClient
+        .from('friendships')
+        .update({ status: 'accepted' })
+        .eq('id', friendshipId)
+        .eq('addressee_id', currentUser.id);
+      if (error) {
+        showToast('Could not accept request.', '⚠️');
+        return;
+      }
+      showToast('Friend request accepted! You can now view each other’s maps.', '🤝');
+      await refreshFriendsData();
+    }
+
+    async function removeFriendship(friendshipId, confirmMsg) {
+      if (isDemoMode || !currentUser) return;
+      if (confirmMsg && !confirm(confirmMsg)) return;
+      const { error } = await supabaseClient
+        .from('friendships')
+        .delete()
+        .eq('id', friendshipId);
+      if (error) {
+        showToast('Action failed.', '⚠️');
+        return;
+      }
+      showToast('Updated friends list.', '✅');
+      await refreshFriendsData();
+    }
+
+    async function openFriendAtlasView(friendId) {
+      const friend = friendshipsState.accepted.find(f => String(f.id) === String(friendId));
+      if (!friend) return;
+
+      // Save own atlas snapshot once before entering passive friend mode
+      if (!viewingFriendProfile) {
+        savedOwnAtlasSnapshot = {
+          races: [...races],
+          zavodniTrasy: { ...zavodniTrasy },
+          elevationProfiles: { ...elevationProfiles },
+          routeFetchChecked: new Set(routeFetchChecked),
+          userHomeCoords: userHomeCoords ? [...userHomeCoords] : null
+        };
+      }
+
+      viewingFriendProfile = friend;
+      isReadOnlyShared = true;
+      userHomeCoords = null;
+      refreshHomeMarker();
+
+      const label = friend.display_name || friend.username || 'Friend';
+      const banner = document.getElementById('context-mode-banner');
+      banner.style.display = 'flex';
+      banner.innerHTML = `
+        <span>👥 Viewing <strong>${label}</strong>'s Running Atlas (Read-Only)</span>
+        <a href="javascript:void(0)" onclick="exitFriendAtlasView()">← Back to My Atlas</a>
+      `;
+
+      document.getElementById('btn-add-activity').style.display = 'none';
+      document.getElementById('floating-home-btn').style.display = 'none';
+      document.getElementById('main-title').textContent = `${label}'s Atlas`;
+
+      // Reset route caches for friend's races
+      Object.keys(zavodniTrasy).forEach(k => delete zavodniTrasy[k]);
+      Object.keys(elevationProfiles).forEach(k => delete elevationProfiles[k]);
+      routeFetchChecked.clear();
+
+      await loadActivitiesFromDB(friend.id);
+      switchPageMode('races', { autoCenter: false });
+      autoFitInitialMapView();
+      showToast(`Viewing ${label}'s atlas`, '🗺️');
+    }
+
+    function exitFriendAtlasView() {
+      if (!viewingFriendProfile || !savedOwnAtlasSnapshot) return;
+      viewingFriendProfile = null;
+      isReadOnlyShared = false;
+
+      races = savedOwnAtlasSnapshot.races;
+      Object.keys(zavodniTrasy).forEach(k => delete zavodniTrasy[k]);
+      Object.assign(zavodniTrasy, savedOwnAtlasSnapshot.zavodniTrasy);
+      Object.keys(elevationProfiles).forEach(k => delete elevationProfiles[k]);
+      Object.assign(elevationProfiles, savedOwnAtlasSnapshot.elevationProfiles);
+      routeFetchChecked.clear();
+      savedOwnAtlasSnapshot.routeFetchChecked.forEach(k => routeFetchChecked.add(k));
+      userHomeCoords = savedOwnAtlasSnapshot.userHomeCoords;
+      savedOwnAtlasSnapshot = null;
+
+      refreshHomeMarker();
+      const banner = document.getElementById('context-mode-banner');
+      banner.style.display = 'none';
+      banner.innerHTML = '';
+      document.getElementById('btn-add-activity').style.display = '';
+      document.getElementById('floating-home-btn').style.display = '';
+      document.getElementById('main-title').textContent = 'Race Atlas';
+
+      switchPageMode('races', { autoCenter: false });
+      autoFitInitialMapView();
+      showToast('Welcome back to your atlas!', '🏠');
+    }
+
+    function renderFriendsSearchResultsOnly() {
+      const box = document.getElementById('friends-search-results');
+      if (!box) return;
+      if (!friendSearchQuery || friendSearchQuery.trim().length < 2) {
+        box.innerHTML = '';
+        return;
+      }
+      if (friendSearchLoading) {
+        box.innerHTML = `<div style="font-size:0.82rem; color:#64748b; padding:8px 2px;">Searching runners...</div>`;
+        return;
+      }
+      if (friendSearchResults.length === 0) {
+        box.innerHTML = `<div style="font-size:0.82rem; color:#64748b; padding:8px 2px;">No runners found matching "${friendSearchQuery.trim()}".</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="friends-grid" style="margin-top:10px;">
+          ${friendSearchResults.map(u => {
+            const rel = getFriendshipRelation(u.id);
+            const name = u.display_name || u.username || 'Runner';
+            const initials = name.slice(0, 2);
+            let btnHtml = `<button type="button" class="open-detail-btn" style="flex:1;" onclick="sendFriendRequest('${u.id}')">➕ Add Friend</button>`;
+            if (rel.type === 'accepted') {
+              btnHtml = `<button type="button" class="open-detail-btn" style="flex:1; background:#16a34a;" onclick="openFriendAtlasView('${u.id}')">🗺️ View Map</button>`;
+            } else if (rel.type === 'outgoing') {
+              btnHtml = `<button type="button" class="pill-btn" style="flex:1;" onclick="removeFriendship('${rel.entry.friendshipId}')">⏳ Pending (Cancel)</button>`;
+            } else if (rel.type === 'incoming') {
+              btnHtml = `
+                <button type="button" class="open-detail-btn" style="flex:1; background:#16a34a;" onclick="acceptFriendRequest('${rel.entry.friendshipId}')">✓ Accept</button>
+                <button type="button" class="pill-btn" onclick="removeFriendship('${rel.entry.friendshipId}')">Decline</button>
+              `;
+            }
+            return `
+              <div class="friend-card">
+                <div class="friend-card-top">
+                  <div class="friend-avatar">${initials}</div>
+                  <div class="friend-meta">
+                    <div class="friend-name">${name}</div>
+                    <div class="friend-handle">@${u.username || 'runner'}</div>
+                  </div>
+                </div>
+                <div class="friend-actions">${btnHtml}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderFriendsDashboard() {
+      const container = document.getElementById('full-page-content');
+      currentDetailItem = null;
+      document.getElementById('floating-hud-panel').style.display = 'none';
+
+      if (isDemoMode || !currentUser) {
+        container.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h1 style="font-size:1.75rem; font-weight:800; color:#0f172a; margin-bottom:4px;">👥 Friends</h1>
+              <p style="font-size:0.9rem; color:#64748b;">Connect with fellow runners and explore each other’s Running Atlases.</p>
+            </div>
+            <button class="pill-btn" onclick="switchPageMode('races')">← Back to Map</button>
+          </div>
+          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:32px; text-align:center;">
+            <div style="font-size:2rem; margin-bottom:10px;">🔒</div>
+            <h3 style="font-size:1.1rem; font-weight:800; color:#0f172a; margin-bottom:6px;">Create a Free Account to Add Friends</h3>
+            <p style="font-size:0.88rem; color:#64748b; max-width:460px; margin:0 auto 16px;">Search runners by username, approve mutual friend requests, and browse each other’s race maps passively.</p>
+            <a href="index.html" class="open-detail-btn" style="display:inline-block; text-decoration:none;">Sign Up Free ➔</a>
+          </div>
+        `;
+        return;
+      }
+
+      if (viewingFriendProfile) {
+        const label = viewingFriendProfile.display_name || viewingFriendProfile.username;
+        container.innerHTML = `
+          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:28px; text-align:center;">
+            <h3 style="font-size:1.15rem; font-weight:800; color:#0f172a; margin-bottom:8px;">You are currently viewing ${label}'s Atlas</h3>
+            <p style="font-size:0.88rem; color:#64748b; margin-bottom:16px;">Return to your own atlas to manage friends and requests.</p>
+            <button class="open-detail-btn" onclick="exitFriendAtlasView(); switchPageMode('friends');">← Return to My Friends</button>
+          </div>
+        `;
+        return;
+      }
+
+      const shareUrl = getMyPrivateShareUrl();
+      const { accepted, incoming, outgoing } = friendshipsState;
+
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h1 style="font-size:1.75rem; font-weight:800; color:#0f172a; margin-bottom:4px;">👥 Friends</h1>
+            <p style="font-size:0.9rem; color:#64748b;">Search runners, approve mutual requests, and passively explore each other’s maps.</p>
+          </div>
+          <button class="pill-btn" onclick="switchPageMode('races')">← Back to Map</button>
+        </div>
+
+        <!-- PRIVATE SHARE LINK -->
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <h3 style="font-size:0.98rem; font-weight:800; color:#0f172a;">🔗 Your Private Share Link</h3>
+              <p style="font-size:0.8rem; color:#64748b; margin-top:2px;">Anyone you directly send this link to can view your atlas read-only. Runners who find you in search still need your approval.</p>
+            </div>
+          </div>
+          <div class="share-link-box">
+            <input class="share-link-input" type="text" readonly value="${shareUrl || 'Run supabase-friends-migration.sql in Supabase to enable share link'}" onclick="this.select()">
+            <button type="button" class="open-detail-btn" onclick="copyPrivateShareLink()">Copy Link</button>
+          </div>
+        </div>
+
+        <!-- SEARCH RUNNERS -->
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">
+          <h3 style="font-size:0.98rem; font-weight:800; color:#0f172a;">🔍 Find Runners</h3>
+          <div style="display:flex; gap:8px;">
+            <input id="friends-search-input" type="text" class="stepped-input" style="flex:1; padding:9px 13px; font-size:0.86rem;" placeholder="Search by username or display name (min 2 characters)..." value="${friendSearchQuery}" oninput="handleFriendSearchInput(this.value)">
+            <button type="button" class="open-detail-btn" onclick="executeFriendSearch(document.getElementById('friends-search-input').value.trim())">Search</button>
+          </div>
+          <div id="friends-search-results"></div>
+        </div>
+
+        ${incoming.length > 0 ? `
+          <div style="background:#ffffff; border:1px solid #fed7aa; border-radius:16px; padding:20px 22px; display:flex; flex-direction:column; gap:12px;">
+            <h3 style="font-size:0.98rem; font-weight:800; color:#9a3412;">📩 Incoming Friend Requests (${incoming.length})</h3>
+            <div class="friends-grid">
+              ${incoming.map(u => {
+                const name = u.display_name || u.username || 'Runner';
+                return `
+                  <div class="friend-card" style="border-color:#fed7aa; background:#fff7ed;">
+                    <div class="friend-card-top">
+                      <div class="friend-avatar">${name.slice(0, 2)}</div>
+                      <div class="friend-meta">
+                        <div class="friend-name">${name}</div>
+                        <div class="friend-handle">@${u.username || 'runner'}</div>
+                      </div>
+                    </div>
+                    <div class="friend-actions">
+                      <button type="button" class="open-detail-btn" style="flex:1; background:#16a34a;" onclick="acceptFriendRequest('${u.friendshipId}')">✓ Accept</button>
+                      <button type="button" class="pill-btn" onclick="removeFriendship('${u.friendshipId}')">Decline</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- ACCEPTED FRIENDS -->
+        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:20px 22px; display:flex; flex-direction:column; gap:12px; box-shadow:0 4px 16px rgba(15,23,42,0.04);">
+          <h3 style="font-size:0.98rem; font-weight:800; color:#0f172a;">🤝 Following &amp; Friends (${accepted.length})</h3>
+          ${accepted.length === 0 ? `
+            <p style="font-size:0.86rem; color:#64748b;">No friends yet. Search for a runner above and send a request — once accepted, you can explore each other’s maps anytime.</p>
+          ` : `
+            <div class="friends-grid">
+              ${accepted.map(u => {
+                const name = u.display_name || u.username || 'Runner';
+                return `
+                  <div class="friend-card">
+                    <div class="friend-card-top">
+                      <div class="friend-avatar">${name.slice(0, 2)}</div>
+                      <div class="friend-meta">
+                        <div class="friend-name">${name}</div>
+                        <div class="friend-handle">@${u.username || 'runner'}</div>
+                      </div>
+                    </div>
+                    <div class="friend-actions">
+                      <button type="button" class="open-detail-btn" style="flex:1;" onclick="openFriendAtlasView('${u.id}')">🗺️ View Atlas</button>
+                      <button type="button" class="pill-btn" title="Remove friend" onclick="removeFriendship('${u.friendshipId}', 'Remove ${name} from your friends?')">✕</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+
+        ${outgoing.length > 0 ? `
+          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:18px 22px; display:flex; flex-direction:column; gap:10px;">
+            <h3 style="font-size:0.92rem; font-weight:800; color:#475569;">⏳ Sent Requests (${outgoing.length})</h3>
+            <div class="friends-grid">
+              ${outgoing.map(u => {
+                const name = u.display_name || u.username || 'Runner';
+                return `
+                  <div class="friend-card">
+                    <div class="friend-card-top">
+                      <div class="friend-avatar" style="background:#94a3b8;">${name.slice(0, 2)}</div>
+                      <div class="friend-meta">
+                        <div class="friend-name">${name}</div>
+                        <div class="friend-handle">@${u.username || 'runner'} • Waiting for approval</div>
+                      </div>
+                    </div>
+                    <div class="friend-actions">
+                      <button type="button" class="pill-btn" style="width:100%;" onclick="removeFriendship('${u.friendshipId}')">Cancel Request</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      renderFriendsSearchResultsOnly();
     }
 
     // VIEW 4: MILESTONES & STATS DASHBOARD
@@ -6211,10 +7319,12 @@
       const wrap = document.getElementById('modal-photos-wrap');
       const grid = document.getElementById('modal-photo-grid');
       const label = document.getElementById('photos-label');
+      const cropWrap = document.getElementById('cover-crop-wrap');
       if (!wrap || !grid) return;
 
       if (modalPhotosList.length === 0) {
         wrap.style.display = 'none';
+        if (cropWrap) cropWrap.style.display = 'none';
         grid.innerHTML = '';
         if (label) label.textContent = '📷 Add Photos (Multiple)';
         return;
@@ -6223,7 +7333,9 @@
       wrap.style.display = 'flex';
       if (label) label.textContent = `📷 ${modalPhotosList.length} photo${modalPhotosList.length > 1 ? 's' : ''} attached (+ Add)`;
       const showReorder = modalPhotosList.length > 1;
-      grid.innerHTML = modalPhotosList.map((url, idx) => `
+      grid.innerHTML = modalPhotosList.map((url, idx) => {
+        const pInfo = parsePhotoUrlWithPos(url);
+        return `
         <div class="modal-photo-card" draggable="true"
              ondragstart="handlePhotoDragStart(event, ${idx})"
              ondragover="handlePhotoDragOver(event)"
@@ -6231,7 +7343,7 @@
              ondrop="handlePhotoDrop(event, ${idx})"
              ondragend="handlePhotoDragEnd(event)">
           <div class="modal-photo-item ${idx === 0 ? 'is-cover' : ''}">
-            <img src="${url}" alt="">
+            <img src="${pInfo.cleanUrl}" style="object-position:${pInfo.objectPosition};" alt="">
             <button type="button" class="modal-photo-cover" title="${idx === 0 ? 'Cover photo' : 'Set as cover photo'}" onclick="setModalCoverPhoto(${idx})">★</button>
             <button type="button" class="modal-photo-del" title="Remove photo" onclick="removeModalPhoto(${idx})">&times;</button>
           </div>
@@ -6242,8 +7354,89 @@
             </div>
           ` : ''}
         </div>
-      `).join('');
+      `;
+      }).join('');
+
+      updateCoverCropPreviewUI();
     }
+
+    function updateCoverCropPreviewUI() {
+      const cropWrap = document.getElementById('cover-crop-wrap');
+      const cropImg = document.getElementById('cover-crop-img');
+      const sliderY = document.getElementById('cover-crop-slider-y');
+      const posLbl = document.getElementById('cover-crop-pos-label');
+      if (!cropWrap || !cropImg) return;
+      if (modalPhotosList.length === 0) {
+        cropWrap.style.display = 'none';
+        return;
+      }
+      const info = parsePhotoUrlWithPos(modalPhotosList[0]);
+      cropWrap.style.display = 'flex';
+      cropImg.src = info.cleanUrl;
+      cropImg.style.objectPosition = info.objectPosition;
+      if (sliderY) sliderY.value = info.posY;
+      if (posLbl) posLbl.textContent = `${info.posX}% / ${info.posY}%`;
+    }
+
+    function setCoverCropPosition(posX, posY) {
+      if (modalPhotosList.length === 0) return;
+      const x = Math.max(0, Math.min(100, Math.round(posX)));
+      const y = Math.max(0, Math.min(100, Math.round(posY)));
+      modalPhotosList[0] = attachPhotoPos(modalPhotosList[0], x, y);
+      const cropImg = document.getElementById('cover-crop-img');
+      const sliderY = document.getElementById('cover-crop-slider-y');
+      const posLbl = document.getElementById('cover-crop-pos-label');
+      if (cropImg) cropImg.style.objectPosition = `${x}% ${y}%`;
+      if (sliderY) sliderY.value = y;
+      if (posLbl) posLbl.textContent = `${x}% / ${y}%`;
+      const firstThumbImg = document.querySelector('#modal-photo-grid .modal-photo-item.is-cover img');
+      if (firstThumbImg) firstThumbImg.style.objectPosition = `${x}% ${y}%`;
+    }
+
+    function setCoverCropY(y) {
+      if (modalPhotosList.length === 0) return;
+      const info = parsePhotoUrlWithPos(modalPhotosList[0]);
+      setCoverCropPosition(info.posX, y);
+    }
+
+    function setCoverCropPreset(y) {
+      setCoverCropPosition(50, y);
+    }
+
+    (function initCoverCropDrag() {
+      const stage = document.getElementById('cover-crop-stage');
+      if (!stage) return;
+      let dragging = false, startX = 0, startY = 0, origX = 50, origY = 50;
+      const onStart = (clientX, clientY) => {
+        if (modalPhotosList.length === 0) return;
+        const info = parsePhotoUrlWithPos(modalPhotosList[0]);
+        dragging = true;
+        startX = clientX;
+        startY = clientY;
+        origX = info.posX;
+        origY = info.posY;
+      };
+      const onMove = (clientX, clientY) => {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        // Dragging image down reveals upper part -> decreases object-position Y
+        const newX = origX - (dx / stage.clientWidth) * 100;
+        const newY = origY - (dy / stage.clientHeight) * 100;
+        setCoverCropPosition(newX, newY);
+      };
+      const onEnd = () => { dragging = false; };
+      stage.addEventListener('mousedown', e => { e.preventDefault(); onStart(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onEnd);
+      stage.addEventListener('touchstart', e => {
+        if (e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      stage.addEventListener('touchmove', e => {
+        if (dragging && e.touches[0]) { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); }
+      }, { passive: false });
+      stage.addEventListener('touchend', onEnd);
+    })();
 
     function setModalCoverPhoto(idx) {
       if (idx <= 0 || idx >= modalPhotosList.length) return;
@@ -6337,14 +7530,15 @@
         for (let i = 0; i < trkpts.length; i++) {
           const lat = parseFloat(trkpts[i].getAttribute('lat'));
           const lon = parseFloat(trkpts[i].getAttribute('lon'));
-          latlngs.push([lat, lon]);
-
           const eleEl = trkpts[i].querySelector('ele');
-          if (eleEl) {
+          if (eleEl && !isNaN(parseFloat(eleEl.textContent))) {
             const ele = parseFloat(eleEl.textContent);
+            latlngs.push([Number(lat.toFixed(5)), Number(lon.toFixed(5)), Number(ele.toFixed(1))]);
             rawElevations.push(ele);
             if (prevEle !== null && ele > prevEle) totalEle += (ele - prevEle);
             prevEle = ele;
+          } else {
+            latlngs.push([Number(lat.toFixed(5)), Number(lon.toFixed(5))]);
           }
 
           if (i > 0) {
@@ -6358,7 +7552,7 @@
         }
 
         if (rawElevations.length > 5) {
-          const step = Math.max(1, Math.floor(rawElevations.length / 60));
+          const step = Math.max(1, Math.floor(rawElevations.length / 150));
           parsedElevationSample = rawElevations.filter((_, idx) => idx % step === 0);
         }
 
@@ -6616,6 +7810,8 @@
       if (currentRouteLayer) { map.removeLayer(currentRouteLayer); currentRouteLayer = null; }
       const elevBoxEl = document.getElementById('hud-elevation-box');
       if (elevBoxEl) { elevBoxEl.style.display = 'none'; elevBoxEl.innerHTML = ''; }
+      const gradBoxEl = document.getElementById('hud-gradient-box');
+      if (gradBoxEl) { gradBoxEl.style.display = 'none'; gradBoxEl.innerHTML = ''; }
       document.getElementById('floating-hud-panel').style.display = 'none';
       document.querySelectorAll('#left-rail .rail-btn').forEach(b => b.classList.remove('active'));
       const activeBtn = document.getElementById(`rail-${mode}`);
@@ -6630,7 +7826,7 @@
 
       hideMemorableExplainer();
 
-      if (['stats', 'timeline', 'bests', 'catalog'].includes(mode)) {
+      if (['stats', 'timeline', 'bests', 'catalog', 'friends'].includes(mode)) {
         mapWrapper.style.display = 'none';
         sidebar.style.display = 'none';
         fullPageView.style.display = 'block';
