@@ -1782,15 +1782,48 @@
     .exp-map-wrap {
       position: relative;
       width: 100%;
-      height: 310px;
-      min-height: 270px;
+      height: 290px;
+      min-height: 255px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
       background: #cbd5e1;
       flex-shrink: 0;
     }
-    #expedition-preview-map { width: 100%; height: 100%; }
+    #expedition-preview-map, #cdd-preview-map { width: 100%; height: 100%; }
+    .grad-map-legend {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 600;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 5px 10px;
+      color: #e2e8f0;
+      font-size: 0.67rem;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+    .grad-map-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .grad-map-swatch {
+      width: 11px;
+      height: 4px;
+      border-radius: 99px;
+      display: inline-block;
+    }
     .exp-meta-card {
       background: #ffffff;
       border: 1px solid #bfdbfe;
@@ -2665,11 +2698,11 @@
       }
       const cddModal = document.getElementById('course-deepdive-modal');
       if (cddModal && cddModal.style.display === 'flex') {
-        renderCourseDeepDiveBody();
+        renderCourseDeepDiveAnalytics();
       }
       const expModal = document.getElementById('expedition-detail-modal');
       if (expModal && expModal.style.display === 'flex' && activeExpeditionState) {
-        renderExpeditionModalBody();
+        renderExpeditionAnalyticsSection();
       }
       if (!silent) {
         showToast(`Units switched to ${normalized === 'mi' ? 'Miles & Feet (mi / ft)' : 'Kilometers & Meters (km / m)'}.`);
@@ -6290,13 +6323,17 @@
       };
     }
 
+    let cddPreviewMap = null;
+    let cddHoverMarker = null;
+    let cddRouteLayer = null;
+
     function openCourseDeepDiveModal() {
       if (!lastCourseAnalysisProfile) return;
       const modal = document.getElementById('course-deepdive-modal');
       if (!modal) return;
       cddActiveTab = 'climbs';
       modal.style.display = 'flex';
-      renderCourseDeepDiveBody();
+      renderCourseDeepDiveBody({ initMap: true });
       const body = document.getElementById('cdd-body');
       if (body) {
         body.scrollTop = 0;
@@ -6307,13 +6344,19 @@
     function closeCourseDeepDiveModal() {
       const modal = document.getElementById('course-deepdive-modal');
       if (modal) modal.style.display = 'none';
+      if (cddPreviewMap) {
+        cddPreviewMap.remove();
+        cddPreviewMap = null;
+        cddHoverMarker = null;
+        cddRouteLayer = null;
+      }
     }
 
     function setCddTab(tab) {
       cddActiveTab = tab === 'descents' ? 'descents' : 'climbs';
       const cddModal = document.getElementById('course-deepdive-modal');
       if (cddModal && cddModal.style.display === 'flex') {
-        renderCourseDeepDiveBody();
+        renderCourseDeepDiveAnalytics();
       }
       const expModal = document.getElementById('expedition-detail-modal');
       if (expModal && expModal.style.display === 'flex' && activeExpeditionState) {
@@ -6847,10 +6890,75 @@
       return data;
     }
 
-    function renderCourseDeepDiveBody() {
+    function renderCourseDeepDiveBody({ initMap = false } = {}) {
       const body = document.getElementById('cdd-body');
       if (!body || !lastCourseAnalysisProfile) return;
-      const data = renderCourseDeepDiveInto(body, lastCourseAnalysisProfile, lastCourseAnalysisTotals, { prefix: 'cdd' });
+
+      const needsShell = initMap || !document.getElementById('cdd-analytics-container');
+      if (needsShell) {
+        if (cddPreviewMap) {
+          cddPreviewMap.remove();
+          cddPreviewMap = null;
+          cddHoverMarker = null;
+          cddRouteLayer = null;
+        }
+
+        body.innerHTML = `
+          <div class="exp-map-wrap">
+            <div id="cdd-preview-map"></div>
+            ${buildGradientLegendHtml()}
+          </div>
+          <div id="cdd-analytics-container" style="display:flex; flex-direction:column; gap:18px;"></div>
+        `;
+
+        setTimeout(() => {
+          const mapContainer = document.getElementById('cdd-preview-map');
+          if (!mapContainer || !lastCourseAnalysisProfile) return;
+          const cMap = L.map(mapContainer, { zoomControl: true });
+          const topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 18 }).addTo(cMap);
+          const dark = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 16 });
+          const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 18 });
+          L.control.layers({ "Topographic": topo, "Dark Mode": dark, "Satellite": sat }).addTo(cMap);
+
+          const rc = (currentDetailItem && zavodniTrasy[currentDetailItem.id]) || lastCourseAnalysisProfile.coords;
+          if (Array.isArray(rc) && rc.length >= 2) {
+            cddRouteLayer = L.featureGroup(createGradientRouteLayers(rc, lastCourseAnalysisProfile, { weight: 4.2 })).addTo(cMap);
+            cMap.fitBounds(cddRouteLayer.getBounds(), { padding: [28, 28], maxZoom: 14 });
+          } else if (currentDetailItem && currentDetailItem.coords) {
+            cMap.setView(currentDetailItem.coords, 11);
+          }
+
+          cddPreviewMap = cMap;
+          setTimeout(() => { if (cddPreviewMap) cddPreviewMap.invalidateSize(); }, 100);
+        }, 30);
+      }
+
+      renderCourseDeepDiveAnalytics();
+    }
+
+    function renderCourseDeepDiveAnalytics() {
+      const container = document.getElementById('cdd-analytics-container');
+      if (!container || !lastCourseAnalysisProfile) return;
+      const data = renderCourseDeepDiveInto(container, lastCourseAnalysisProfile, lastCourseAnalysisTotals, {
+        prefix: 'cdd',
+        onHoverCoords: (latLng) => {
+          if (!cddPreviewMap) return;
+          if (!latLng) {
+            if (cddHoverMarker) {
+              cddPreviewMap.removeLayer(cddHoverMarker);
+              cddHoverMarker = null;
+            }
+            return;
+          }
+          if (!cddHoverMarker) {
+            cddHoverMarker = L.circleMarker(latLng, {
+              radius: 7, fillColor: '#38bdf8', color: '#ffffff', weight: 2.5, fillOpacity: 1
+            }).addTo(cddPreviewMap);
+          } else {
+            cddHoverMarker.setLatLng(latLng);
+          }
+        }
+      });
       const titleEl = document.getElementById('cdd-title');
       const subEl = document.getElementById('cdd-subtitle');
       if (titleEl) titleEl.textContent = currentDetailItem ? currentDetailItem.name : 'Course Deep-Dive';
@@ -6862,6 +6970,7 @@
     // === V59: PLAN YOUR RUN (EXPEDITION PLANNER VIEW & MODAL) ===
     let expeditionPreviewMap = null;
     let expeditionHoverMarker = null;
+    let expeditionRouteLayer = null;
     let activeExpeditionState = null; // { isDraft, id, name, surface, notes, distance, elevation, coords, routeCoords, profile, totals, editMode }
 
     function renderPlanYourRunDashboard() {
@@ -7114,6 +7223,166 @@
       ];
     }
 
+    function getRouteGradientColor(gradePct) {
+      if (gradePct <= -10) return '#059669';
+      if (gradePct <= -3) return '#34d399';
+      if (gradePct < 3) return '#3b82f6';
+      if (gradePct < 8) return '#f59e0b';
+      if (gradePct < 14) return '#f97316';
+      return '#e11d48';
+    }
+
+    function buildGradientLegendHtml() {
+      return `
+        <div class="grad-map-legend" aria-label="Gradient legend">
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#059669;"></span>≤-10%</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#34d399;"></span>-3%</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#3b82f6;"></span>Flat</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#f59e0b;"></span>+3%</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#f97316;"></span>+8%</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#e11d48;"></span>≥+14%</span>
+        </div>
+      `;
+    }
+
+    function createGradientRouteLayers(rawCoords, profileData = null, { weight = 4.2 } = {}) {
+      const source = (Array.isArray(rawCoords) && rawCoords.length >= 2)
+        ? rawCoords
+        : (profileData && Array.isArray(profileData.coords) ? profileData.coords : null);
+      if (!source || source.length < 2) return [];
+
+      const n = source.length;
+      const rad = Math.PI / 180;
+      const cumDist = [0];
+      let validEleCount = 0;
+      for (let i = 0; i < n; i++) {
+        if (source[i].length >= 3 && typeof source[i][2] === 'number' && !isNaN(source[i][2])) validEleCount++;
+        if (i > 0) {
+          const p1 = source[i - 1], p2 = source[i];
+          const dLat = (p2[0] - p1[0]) * rad;
+          const dLon = (p2[1] - p1[1]) * rad;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos(p1[0] * rad) * Math.cos(p2[0] * rad) * Math.sin(dLon / 2) ** 2;
+          cumDist.push(cumDist[i - 1] + 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+      }
+
+      const totalDistKm = cumDist[n - 1] || 0;
+      let elevs = null;
+
+      if (validEleCount >= n * 0.8) {
+        elevs = new Array(n);
+        let lastValid = Number(source[0][2]) || 0;
+        for (let i = 0; i < n; i++) {
+          const v = source[i][2];
+          if (typeof v === 'number' && !isNaN(v)) lastValid = v;
+          elevs[i] = lastValid;
+        }
+      } else if (profileData) {
+        const pDists = profileData.fullDistances || profileData.distances;
+        const pElevs = profileData.fullElevations || profileData.elevations;
+        if (Array.isArray(pDists) && Array.isArray(pElevs) && pDists.length >= 2 && pDists.length === pElevs.length) {
+          const pTotal = pDists[pDists.length - 1] || 0;
+          elevs = new Array(n);
+          let j = 0;
+          for (let i = 0; i < n; i++) {
+            const targetKm = totalDistKm > 0 ? (cumDist[i] / totalDistKm) * pTotal : 0;
+            while (j < pDists.length - 2 && pDists[j + 1] < targetKm) j++;
+            const span = pDists[j + 1] - pDists[j];
+            const f = span > 1e-6 ? Math.max(0, Math.min(1, (targetKm - pDists[j]) / span)) : 0;
+            elevs[i] = pElevs[j] + (pElevs[j + 1] - pElevs[j]) * f;
+          }
+        }
+      }
+
+      if (!elevs) {
+        return createStyledRouteLayers(source, { color: '#007aff', weight });
+      }
+
+      // Compute smoothed local grade % over ~100m centered window at each vertex
+      const smoothE = smoothElevationSeries(elevs, 1);
+      const halfWinKm = 0.055;
+      const grades = new Array(n).fill(0);
+      let leftIdx = 0, rightIdx = 0;
+      for (let i = 0; i < n; i++) {
+        while (leftIdx < i && cumDist[i] - cumDist[leftIdx] > halfWinKm) leftIdx++;
+        while (rightIdx < n - 1 && cumDist[rightIdx] - cumDist[i] < halfWinKm) rightIdx++;
+        const dKm = cumDist[rightIdx] - cumDist[leftIdx];
+        if (dKm > 0.008) {
+          grades[i] = Math.max(-45, Math.min(45, ((smoothE[rightIdx] - smoothE[leftIdx]) / (dKm * 1000)) * 100));
+        }
+      }
+
+      // Smooth [lat, lon, grade] with Chaikin corner-cutting so curves stay fluid at high zoom
+      let pts = source.map((c, i) => [c[0], c[1], grades[i]]);
+      const passes = n <= 1800 ? 2 : (n <= 4000 ? 1 : 0);
+      const ratio = n <= 1800 ? 0.25 : 0.22;
+      const inv = 1 - ratio;
+      for (let p = 0; p < passes; p++) {
+        const next = [pts[0]];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          if (a[0] === b[0] && a[1] === b[1]) continue;
+          next.push([
+            inv * a[0] + ratio * b[0],
+            inv * a[1] + ratio * b[1],
+            inv * a[2] + ratio * b[2]
+          ]);
+          next.push([
+            ratio * a[0] + inv * b[0],
+            ratio * a[1] + inv * b[1],
+            ratio * a[2] + inv * b[2]
+          ]);
+        }
+        next.push(pts[pts.length - 1]);
+        pts = next;
+      }
+
+      const layers = [];
+      const fullPairs = pts.map(p => [p[0], p[1]]);
+      layers.push(L.polyline(fullPairs, {
+        color: '#ffffff',
+        weight: weight + 3,
+        smoothFactor: 0,
+        lineCap: 'round',
+        lineJoin: 'round',
+        opacity: 0.92,
+        interactive: false
+      }));
+
+      // Group consecutive segments sharing the same gradient color bucket for fast SVG rendering
+      let curColor = null;
+      let curRun = [];
+      const flushRun = () => {
+        if (curRun.length >= 2 && curColor) {
+          layers.push(L.polyline(curRun, {
+            color: curColor,
+            weight,
+            smoothFactor: 0,
+            lineCap: 'round',
+            lineJoin: 'round',
+            opacity: 0.98
+          }));
+        }
+      };
+
+      for (let i = 0; i < pts.length - 1; i++) {
+        const segGrade = (pts[i][2] + pts[i + 1][2]) * 0.5;
+        const col = getRouteGradientColor(segGrade);
+        if (col !== curColor) {
+          flushRun();
+          curColor = col;
+          curRun = [[pts[i][0], pts[i][1]], [pts[i + 1][0], pts[i + 1][1]]];
+        } else {
+          curRun.push([pts[i + 1][0], pts[i + 1][1]]);
+        }
+      }
+      flushRun();
+
+      layers.push(L.circleMarker([source[0][0], source[0][1]], { radius: 6, fillColor: '#16a34a', color: '#ffffff', weight: 2, fillOpacity: 1 }).bindTooltip('Start'));
+      layers.push(L.circleMarker([source[n - 1][0], source[n - 1][1]], { radius: 6, fillColor: '#dc2626', color: '#ffffff', weight: 2, fillOpacity: 1 }).bindTooltip('Finish'));
+      return layers;
+    }
+
     function parseGpxTextToRoute(xmlText, fallbackName = 'Planned Expedition') {
       const parser = new DOMParser();
       const xml = parser.parseFromString(xmlText, 'text/xml');
@@ -7304,6 +7573,7 @@
         expeditionPreviewMap.remove();
         expeditionPreviewMap = null;
         expeditionHoverMarker = null;
+        expeditionRouteLayer = null;
       }
       activeExpeditionState = null;
     }
@@ -7396,12 +7666,14 @@
         expeditionPreviewMap.remove();
         expeditionPreviewMap = null;
         expeditionHoverMarker = null;
+        expeditionRouteLayer = null;
       }
 
       body.innerHTML = `
         <div id="exp-meta-container"></div>
         <div class="exp-map-wrap">
           <div id="expedition-preview-map"></div>
+          ${buildGradientLegendHtml()}
         </div>
         <div id="exp-analytics-container" style="display:flex; flex-direction:column; gap:18px;">
           <div class="cdd-card" style="text-align:center; padding:26px; color:#64748b; font-weight:700;">
@@ -7422,20 +7694,32 @@
         const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '&copy; Esri', maxZoom: 18 });
         L.control.layers({ "Topographic": topo, "Dark Mode": dark, "Satellite": sat }).addTo(eMap);
 
-        const rc = activeExpeditionState.routeCoords;
-        if (Array.isArray(rc) && rc.length >= 2) {
-          const group = L.featureGroup(createStyledRouteLayers(rc, { color: '#007aff', weight: 4 })).addTo(eMap);
-          eMap.fitBounds(group.getBounds(), { padding: [30, 30], maxZoom: 14 });
-        } else if (activeExpeditionState.coords) {
-          eMap.setView(activeExpeditionState.coords, 11);
-        }
-
         expeditionPreviewMap = eMap;
+        updateExpeditionMapRoute(true);
         setTimeout(() => { if (expeditionPreviewMap) expeditionPreviewMap.invalidateSize(); }, 100);
       }, 30);
 
       if (st.profile) {
         renderExpeditionAnalyticsSection();
+      }
+    }
+
+    function updateExpeditionMapRoute(fitBounds = false) {
+      if (!expeditionPreviewMap || !activeExpeditionState) return;
+      if (expeditionRouteLayer) {
+        expeditionPreviewMap.removeLayer(expeditionRouteLayer);
+        expeditionRouteLayer = null;
+      }
+      const rc = activeExpeditionState.routeCoords;
+      if (Array.isArray(rc) && rc.length >= 2) {
+        expeditionRouteLayer = L.featureGroup(
+          createGradientRouteLayers(rc, activeExpeditionState.profile, { weight: 4.2 })
+        ).addTo(expeditionPreviewMap);
+        if (fitBounds) {
+          expeditionPreviewMap.fitBounds(expeditionRouteLayer.getBounds(), { padding: [30, 30], maxZoom: 14 });
+        }
+      } else if (fitBounds && activeExpeditionState.coords) {
+        expeditionPreviewMap.setView(activeExpeditionState.coords, 11);
       }
     }
 
@@ -7448,6 +7732,7 @@
         container.innerHTML = `<div class="cdd-card" style="text-align:center; padding:24px; color:#64748b;">No elevation data available for this route.</div>`;
         return;
       }
+      updateExpeditionMapRoute(false);
 
       const data = renderCourseDeepDiveInto(container, st.profile, st.totals, {
         prefix: 'exp',
