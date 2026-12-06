@@ -6378,7 +6378,7 @@
       }
     }
 
-    function renderCourseDeepDiveInto(targetEl, profileData, totalsOverride = null, { prefix = 'cdd', onHoverCoords = null } = {}) {
+    function renderCourseDeepDiveInto(targetEl, profileData, totalsOverride = null, { prefix = 'cdd', onHoverCoords = null, heroTargetEl = null } = {}) {
       if (!targetEl || !profileData) return null;
 
       const data = computeCourseDeepDiveData(profileData, totalsOverride);
@@ -6618,7 +6618,7 @@
       };
 
       const effortUnit = isMiles() ? 'mi-eff' : 'km-eff';
-      targetEl.innerHTML = `
+      const heroMetricsHtml = `
         <div class="cdd-hero-metrics">
           <div class="cdd-hero-box">
             <span class="cdd-hero-lbl">Distance</span>
@@ -6640,8 +6640,10 @@
             <span class="cdd-hero-val">${kmToDisplay(data.effort.totalKm).toFixed(1)} <span style="font-size:0.86rem; font-weight:800;">${effortUnit}</span></span>
             <span class="cdd-hero-sub">Flat + climb &amp; descent load</span>
           </div>
-        </div>
-
+        </div>`;
+      if (heroTargetEl) heroTargetEl.innerHTML = heroMetricsHtml;
+      targetEl.innerHTML = `
+        ${heroTargetEl ? '' : heroMetricsHtml}
         <div class="cdd-card dark-stage">
           <div class="cdd-card-title">
             <span>Terrain &amp; Gradient Profile</span>
@@ -6904,6 +6906,7 @@
         }
 
         body.innerHTML = `
+          <div id="cdd-hero-container"></div>
           <div class="exp-map-wrap">
             <div id="cdd-preview-map"></div>
             ${buildGradientLegendHtml()}
@@ -6941,6 +6944,7 @@
       if (!container || !lastCourseAnalysisProfile) return;
       const data = renderCourseDeepDiveInto(container, lastCourseAnalysisProfile, lastCourseAnalysisTotals, {
         prefix: 'cdd',
+        heroTargetEl: document.getElementById('cdd-hero-container'),
         onHoverCoords: (latLng) => {
           if (!cddPreviewMap) return;
           if (!latLng) {
@@ -7671,6 +7675,7 @@
 
       body.innerHTML = `
         <div id="exp-meta-container"></div>
+        <div id="exp-hero-container"></div>
         <div class="exp-map-wrap">
           <div id="expedition-preview-map"></div>
           ${buildGradientLegendHtml()}
@@ -7736,6 +7741,7 @@
 
       const data = renderCourseDeepDiveInto(container, st.profile, st.totals, {
         prefix: 'exp',
+        heroTargetEl: document.getElementById('exp-hero-container'),
         onHoverCoords: (latLng) => {
           if (!expeditionPreviewMap) return;
           if (!latLng) {
