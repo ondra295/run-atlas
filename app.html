@@ -6366,15 +6366,15 @@
 
     function gradeBandColor(avgGrade, isClimb) {
       if (isClimb) {
-        if (avgGrade >= 18) return '#e11d48';
-        if (avgGrade >= 12) return '#d97706';
-        if (avgGrade >= 8) return '#0284c7';
-        return '#0d9488';
+        if (avgGrade >= 18) return '#be123c';
+        if (avgGrade >= 12) return '#ef4444';
+        if (avgGrade >= 8) return '#f97316';
+        return '#eab308';
       } else {
-        if (avgGrade >= 16) return '#e11d48';
-        if (avgGrade >= 12) return '#d97706';
-        if (avgGrade >= 8) return '#0284c7';
-        return '#0d9488';
+        if (avgGrade >= 16) return '#be123c';
+        if (avgGrade >= 12) return '#ef4444';
+        if (avgGrade >= 8) return '#f97316';
+        return '#eab308';
       }
     }
 
@@ -6434,7 +6434,7 @@
         let fill = 'rgba(148, 163, 184, 0.24)';
         if (grade >= 12) fill = 'rgba(244, 63, 94, 0.72)';
         else if (grade >= 6) fill = 'rgba(249, 115, 22, 0.56)';
-        else if (grade >= 3) fill = 'rgba(56, 189, 248, 0.36)';
+        else if (grade >= 3) fill = 'rgba(250, 204, 21, 0.44)';
         else if (grade <= -12) fill = 'rgba(16, 185, 129, 0.68)';
         else if (grade <= -6) fill = 'rgba(45, 212, 191, 0.46)';
         else if (grade <= -3) fill = 'rgba(52, 211, 153, 0.28)';
@@ -6524,7 +6524,7 @@
               <tr>
                 <td>
                   <div style="display:flex; align-items:flex-start; gap:10px;">
-                    <span class="cdd-num-badge" style="background:${badgeColor};">${ev.num}</span>
+                    <span class="cdd-num-badge" style="background:${badgeColor};${badgeColor === '#eab308' ? ' color:#0f172a;' : ''}">${ev.num}</span>
                     <div>
                       <div style="font-weight:800; color:#0f172a;">${isClimbTab ? 'Climb' : 'Descent'} ${ev.num}</div>
                       ${tags.length ? `<div>${tags.join('')}</div>` : ''}
@@ -6662,7 +6662,7 @@
           <div class="cdd-legend-row" style="color:#94a3b8; padding-top:0;">
             <span><span class="cdd-legend-swatch" style="background:#f43f5e;"></span>Steep Climb &gt;12%</span>
             <span><span class="cdd-legend-swatch" style="background:#f97316;"></span>Climb 6–12%</span>
-            <span><span class="cdd-legend-swatch" style="background:#38bdf8;"></span>Gentle 3–6%</span>
+            <span><span class="cdd-legend-swatch" style="background:#facc15;"></span>Gentle 3–6%</span>
             <span><span class="cdd-legend-swatch" style="background:#64748b;"></span>Flat</span>
             <span><span class="cdd-legend-swatch" style="background:#10b981;"></span>Descent</span>
           </div>
@@ -6698,10 +6698,10 @@
           </div>
 
           <div class="cdd-legend-row">
-            <span><span class="cdd-legend-swatch" style="background:#0d9488;"></span>Gentle &lt;8%</span>
-            <span><span class="cdd-legend-swatch" style="background:#0284c7;"></span>Steady 8–12%</span>
-            <span><span class="cdd-legend-swatch" style="background:#d97706;"></span>Steep ${isClimbTab ? '12–18%' : '12–16%'}</span>
-            <span><span class="cdd-legend-swatch" style="background:#e11d48;"></span>Very steep ${isClimbTab ? '18%+' : '16%+'}</span>
+            <span><span class="cdd-legend-swatch" style="background:#eab308;"></span>Gentle &lt;8%</span>
+            <span><span class="cdd-legend-swatch" style="background:#f97316;"></span>Steady 8–12%</span>
+            <span><span class="cdd-legend-swatch" style="background:#ef4444;"></span>Steep ${isClimbTab ? '12–18%' : '12–16%'}</span>
+            <span><span class="cdd-legend-swatch" style="background:#be123c;"></span>Very steep ${isClimbTab ? '18%+' : '16%+'}</span>
             <span style="margin-left:auto; color:#94a3b8;">Diamond marks steepest pitch.</span>
           </div>
         </div>
@@ -7230,9 +7230,9 @@
     function getRouteGradientColor(gradePct) {
       if (gradePct <= -10) return '#059669';
       if (gradePct <= -3) return '#34d399';
-      if (gradePct < 3) return '#3b82f6';
-      if (gradePct < 8) return '#f59e0b';
-      if (gradePct < 14) return '#f97316';
+      if (gradePct < 3) return '#64748b';
+      if (gradePct < 6) return '#eab308';
+      if (gradePct < 12) return '#f97316';
       return '#e11d48';
     }
 
@@ -7241,10 +7241,10 @@
         <div class="grad-map-legend" aria-label="Gradient legend">
           <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#059669;"></span>≤-10%</span>
           <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#34d399;"></span>-3%</span>
-          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#3b82f6;"></span>Flat</span>
-          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#f59e0b;"></span>+3%</span>
-          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#f97316;"></span>+8%</span>
-          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#e11d48;"></span>≥+14%</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#64748b;"></span>Flat</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#eab308;"></span>+3%</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#f97316;"></span>+6%</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#e11d48;"></span>≥+12%</span>
         </div>
       `;
     }
