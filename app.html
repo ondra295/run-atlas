@@ -1917,6 +1917,63 @@
       .exp-map-wrap { height: 240px; min-height: 220px; }
     }
 
+
+    /* === V71: COMPACT LAPTOP / SMALL SCREEN RESPONSIVE MAP HUD === */
+    @media (max-width: 1440px), (max-height: 820px) {
+      #hud-gradient-box {
+        display: none !important;
+      }
+      #btn-course-deepdive {
+        top: 12px;
+        right: 62px;
+        padding: 8px 13px;
+        font-size: 0.78rem;
+      }
+      #floating-hud-panel {
+        bottom: 12px;
+        left: 14px;
+        right: 14px;
+        gap: 7px;
+      }
+      .hud-elevation-box {
+        padding: 8px 13px 6px;
+        gap: 4px;
+        border-radius: 12px;
+      }
+      .hud-elev-svg-wrap {
+        height: 46px;
+      }
+      .hud-card-cluster {
+        gap: 8px;
+      }
+      .hud-box {
+        padding: 10px 14px;
+        border-radius: 12px;
+      }
+      .hud-box-metric {
+        font-size: 1.18rem;
+      }
+      .hud-box-sub {
+        font-size: 0.76rem;
+      }
+      .hud-box-lbl {
+        font-size: 0.63rem;
+        margin-top: 2px;
+      }
+    }
+    @media (max-width: 1440px) and (min-width: 769px) {
+      #sidebar {
+        width: 380px;
+      }
+    }
+    @media (max-width: 768px) {
+      #btn-course-deepdive {
+        top: 10px;
+        right: 58px;
+        padding: 7px 11px;
+        font-size: 0.74rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3023,7 +3080,7 @@
               }
             }
           },
-          {
+          ...(!isCompactMapViewport() ? [{
             element: '#hud-gradient-box',
             popover: {
               title: '⛰️ Instant Course Analysis',
@@ -3031,7 +3088,7 @@
               side: 'right',
               align: 'start'
             }
-          },
+          }] : []),
           {
             element: '#floating-hud-panel',
             popover: {
@@ -6007,20 +6064,25 @@
       `;
     }
 
+    function isCompactMapViewport() {
+      return window.matchMedia('(max-width: 1440px), (max-height: 820px)').matches;
+    }
+
     function computeSafeRoutePadding() {
       const mapEl = document.getElementById('map-wrapper') || document.getElementById('map');
       const mapRect = mapEl
         ? mapEl.getBoundingClientRect()
         : { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight, width: window.innerWidth, height: window.innerHeight };
 
-      let padLeft = 48;
+      const compact = isCompactMapViewport();
+      let padLeft = compact ? 36 : 48;
       let padTop = 54;
-      let padRight = 48;
-      let padBottom = 225;
+      let padRight = compact ? 36 : 48;
+      let padBottom = compact ? 175 : 225;
 
-      // 1. Left floating Course Analysis panel (#hud-gradient-box)
+      // 1. Left floating Course Analysis panel (#hud-gradient-box) — hidden on compact screens
       const gradBox = document.getElementById('hud-gradient-box');
-      const gradVisible = gradBox && gradBox.style.display !== 'none' && gradBox.offsetWidth > 0;
+      const gradVisible = !compact && gradBox && getComputedStyle(gradBox).display !== 'none' && gradBox.offsetWidth > 0;
       if (gradVisible) {
         const gRect = gradBox.getBoundingClientRect();
         if (courseAnalysisPanelCollapsed) {
@@ -6033,40 +6095,62 @@
             padTop = Math.max(padTop, Math.round(gRect.bottom - mapRect.top) + 20);
           }
         }
-      } else if (currentDetailItem && zavodniTrasy[currentDetailItem.id] && !courseAnalysisPanelCollapsed) {
-        // Async elevation fetch in progress -> pre-reserve expected panel width on desktop
+      } else if (!compact && currentDetailItem && zavodniTrasy[currentDetailItem.id] && !courseAnalysisPanelCollapsed) {
+        // Async elevation fetch in progress -> pre-reserve expected panel width on large screens
         const predictedLeft = (courseBreakdownExpanded ? 356 : 316) + 14 + 28;
         if (mapRect.width - predictedLeft - padRight >= 240) {
           padLeft = Math.max(padLeft, predictedLeft);
         }
       }
 
-      // 2. Top-right Course Deep-Dive button (#btn-course-deepdive)
-      const ddBtn = document.getElementById('btn-course-deepdive');
-      const ddVisible = ddBtn && ddBtn.style.display !== 'none' && ddBtn.offsetHeight > 0;
-      if (ddVisible && mapRect.height >= 600) {
-        const dRect = ddBtn.getBoundingClientRect();
-        padTop = Math.max(padTop, Math.round(dRect.bottom - mapRect.top) + 18);
-      }
-
-      // 3. Bottom floating HUD + elevation chart (#floating-hud-panel)
+      // 2. Bottom floating HUD + elevation chart (#floating-hud-panel)
       const hudEl = document.getElementById('floating-hud-panel');
-      if (hudEl && hudEl.style.display !== 'none' && hudEl.offsetHeight > 0) {
+      if (hudEl && getComputedStyle(hudEl).display !== 'none' && hudEl.offsetHeight > 0) {
         const hRect = hudEl.getBoundingClientRect();
-        const measuredBottom = Math.round(mapRect.bottom - hRect.top) + 24;
-        padBottom = Math.max(150, measuredBottom);
+        const measuredBottom = Math.round(mapRect.bottom - hRect.top) + 20;
+        padBottom = Math.max(120, measuredBottom);
       }
 
-      // Safety clamps so usable map area stays comfortable on smaller viewports
-      padLeft = Math.min(padLeft, Math.max(48, Math.round(mapRect.width * 0.52)));
-      padBottom = Math.min(padBottom, Math.max(120, Math.round(mapRect.height * 0.48)));
-      padTop = Math.min(padTop, Math.max(48, Math.round(mapRect.height * 0.28)));
+      // 3. Top-right Course Deep-Dive button (#btn-course-deepdive) — always guarantee clearance
+      const ddBtn = document.getElementById('btn-course-deepdive');
+      const ddVisible = ddBtn && getComputedStyle(ddBtn).display !== 'none' && ddBtn.offsetHeight > 0;
+      let ddBottomClearance = 0;
+      if (ddVisible) {
+        const dRect = ddBtn.getBoundingClientRect();
+        ddBottomClearance = Math.round(dRect.bottom - mapRect.top) + 20;
+        if (mapRect.height - ddBottomClearance - padBottom >= 100) {
+          padTop = Math.max(padTop, ddBottomClearance);
+        } else {
+          // Ultra-short viewport fallback: keep route to the left of the button
+          const rightClearance = Math.round(mapRect.right - dRect.left) + 20;
+          padRight = Math.max(padRight, Math.min(rightClearance, Math.round(mapRect.width * 0.42)));
+        }
+      }
+
+      // Safety clamps while preserving guaranteed Course Deep-Dive clearance
+      padLeft = Math.min(padLeft, Math.max(36, Math.round(mapRect.width * 0.52)));
+      padBottom = Math.min(padBottom, Math.max(120, Math.round(mapRect.height * 0.50)));
+      const maxSafeTop = Math.max(ddBottomClearance, Math.round(mapRect.height * 0.36));
+      padTop = Math.min(padTop, Math.max(48, Math.min(maxSafeTop, Math.max(54, mapRect.height - padBottom - 90))));
 
       return {
         paddingTopLeft: [padLeft, padTop],
         paddingBottomRight: [padRight, padBottom]
       };
     }
+
+    let mapResizeRefitTimer = null;
+    window.addEventListener('resize', () => {
+      if (mapResizeRefitTimer) clearTimeout(mapResizeRefitTimer);
+      mapResizeRefitTimer = setTimeout(() => {
+        if (typeof map !== 'undefined' && map && map.invalidateSize) {
+          map.invalidateSize();
+        }
+        if (currentDetailItem && currentRouteLayer && !userInteractedInDetail) {
+          fitRouteInSafeViewport({ animate: false, force: false });
+        }
+      }, 140);
+    });
 
     function fitRouteInSafeViewport({ animate = true, force = false } = {}) {
       if (!currentDetailItem || !currentRouteLayer || !zavodniTrasy[currentDetailItem.id]) return;
