@@ -8356,6 +8356,7 @@
       clearCountryHighlight();
       if (currentRouteLayer) { map.removeLayer(currentRouteLayer); currentRouteLayer = null; }
       const content = document.getElementById('content');
+      if (content) content.scrollTop = 0;
       
       showFloatingHud(item);
       loadAndRenderFloatingElevation(item);
@@ -11169,13 +11170,17 @@
         mapWrapper.style.display = 'none';
         sidebar.style.display = 'none';
         fullPageView.style.display = 'block';
+        fullPageView.scrollTop = 0;
         renderAll();
+        fullPageView.scrollTop = 0;
         return;
       }
 
       fullPageView.style.display = 'none';
       mapWrapper.style.display = 'block';
       sidebar.style.display = 'flex';
+      const sidebarContentEl = document.getElementById('content');
+      if (sidebarContentEl) sidebarContentEl.scrollTop = 0;
       document.querySelector('.map-bottom-controls').style.display = 'flex';
       map.invalidateSize();
 
