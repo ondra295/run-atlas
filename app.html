@@ -6458,9 +6458,13 @@
       const rawElevs = profileData.fullElevations || profileData.elevations;
       if (!Array.isArray(dists) || !Array.isArray(rawElevs) || dists.length < 4) return null;
 
-      const elevs = smoothElevationSeries(rawElevs, 1);
       const totalKm = dists[dists.length - 1] || 0;
       if (totalKm <= 0.1) return null;
+
+      // Density-aware smoothing: preserve real steep pitches when points are already spaced ~100m+ apart
+      const avgStepKm = dists.length > 1 ? totalKm / (dists.length - 1) : 0;
+      const smoothR = avgStepKm < 0.04 ? 2 : (avgStepKm < 0.12 ? 1 : 0);
+      const elevs = smoothR > 0 ? smoothElevationSeries(rawElevs, smoothR) : rawElevs;
 
       const baseStats = computeDetailedCourseAnalysis(dists, rawElevs);
       if (!baseStats) return null;
@@ -6477,7 +6481,7 @@
       const effortTotalKm = effortFlatKm + effortClimbKm + effortDescentKm;
 
       // 2. Build ~100m segments with start/end km and elevation for climb/descent detection
-      const minWinKm = Math.max(0.08, Math.min(0.15, totalKm / 400));
+      const minWinKm = 0.08;
       const segs = [];
       let anchor = 0;
       for (let i = 1; i < dists.length; i++) {
@@ -6497,56 +6501,82 @@
         anchor = i;
       }
 
-      // Detect significant climbs / descents (merging short flat/counter interruptions <= 0.35 km)
+      // Compute true peak sustained (~100m) grade within any [startKm, endKm] span
+      const localGrades = computeLocalGrades(dists, rawElevs, 0.055);
+      const findPeakPitch = (startKm, endKm, isUp) => {
+        let peak = 0;
+        for (let i = 0; i < dists.length; i++) {
+          if (dists[i] < startKm) continue;
+          if (dists[i] > endKm) break;
+          const g = isUp ? localGrades[i] : -localGrades[i];
+          if (g > peak) peak = g;
+        }
+        return Math.min(45, peak);
+      };
+
+      // Detect significant climbs / descents with adaptive gap bridging for rolling mountain trails
+      const maxGapKm = Math.max(0.45, Math.min(0.8, totalKm * 0.012));
+      const maxCounterEle = totalAscentM >= 800 ? 25 : 15;
+      const minEventEle = totalAscentM >= 1000 ? 45 : (totalAscentM >= 400 ? 25 : 15);
+
       const extractEvents = (isUp) => {
         const raw = [];
         let cur = null;
         let flatGapKm = 0;
-        let flatGapEle = 0;
+        let flatGapNetEle = 0;
+        let flatGapCounterEle = 0;
 
         const finishCur = () => {
           if (!cur) return;
-          const netEle = Math.abs(cur.ele);
+          const netEle = Math.max(0, cur.netEle);
+          const gainEle = Math.max(netEle, cur.gainEle);
           const avgGrade = cur.km > 0.01 ? (netEle / (cur.km * 1000)) * 100 : 0;
-          if (cur.km >= 0.2 && netEle >= 15 && avgGrade >= 2.2) {
+          if (cur.km >= 0.25 && gainEle >= minEventEle && avgGrade >= 2.5) {
+            const peakPitch = Math.max(cur.maxGrade, findPeakPitch(cur.startKm, cur.endKm, isUp));
             raw.push({
               startKm: cur.startKm,
               endKm: cur.endKm,
               km: cur.km,
-              ele: netEle,
+              ele: gainEle,
               avgGrade,
-              maxGrade: Math.min(55, cur.maxGrade)
+              maxGrade: Math.min(45, peakPitch)
             });
           }
           cur = null;
           flatGapKm = 0;
-          flatGapEle = 0;
+          flatGapNetEle = 0;
+          flatGapCounterEle = 0;
         };
 
         for (const s of segs) {
           const g = isUp ? s.grade : -s.grade;
-          if (g >= 2.2) {
+          const signedEle = isUp ? s.dEle : -s.dEle;
+          if (g >= 2.0) {
             if (!cur) {
               cur = {
                 startKm: s.startKm,
                 endKm: s.endKm,
                 km: s.dKm,
-                ele: Math.abs(s.dEle),
+                netEle: signedEle,
+                gainEle: Math.max(0, signedEle),
                 maxGrade: g
               };
             } else {
               cur.endKm = s.endKm;
               cur.km += flatGapKm + s.dKm;
-              cur.ele += flatGapEle + Math.abs(s.dEle);
+              cur.netEle += flatGapNetEle + signedEle;
+              cur.gainEle += Math.max(0, signedEle);
               cur.maxGrade = Math.max(cur.maxGrade, g);
             }
             flatGapKm = 0;
-            flatGapEle = 0;
+            flatGapNetEle = 0;
+            flatGapCounterEle = 0;
           } else if (cur) {
-            // Allow small flat/counter dip inside a sustained climb/descent
-            if (flatGapKm + s.dKm <= 0.35 && g > -4) {
+            const counterLoss = signedEle < 0 ? -signedEle : 0;
+            if (flatGapKm + s.dKm <= maxGapKm && flatGapCounterEle + counterLoss <= maxCounterEle && g > -6.5) {
               flatGapKm += s.dKm;
-              flatGapEle += (isUp ? s.dEle : -s.dEle);
+              flatGapNetEle += signedEle;
+              flatGapCounterEle += counterLoss;
             } else {
               finishCur();
             }
@@ -6808,16 +6838,16 @@
       for (let i = 0; i < pDists.length; i++) {
         linePts.push([toX(pDists[i]), toY(pElevs[i])]);
       }
+      // Compute grades from the same full-resolution elevation series as the map so colors always match
+      const fullD = profileData.fullDistances || pDists;
+      const fullE = profileData.fullElevations || pElevs;
+      const fullGrades = computeLocalGrades(fullD, fullE, 0.06);
+      let gPtr = 0;
       for (let i = 0; i < pDists.length - 1; i++) {
-        const dKm = pDists[i + 1] - pDists[i];
-        const grade = dKm > 0.002 ? ((pElevs[i + 1] - pElevs[i]) / (dKm * 1000)) * 100 : 0;
-        let fill = 'rgba(148, 163, 184, 0.24)';
-        if (grade >= 12) fill = 'rgba(244, 63, 94, 0.72)';
-        else if (grade >= 6) fill = 'rgba(249, 115, 22, 0.56)';
-        else if (grade >= 3) fill = 'rgba(250, 204, 21, 0.44)';
-        else if (grade <= -12) fill = 'rgba(16, 185, 129, 0.68)';
-        else if (grade <= -6) fill = 'rgba(45, 212, 191, 0.46)';
-        else if (grade <= -3) fill = 'rgba(52, 211, 153, 0.28)';
+        const midKm = (pDists[i] + pDists[i + 1]) * 0.5;
+        while (gPtr < fullD.length - 2 && fullD[gPtr + 1] < midKm) gPtr++;
+        const grade = fullGrades[gPtr] ?? 0;
+        const fill = getRouteGradientChartFill(grade);
 
         const x1 = linePts[i][0].toFixed(1), y1 = linePts[i][1].toFixed(1);
         const x2 = linePts[i + 1][0].toFixed(1), y2 = linePts[i + 1][1].toFixed(1);
@@ -7040,11 +7070,12 @@
             </svg>
           </div>
           <div class="cdd-legend-row" style="color:#94a3b8; padding-top:0;">
-            <span><span class="cdd-legend-swatch" style="background:#f43f5e;"></span>Steep Climb &gt;12%</span>
-            <span><span class="cdd-legend-swatch" style="background:#f97316;"></span>Climb 6–12%</span>
-            <span><span class="cdd-legend-swatch" style="background:#facc15;"></span>Gentle 3–6%</span>
+            <span><span class="cdd-legend-swatch" style="background:#e11d48;"></span>Steep ≥+12%</span>
+            <span><span class="cdd-legend-swatch" style="background:#f97316;"></span>Climb +6–12%</span>
+            <span><span class="cdd-legend-swatch" style="background:#eab308;"></span>Gentle +3–6%</span>
             <span><span class="cdd-legend-swatch" style="background:#64748b;"></span>Flat</span>
-            <span><span class="cdd-legend-swatch" style="background:#10b981;"></span>Descent</span>
+            <span><span class="cdd-legend-swatch" style="background:#34d399;"></span>Descent -3–10%</span>
+            <span><span class="cdd-legend-swatch" style="background:#059669;"></span>Steep ≤-10%</span>
           </div>
         </div>
 
@@ -7667,6 +7698,42 @@
       return '#e11d48';
     }
 
+    function getRouteGradientChartFill(gradePct) {
+      if (gradePct <= -10) return 'rgba(5, 150, 105, 0.72)';
+      if (gradePct <= -3) return 'rgba(52, 211, 153, 0.42)';
+      if (gradePct < 3) return 'rgba(100, 116, 139, 0.28)';
+      if (gradePct < 6) return 'rgba(234, 179, 8, 0.50)';
+      if (gradePct < 12) return 'rgba(249, 115, 22, 0.62)';
+      return 'rgba(225, 29, 72, 0.76)';
+    }
+
+    function computeLocalGrades(distsKm, elevsM, halfWinKm = 0.06) {
+      const n = Math.min(distsKm.length, elevsM.length);
+      const grades = new Array(n).fill(0);
+      if (n < 2) return grades;
+      const totalKm = distsKm[n - 1] || 0;
+      const avgStepKm = n > 1 ? totalKm / (n - 1) : 0;
+      // Only smooth lightly when point density is high; avoid over-flattening coarse series
+      const smoothR = avgStepKm < 0.04 ? 2 : (avgStepKm < 0.14 ? 1 : 0);
+      const smoothE = smoothR > 0 ? smoothElevationSeries(elevsM, smoothR) : elevsM;
+
+      let leftIdx = 0, rightIdx = 0;
+      for (let i = 0; i < n; i++) {
+        while (leftIdx < i && distsKm[i] - distsKm[leftIdx] > halfWinKm) leftIdx++;
+        while (rightIdx < n - 1 && distsKm[rightIdx] - distsKm[i] < halfWinKm) rightIdx++;
+        let l = leftIdx, r = rightIdx;
+        if (l === r) {
+          l = Math.max(0, i - 1);
+          r = Math.min(n - 1, i + 1);
+        }
+        const dKm = distsKm[r] - distsKm[l];
+        if (dKm > 0.008) {
+          grades[i] = Math.max(-45, Math.min(45, ((smoothE[r] - smoothE[l]) / (dKm * 1000)) * 100));
+        }
+      }
+      return grades;
+    }
+
     function buildGradientLegendHtml() {
       return `
         <div class="grad-map-legend" aria-label="Gradient legend">
@@ -7733,19 +7800,8 @@
         return createStyledRouteLayers(source, { color: '#007aff', weight });
       }
 
-      // Compute smoothed local grade % over ~100m centered window at each vertex
-      const smoothE = smoothElevationSeries(elevs, 1);
-      const halfWinKm = 0.055;
-      const grades = new Array(n).fill(0);
-      let leftIdx = 0, rightIdx = 0;
-      for (let i = 0; i < n; i++) {
-        while (leftIdx < i && cumDist[i] - cumDist[leftIdx] > halfWinKm) leftIdx++;
-        while (rightIdx < n - 1 && cumDist[rightIdx] - cumDist[i] < halfWinKm) rightIdx++;
-        const dKm = cumDist[rightIdx] - cumDist[leftIdx];
-        if (dKm > 0.008) {
-          grades[i] = Math.max(-45, Math.min(45, ((smoothE[rightIdx] - smoothE[leftIdx]) / (dKm * 1000)) * 100));
-        }
-      }
+      // Compute local grade % using the exact same window & smoothing as the Course Deep-Dive chart
+      const grades = computeLocalGrades(cumDist, elevs, 0.06);
 
       // Smooth [lat, lon, grade] with Chaikin corner-cutting so curves stay fluid at high zoom
       let pts = source.map((c, i) => [c[0], c[1], grades[i]]);
@@ -8485,22 +8541,60 @@
 
     async function fetchElevationProfileForCoords(routeCoords) {
       // 1. Instant path if routeCoords already includes embedded elevation [lat, lon, ele]
-      const embedded = extractEmbeddedElevationProfile(routeCoords, 150);
+      const embedded = extractEmbeddedElevationProfile(routeCoords, 260);
       if (embedded) return embedded;
 
-      // 2. Otherwise query Open-Meteo with up to 95 points (high smoothness within GET limit)
-      const sampled = sampleRouteWithDistances(routeCoords, 95);
-      if (!sampled) return null;
-      const lats = sampled.coords.map(c => c[0].toFixed(4)).join(',');
-      const lngs = sampled.coords.map(c => c[1].toFixed(4)).join(',');
-      const res = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lngs}`);
-      if (!res.ok) throw new Error('Elevation API unavailable');
-      const json = await res.json();
-      if (!json || !Array.isArray(json.elevation) || json.elevation.length < 3) throw new Error('Invalid elevation data');
+      // 2. High-resolution batched Open-Meteo fetch (~150m spacing, up to 450 points in parallel chunks of 90)
+      const prelim = sampleRouteWithDistances(routeCoords, 2);
+      const totalKm = prelim && prelim.fullDistances ? (prelim.fullDistances[prelim.fullDistances.length - 1] || 0) : 0;
+      const targetSamples = Math.max(95, Math.min(450, Math.min(routeCoords.length, Math.round(totalKm / 0.15) + 1)));
+      const sampled = sampleRouteWithDistances(routeCoords, targetSamples);
+      if (!sampled || sampled.coords.length < 3) return null;
+
+      const chunkSize = 90;
+      const chunks = [];
+      for (let i = 0; i < sampled.coords.length; i += chunkSize) {
+        chunks.push(sampled.coords.slice(i, i + chunkSize));
+      }
+
+      const chunkResults = await Promise.all(chunks.map(async (chunk) => {
+        const lats = chunk.map(c => c[0].toFixed(5)).join(',');
+        const lngs = chunk.map(c => c[1].toFixed(5)).join(',');
+        const res = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lngs}`);
+        if (!res.ok) throw new Error('Elevation API unavailable');
+        const json = await res.json();
+        if (!json || !Array.isArray(json.elevation) || json.elevation.length !== chunk.length) {
+          throw new Error('Invalid elevation data');
+        }
+        return json.elevation;
+      }));
+
+      const fullElevations = chunkResults.flat();
+      if (fullElevations.length < 3) throw new Error('Invalid elevation data');
+
+      // Subsample display series to <= 260 pts for crisp SVG rendering while keeping full resolution for analytics
+      const maxDisplay = 260;
+      let dispElevs = fullElevations;
+      let dispDists = sampled.distances;
+      let dispCoords = sampled.coords;
+      if (fullElevations.length > maxDisplay) {
+        dispElevs = [];
+        dispDists = [];
+        dispCoords = [];
+        for (let i = 0; i < maxDisplay; i++) {
+          const idx = Math.min(fullElevations.length - 1, Math.round((i * (fullElevations.length - 1)) / (maxDisplay - 1)));
+          dispElevs.push(fullElevations[idx]);
+          dispDists.push(sampled.distances[idx]);
+          dispCoords.push(sampled.coords[idx]);
+        }
+      }
+
       return {
-        elevations: json.elevation,
-        distances: sampled.distances,
-        coords: sampled.coords
+        elevations: dispElevs,
+        distances: dispDists,
+        coords: dispCoords,
+        fullDistances: sampled.distances,
+        fullElevations
       };
     }
 
@@ -8529,7 +8623,7 @@
       }
 
       // Check embedded elevation first (instant, no loading flash!)
-      const embedded = extractEmbeddedElevationProfile(routeCoords, 150);
+      const embedded = extractEmbeddedElevationProfile(routeCoords, 260);
       if (embedded) {
         elevationProfiles[item.id] = embedded;
         renderFloatingElevationChart(item, embedded);
