@@ -357,7 +357,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
       padding: 10px 16px 8px; color: #f8fafc;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      flex-direction: column; gap: 6px;
+      flex-direction: column; gap: 6px; overflow: hidden;
     }
     .hud-elev-header {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -367,7 +367,7 @@
       color: #38bdf8; font-weight: 800; font-size: 0.78rem; text-transform: none; letter-spacing: 0;
     }
     .hud-elev-svg-wrap {
-      position: relative; width: 100%; height: 58px; cursor: crosshair; user-select: none;
+      position: relative; width: 100%; height: 58px; cursor: crosshair; user-select: none; overflow: hidden;
     }
     .hud-box {
       background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px);
@@ -3198,20 +3198,25 @@
       renderSidebarList();
     }
 
+    let programmaticMoveSeq = 0;
     function runProgrammaticMapMove(moveFn, onComplete) {
+      const mySeq = ++programmaticMoveSeq;
       programmaticMoveLock = true;
       if (programmaticUnlockTimer) clearTimeout(programmaticUnlockTimer);
       let finished = false;
       const done = () => {
         if (finished) return;
         finished = true;
-        programmaticMoveLock = false;
+        if (mySeq === programmaticMoveSeq) {
+          programmaticMoveLock = false;
+        }
         if (programmaticUnlockTimer) clearTimeout(programmaticUnlockTimer);
         if (onComplete) onComplete();
       };
-      map.once('moveend', done);
       moveFn();
-      programmaticUnlockTimer = setTimeout(done, 1500);
+      // Attach moveend AFTER moveFn so any synchronous moveend from cancelling a prior animation cannot unlock early
+      map.once('moveend', done);
+      programmaticUnlockTimer = setTimeout(done, 700);
     }
 
     function fitAllMarkersOnMap() {
@@ -5793,6 +5798,12 @@
 
     function buildSmoothSvgPath(xy) {
       if (!xy || xy.length < 2) return '';
+      let minY = Infinity, maxY = -Infinity;
+      for (let i = 0; i < xy.length; i++) {
+        if (xy[i][1] < minY) minY = xy[i][1];
+        if (xy[i][1] > maxY) maxY = xy[i][1];
+      }
+      const clampY = y => Math.max(minY, Math.min(maxY, y));
       let d = `M ${xy[0][0].toFixed(1)} ${xy[0][1].toFixed(1)}`;
       for (let i = 0; i < xy.length - 1; i++) {
         const p0 = xy[Math.max(0, i - 1)];
@@ -5800,9 +5811,9 @@
         const p2 = xy[i + 1];
         const p3 = xy[Math.min(xy.length - 1, i + 2)];
         const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
-        const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+        const cp1y = clampY(p1[1] + (p2[1] - p0[1]) / 6);
         const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
-        const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+        const cp2y = clampY(p2[1] - (p3[1] - p1[1]) / 6);
         d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
       }
       return d;
@@ -6105,9 +6116,15 @@
 
       // 2. Bottom floating HUD + elevation chart (#floating-hud-panel)
       const hudEl = document.getElementById('floating-hud-panel');
+      const elevEl = document.getElementById('hud-elevation-box');
       if (hudEl && getComputedStyle(hudEl).display !== 'none' && hudEl.offsetHeight > 0) {
         const hRect = hudEl.getBoundingClientRect();
-        const measuredBottom = Math.round(mapRect.bottom - hRect.top) + 20;
+        let measuredBottom = Math.round(mapRect.bottom - hRect.top) + 28;
+        // If GPX route is active and elevation chart hasn't rendered yet, pre-reserve its height
+        const elevHidden = !elevEl || getComputedStyle(elevEl).display === 'none' || elevEl.offsetHeight < 50;
+        if (elevHidden && currentDetailItem && zavodniTrasy[currentDetailItem.id]) {
+          measuredBottom += compact ? 86 : 102;
+        }
         padBottom = Math.max(120, measuredBottom);
       }
 
@@ -6117,8 +6134,8 @@
       let ddBottomClearance = 0;
       if (ddVisible) {
         const dRect = ddBtn.getBoundingClientRect();
-        ddBottomClearance = Math.round(dRect.bottom - mapRect.top) + 20;
-        if (mapRect.height - ddBottomClearance - padBottom >= 100) {
+        ddBottomClearance = Math.round(dRect.bottom - mapRect.top) + 22;
+        if (mapRect.height - ddBottomClearance - padBottom >= 90) {
           padTop = Math.max(padTop, ddBottomClearance);
         } else {
           // Ultra-short viewport fallback: keep route to the left of the button
@@ -6127,11 +6144,11 @@
         }
       }
 
-      // Safety clamps while preserving guaranteed Course Deep-Dive clearance
+      // Safety clamps while preserving guaranteed Course Deep-Dive & bottom HUD clearance
       padLeft = Math.min(padLeft, Math.max(36, Math.round(mapRect.width * 0.52)));
-      padBottom = Math.min(padBottom, Math.max(120, Math.round(mapRect.height * 0.50)));
+      padBottom = Math.min(padBottom, Math.max(120, Math.round(mapRect.height * 0.58)));
       const maxSafeTop = Math.max(ddBottomClearance, Math.round(mapRect.height * 0.36));
-      padTop = Math.min(padTop, Math.max(48, Math.min(maxSafeTop, Math.max(54, mapRect.height - padBottom - 90))));
+      padTop = Math.min(padTop, Math.max(48, Math.min(maxSafeTop, Math.max(54, mapRect.height - padBottom - 80))));
 
       return {
         paddingTopLeft: [padLeft, padTop],
@@ -8202,7 +8219,7 @@
           <span id="hud-elev-readout" class="hud-elev-readout">${defaultReadout}</span>
         </div>
         <div class="hud-elev-svg-wrap" id="hud-elev-svg-wrap">
-          <svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+          <svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="display:block;">
             <defs>
               <linearGradient id="hudElevGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.44"/>
