@@ -2742,7 +2742,7 @@
 
         <div id="drop-gpx" style="border: 2px dashed #007aff; border-radius: 10px; padding: 13px; text-align: center; background: #f8fafc; cursor: pointer; transition: all 0.15s ease;">
           <span id="gpx-label" style="font-size:0.82rem; font-weight:700; color:#007aff;">📁 Drop watch file (.FIT or .GPX) — auto-fills date, time, pace, HR &amp; climb</span>
-          <input type="file" id="input-gpx" accept=".fit,.gpx" style="display: none;" onchange="handleGpxUpload(this.files[0])">
+          <input type="file" id="input-gpx" style="display: none;" onchange="handleGpxUpload(this.files[0]); this.value='';">
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -12372,7 +12372,13 @@
 
     function handleGpxUpload(file) {
       if (!file) return;
-      const isFit = file.name.toLowerCase().endsWith('.fit');
+      const lowerName = (file.name || '').toLowerCase();
+      const isFit = lowerName.endsWith('.fit');
+      const isGpx = lowerName.endsWith('.gpx');
+      if (!isFit && !isGpx) {
+        showToast('Please select a .FIT or .GPX file.', '⚠️');
+        return;
+      }
       document.getElementById('gpx-label').textContent = 'Loading: ' + file.name;
       const reader = new FileReader();
 
@@ -12528,8 +12534,12 @@
           logisticsTransport: record.logistics_transport,
           isMemorable: record.is_memorable
         };
-        if (parsedGpxCoords) zavodniTrasy[localId] = parsedGpxCoords;
-        if (parsedElevationSample) elevationProfiles[localId] = parsedElevationSample;
+        if (parsedGpxCoords) {
+          zavodniTrasy[localId] = parsedGpxCoords;
+          delete elevationProfiles[localId];
+        } else if (parsedElevationSample) {
+          elevationProfiles[localId] = parsedElevationSample;
+        }
 
         if (wasEditingId) {
           races = races.map(r => String(r.id) === String(wasEditingId) ? localObj : r);
@@ -12558,17 +12568,23 @@
           if (parsedGpxCoords) {
             zavodniTrasy[wasEditingId] = parsedGpxCoords;
             routeFetchChecked.add(String(wasEditingId));
+            delete elevationProfiles[wasEditingId];
+          } else if (parsedElevationSample) {
+            elevationProfiles[wasEditingId] = parsedElevationSample;
           }
-          if (parsedElevationSample) elevationProfiles[wasEditingId] = parsedElevationSample;
           showToast('Activity updated!', '✅');
         } else {
           const { data: insData, error: insErr } = await supabaseClient.from('races').insert([record]).select('id');
           if (insErr) throw insErr;
           if (insData && insData[0]) {
             savedId = insData[0].id;
-            if (parsedGpxCoords) zavodniTrasy[savedId] = parsedGpxCoords;
+            if (parsedGpxCoords) {
+              zavodniTrasy[savedId] = parsedGpxCoords;
+              delete elevationProfiles[savedId];
+            } else if (parsedElevationSample) {
+              elevationProfiles[savedId] = parsedElevationSample;
+            }
             routeFetchChecked.add(String(savedId));
-            if (parsedElevationSample) elevationProfiles[savedId] = parsedElevationSample;
           }
           currentDetailItem = null;
           showToast('Activity saved to your atlas!', '🏁');
