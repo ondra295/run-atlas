@@ -2741,7 +2741,7 @@
         </div>
 
         <div id="drop-gpx" style="border: 2px dashed #007aff; border-radius: 10px; padding: 13px; text-align: center; background: #f8fafc; cursor: pointer; transition: all 0.15s ease;">
-          <span id="gpx-label" style="font-size:0.82rem; font-weight:700; color:#007aff;">📁 Drop watch file (.FIT or .GPX) — auto-fills date, time, pace, HR &amp; climb</span>
+          <span id="gpx-label" style="font-size:0.82rem; font-weight:700; color:#007aff;">📁 Drop watch file (.FIT, .ZIP from Garmin, or .GPX) — auto-fills date, time, pace, HR &amp; climb</span>
           <input type="file" id="input-gpx" style="display: none;" onchange="handleGpxUpload(this.files[0]); this.value='';">
         </div>
 
@@ -4282,11 +4282,13 @@
             }
           }
 
-          // Load profile, lightweight races, and friend requests in parallel
+          // Fire friends refresh in background so it never delays map/races boot
+          refreshFriendsData().catch(() => {});
+
+          // Load profile & races in parallel (progressive 2-stage boot when no local cache)
           const [profileRes] = await Promise.all([
             supabaseClient.from('profiles').select('username, display_name, share_token').eq('id', currentUser.id).single(),
-            loadActivitiesFromDB(currentUser.id),
-            refreshFriendsData().catch(() => {})
+            loadActivitiesFromDB(currentUser.id, { progressive: !hadCache })
           ]);
           autoFitInitialMapView();
 
@@ -4409,7 +4411,95 @@
       featuredRacesList.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
     }
 
-    const LIGHTWEIGHT_RACE_COLUMNS = 'id, name, date, month, coords, status, status_label, surface, surface_label, difficulty, distance, elevation, importance, why, notes, qualification, images, image_url, result_time, ambition_time, placement, satisfaction, course_satisfaction, expectations, cost, logistics_transport, is_memorable';
+    const FAST_BOOT_RACE_COLUMNS = [
+      'id', 'name', 'date', 'month', 'coords', 'status', 'status_label',
+      'surface', 'surface_label', 'distance', 'elevation', 'importance',
+      'result_time', 'ambition_time', 'cost', 'difficulty', 'is_memorable'
+    ];
+    const LIGHTWEIGHT_RACE_COLUMNS_LIST = [
+      ...FAST_BOOT_RACE_COLUMNS,
+      'why', 'notes', 'qualification', 'images', 'image_url',
+      'placement', 'satisfaction', 'course_satisfaction', 'expectations', 'logistics_transport'
+    ];
+    const LIGHTWEIGHT_RACE_COLUMNS = LIGHTWEIGHT_RACE_COLUMNS_LIST.join(', ');
+
+    function getMissingColumnFromError(err) {
+      const msg = (err && (err.message || err.details || err.hint)) ? String(err.message || err.details || err.hint) : '';
+      let m = msg.match(/column\s+(?:[a-zA-Z0-9_]+\.)?([a-zA-Z0-9_]+)\s+does not exist/i);
+      if (m) return m[1];
+      m = msg.match(/Could not find the '([a-zA-Z0-9_]+)' column/i);
+      if (m) return m[1];
+      return null;
+    }
+
+    async function queryRacesSafeColumns(userId, colList) {
+      let cols = [...colList];
+      try {
+        const cachedBad = JSON.parse(localStorage.getItem('runatlas_missing_cols_v1') || '[]');
+        if (Array.isArray(cachedBad) && cachedBad.length > 0) {
+          cols = cols.filter(c => !cachedBad.includes(c));
+        }
+      } catch (e) {}
+
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const res = await supabaseClient
+          .from('races')
+          .select(cols.join(', '))
+          .eq('user_id', userId);
+        if (!res.error) return { data: res.data, error: null, usedFullFallback: false };
+
+        const missing = getMissingColumnFromError(res.error);
+        if (missing && cols.includes(missing)) {
+          cols = cols.filter(c => c !== missing);
+          try {
+            const prevBad = JSON.parse(localStorage.getItem('runatlas_missing_cols_v1') || '[]');
+            if (!prevBad.includes(missing)) {
+              prevBad.push(missing);
+              localStorage.setItem('runatlas_missing_cols_v1', JSON.stringify(prevBad));
+            }
+          } catch (e) {}
+          continue;
+        }
+        return { data: null, error: res.error, usedFullFallback: false };
+      }
+      const fullRes = await supabaseClient.from('races').select('*').eq('user_id', userId);
+      return { data: fullRes.data, error: fullRes.error, usedFullFallback: true };
+    }
+
+    function mapDbRaceRow(item) {
+      return {
+        id: item.id,
+        name: item.name,
+        date: item.date,
+        month: item.month,
+        coords: item.coords,
+        status: item.status,
+        statusLabel: item.status_label,
+        surface: item.surface,
+        surfaceLabel: item.surface_label,
+        difficulty: item.difficulty,
+        distance: item.distance,
+        elevation: item.elevation,
+        importance: item.importance || 5,
+        why: item.why,
+        notes: item.notes,
+        qualification: item.qualification || null,
+        images: item.images || (item.image_url ? [item.image_url] : []),
+        image_url: item.image_url || (item.images && item.images[0]) || null,
+        resultTime: item.result_time || item.how_it_went,
+        ambitionTime: item.ambition_time,
+        placement: item.placement,
+        satisfaction: item.satisfaction || 8,
+        course_satisfaction: item.course_satisfaction || 9,
+        expectations: item.expectations,
+        repeat: item.repeat || 'yes',
+        cost: item.cost || '€€',
+        logisticsDist: item.logistics_dist,
+        logisticsTransport: item.logistics_transport,
+        logisticsTime: item.logistics_time,
+        isMemorable: item.is_memorable || (item.status === 'memorable')
+      };
+    }
 
     function getAtlasCacheKey(userId) {
       return `runatlas_cache_v1_${userId}`;
@@ -4470,16 +4560,22 @@
       return null;
     }
 
-    async function loadActivitiesFromDB(userId) {
+    async function loadActivitiesFromDB(userId, { progressive = false } = {}) {
       try {
-        // 1. Lightweight query excluding heavy route_coords (GPX tracks are lazy-loaded on click)
-        let { data, error } = await supabaseClient
-          .from('races')
-          .select(LIGHTWEIGHT_RACE_COLUMNS)
-          .eq('user_id', userId);
+        // Stage 1 (Fresh login / no cache): Ultra-fast boot query without images/notes/route_coords (~10-20 KB total)
+        if (progressive && races.length === 0) {
+          const fastRes = await queryRacesSafeColumns(userId, FAST_BOOT_RACE_COLUMNS);
+          if (!fastRes.error && Array.isArray(fastRes.data) && fastRes.data.length > 0) {
+            const fastMapped = fastRes.data.map(mapDbRaceRow);
+            plannedExpeditions = fastMapped.filter(r => r.status === 'expedition');
+            races = fastMapped.filter(r => r.status !== 'expedition');
+            renderAll();
+            autoFitInitialMapView();
+          }
+        }
 
-        // Fallback to select('*') only if schema differs from lightweight column list
-        let usedFullFallback = false;
+        // Stage 2: Full metadata excluding heavy route_coords (GPX/FIT tracks stay lazy-loaded on click)
+        let { data, error, usedFullFallback } = await queryRacesSafeColumns(userId, LIGHTWEIGHT_RACE_COLUMNS_LIST);
         if (error) {
           console.warn('Lightweight select fallback:', error.message);
           const fullRes = await supabaseClient.from('races').select('*').eq('user_id', userId);
@@ -4489,39 +4585,7 @@
         }
         if (error) throw error;
 
-        const allMapped = (data || []).map(item => ({
-          id: item.id,
-          name: item.name,
-          date: item.date,
-          month: item.month,
-          coords: item.coords,
-          status: item.status,
-          statusLabel: item.status_label,
-          surface: item.surface,
-          surfaceLabel: item.surface_label,
-          difficulty: item.difficulty,
-          distance: item.distance,
-          elevation: item.elevation,
-          importance: item.importance || 5,
-          why: item.why,
-          notes: item.notes,
-          qualification: item.qualification || null,
-          images: item.images || (item.image_url ? [item.image_url] : []),
-          image_url: item.image_url || (item.images && item.images[0]) || null,
-          resultTime: item.result_time || item.how_it_went,
-          ambitionTime: item.ambition_time,
-          placement: item.placement,
-          satisfaction: item.satisfaction || 8,
-          course_satisfaction: item.course_satisfaction || 9,
-          expectations: item.expectations,
-          repeat: item.repeat || 'yes',
-          cost: item.cost || '€€',
-          logisticsDist: item.logistics_dist,
-          logisticsTransport: item.logistics_transport,
-          logisticsTime: item.logistics_time,
-          isMemorable: item.is_memorable || (item.status === 'memorable')
-        }));
-
+        const allMapped = (data || []).map(mapDbRaceRow);
         plannedExpeditions = allMapped.filter(r => r.status === 'expedition');
         races = allMapped.filter(r => r.status !== 'expedition');
 
@@ -11519,7 +11583,7 @@
       document.getElementById('label-course-satisfaction').textContent = '9 / 10';
       document.getElementById('form-importance').value = 5;
       document.getElementById('label-importance').textContent = '5 / 10';
-      document.getElementById('gpx-label').textContent = '📁 Drop watch file (.FIT or .GPX) — auto-fills date, time, pace, HR & climb';
+      document.getElementById('gpx-label').textContent = '📁 Drop watch file (.FIT, .ZIP from Garmin, or .GPX) — auto-fills date, time, pace, HR & climb';
       currentWizardStep = 1;
       document.getElementById('catalog-suggestions').style.display = 'none';
 
@@ -12370,21 +12434,114 @@
       return { points, totalDistKm, totalAscentM, isoDate, durationSec, hasTime, hasHr, hasCad };
     }
 
+    async function extractTrackFromZipBuffer(arrayBuffer) {
+      const view = new DataView(arrayBuffer);
+      const bytes = new Uint8Array(arrayBuffer);
+      const len = bytes.length;
+      if (len < 22) throw new Error('Invalid or empty ZIP archive.');
+
+      // Locate End of Central Directory (EOCD) signature 0x06054b50
+      const minStart = Math.max(0, len - 65557);
+      let eocdPos = -1;
+      for (let i = len - 22; i >= minStart; i--) {
+        if (bytes[i] === 0x50 && bytes[i + 1] === 0x4b && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) {
+          eocdPos = i;
+          break;
+        }
+      }
+      if (eocdPos === -1) throw new Error('ZIP central directory not found.');
+
+      const cdCount = view.getUint16(eocdPos + 10, true);
+      const cdOffset = view.getUint32(eocdPos + 16, true);
+      const decoder = new TextDecoder('utf-8');
+
+      let bestEntry = null;
+      let pos = cdOffset;
+      for (let i = 0; i < cdCount; i++) {
+        if (pos + 46 > len) break;
+        if (view.getUint32(pos, true) !== 0x02014b50) break;
+        const method = view.getUint16(pos + 10, true);
+        const compSize = view.getUint32(pos + 20, true);
+        const nameLen = view.getUint16(pos + 28, true);
+        const extraLen = view.getUint16(pos + 30, true);
+        const commentLen = view.getUint16(pos + 32, true);
+        const localHeaderOffset = view.getUint32(pos + 42, true);
+        const entryName = decoder.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+        pos += 46 + nameLen + extraLen + commentLen;
+
+        const baseName = entryName.split('/').pop() || '';
+        const low = baseName.toLowerCase();
+        if (entryName.startsWith('__MACOSX/') || baseName.startsWith('._')) continue;
+
+        if (low.endsWith('.fit')) {
+          bestEntry = { name: baseName, isFit: true, method, compSize, localHeaderOffset };
+          break; // Prefer .fit immediately
+        }
+        if (low.endsWith('.gpx') && !bestEntry) {
+          bestEntry = { name: baseName, isFit: false, method, compSize, localHeaderOffset };
+        }
+      }
+
+      if (!bestEntry) throw new Error('No .FIT or .GPX file found inside this ZIP.');
+
+      const lh = bestEntry.localHeaderOffset;
+      if (lh + 30 > len || view.getUint32(lh, true) !== 0x04034b50) {
+        throw new Error('Corrupted ZIP local header.');
+      }
+      const lfNameLen = view.getUint16(lh + 26, true);
+      const lfExtraLen = view.getUint16(lh + 28, true);
+      const dataStart = lh + 30 + lfNameLen + lfExtraLen;
+      const compSlice = bytes.subarray(dataStart, dataStart + bestEntry.compSize);
+
+      let outBuffer;
+      if (bestEntry.method === 0) {
+        outBuffer = compSlice.slice().buffer;
+      } else if (bestEntry.method === 8) {
+        if (typeof DecompressionStream === 'undefined') {
+          throw new Error('Your browser does not support native ZIP decompression. Please unzip the .FIT file first.');
+        }
+        const ds = new DecompressionStream('deflate-raw');
+        const stream = new Blob([compSlice]).stream().pipeThrough(ds);
+        outBuffer = await new Response(stream).arrayBuffer();
+      } else {
+        throw new Error(`Unsupported ZIP compression method (${bestEntry.method}).`);
+      }
+
+      return {
+        name: bestEntry.name,
+        isFit: bestEntry.isFit,
+        buffer: outBuffer,
+        text: bestEntry.isFit ? null : new TextDecoder('utf-8').decode(outBuffer)
+      };
+    }
+
     function handleGpxUpload(file) {
       if (!file) return;
       const lowerName = (file.name || '').toLowerCase();
+      const isZip = lowerName.endsWith('.zip');
       const isFit = lowerName.endsWith('.fit');
       const isGpx = lowerName.endsWith('.gpx');
-      if (!isFit && !isGpx) {
-        showToast('Please select a .FIT or .GPX file.', '⚠️');
+      if (!isZip && !isFit && !isGpx) {
+        showToast('Please select a .FIT, .ZIP (Garmin), or .GPX file.', '⚠️');
         return;
       }
-      document.getElementById('gpx-label').textContent = 'Loading: ' + file.name;
+      document.getElementById('gpx-label').textContent = (isZip ? 'Unzipping: ' : 'Loading: ') + file.name;
       const reader = new FileReader();
 
-      reader.onload = function(e) {
+      reader.onload = async function(e) {
+        let effectiveIsFit = isFit;
         try {
-          const parsed = isFit ? parseFitArrayBuffer(e.target.result) : parseGpxText(e.target.result);
+          let parsed;
+          if (isZip) {
+            const extracted = await extractTrackFromZipBuffer(e.target.result);
+            effectiveIsFit = extracted.isFit;
+            parsed = extracted.isFit
+              ? parseFitArrayBuffer(extracted.buffer)
+              : parseGpxText(extracted.text);
+          } else {
+            parsed = isFit ? parseFitArrayBuffer(e.target.result) : parseGpxText(e.target.result);
+          }
+
           const pts = parsed.points;
           if (!pts || pts.length < 2) {
             showToast('No trackpoints found in file.', '⚠️');
@@ -12422,19 +12579,20 @@
           if (parsed.hasHr) extras.push('HR');
           if (parsed.hasCad) extras.push('cadence');
           const extraTxt = extras.length ? ` · ${extras.join(' + ')}` : '';
-          document.getElementById('gpx-label').textContent = `✅ ${isFit ? 'FIT' : 'GPX'} loaded (${parsed.totalDistKm.toFixed(1)} km${extraTxt})`;
+          const fmtBadge = isZip ? (effectiveIsFit ? 'ZIP → FIT' : 'ZIP → GPX') : (effectiveIsFit ? 'FIT' : 'GPX');
+          document.getElementById('gpx-label').textContent = `✅ ${fmtBadge} loaded (${parsed.totalDistKm.toFixed(1)} km${extraTxt})`;
           showToast(
-            `${isFit ? 'FIT' : 'GPX'} telemetry parsed${parsed.isoDate ? ' (' + parsed.isoDate + ')' : ''}${extraTxt}!`,
-            isFit ? '⌚' : '📍'
+            `${fmtBadge} telemetry parsed${parsed.isoDate ? ' (' + parsed.isoDate + ')' : ''}${extraTxt}!`,
+            effectiveIsFit ? '⌚' : '📍'
           );
         } catch (err) {
           console.error('Track parse error:', err);
-          document.getElementById('gpx-label').textContent = '📁 Drop watch file (.FIT or .GPX) — auto-fills date, time, pace, HR & climb';
-          showToast(`Could not parse ${isFit ? 'FIT' : 'GPX'} file: ${err.message}`, '⚠️');
+          document.getElementById('gpx-label').textContent = '📁 Drop watch file (.FIT, .ZIP from Garmin, or .GPX) — auto-fills date, time, pace, HR & climb';
+          showToast(`Could not parse ${isZip ? 'ZIP' : (isFit ? 'FIT' : 'GPX')} file: ${err.message}`, '⚠️');
         }
       };
 
-      if (isFit) reader.readAsArrayBuffer(file);
+      if (isZip || isFit) reader.readAsArrayBuffer(file);
       else reader.readAsText(file);
     }
 
