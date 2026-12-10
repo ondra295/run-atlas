@@ -5842,7 +5842,7 @@
         mapItems = currentFilteredList.filter(item => detectGeoFromCoords(item.coords, item.name).continent === sidebarContinent);
       }
 
-      // Group activities starting within ~200m of each other (absorbs GPS drift around Home Base)
+      // Group activities starting within ~600m of each other (absorbs GPS lock delay, shifted start lines & same venue)
       const haversineMeters = (c1, c2) => {
         const rad = Math.PI / 180;
         const dLat = (c2[0] - c1[0]) * rad;
@@ -5850,7 +5850,7 @@
         const a = Math.sin(dLat / 2) ** 2 + Math.cos(c1[0] * rad) * Math.cos(c2[0] * rad) * Math.sin(dLon / 2) ** 2;
         return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       };
-      const STACK_RADIUS_M = 200;
+      const STACK_RADIUS_M = 600;
       const exactStacks = [];
       mapItems.forEach(item => {
         if (!Array.isArray(item.coords) || item.coords.length < 2) return;
