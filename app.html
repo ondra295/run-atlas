@@ -1356,13 +1356,13 @@
     /* === V57 / V81: TOP-RIGHT FLOATING ANALYSIS BUTTONS (COURSE & TERRAIN + MY PERFORMANCE) === */
     #cdd-top-actions {
       position: absolute; top: 86px; right: 14px; z-index: 1200;
-      display: none; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+      display: none; flex-direction: column; align-items: stretch; gap: 8px;
       pointer-events: none;
     }
     #btn-course-deepdive,
     #btn-my-performance {
       pointer-events: auto;
-      display: none; align-items: center; gap: 8px;
+      display: none; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 15px; border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff;
       font-size: 0.81rem; font-weight: 800; letter-spacing: 0.15px;
