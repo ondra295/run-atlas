@@ -1614,6 +1614,105 @@
       position: relative; z-index: 2; font-size: 0.7rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums;
     }
 
+    /* === V76: PERFORMANCE TAB & EXPANDABLE CLIMB PERFORMANCE === */
+    .cdd-main-tabs {
+      display: inline-flex; background: #e2e8f0; border: 1px solid #cbd5e1;
+      padding: 4px; border-radius: 12px; gap: 4px; align-self: flex-start;
+    }
+    .cdd-main-tab {
+      border: none; background: transparent; color: #475569;
+      padding: 8px 16px; border-radius: 9px; font-size: 0.82rem; font-weight: 800;
+      cursor: pointer; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .cdd-main-tab:hover { color: #0f172a; }
+    .cdd-main-tab.active {
+      background: #0f172a; color: #ffffff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+    }
+    .cdd-main-tab .tab-pill-badge {
+      font-size: 0.64rem; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.2); color: #0284c7;
+    }
+    .cdd-main-tab.active .tab-pill-badge {
+      background: rgba(56, 189, 248, 0.24); color: #38bdf8;
+    }
+    .cdd-row-clickable { cursor: pointer; }
+    .cdd-row-clickable:hover td { background: #eff6ff; }
+    .cdd-row-expanded td {
+      background: #eff6ff !important;
+      border-bottom-color: #bfdbfe !important;
+    }
+    .cdd-pace-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 6px; font-size: 0.66rem; font-weight: 800;
+      background: #e0f2fe; color: #0369a1; margin-left: 5px; font-variant-numeric: tabular-nums;
+    }
+    .cdd-row-chevron {
+      display: inline-block; font-size: 0.72rem; color: #64748b; margin-left: 5px;
+      transition: transform 0.15s ease;
+    }
+    .cdd-row-expanded .cdd-row-chevron { color: #007aff; transform: rotate(90deg); }
+    .cdd-event-perf-row td {
+      padding: 0 12px 10px !important;
+      background: #f0f9ff !important;
+      border-top: none !important;
+      border-radius: 0 0 10px 10px !important;
+    }
+    .cdd-event-perf-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px;
+      padding-top: 8px; border-top: 1px dashed #bae6fd;
+    }
+    .cdd-event-perf-cell {
+      background: #ffffff; border: 1px solid #e0f2fe; border-radius: 9px;
+      padding: 7px 10px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .cdd-event-perf-cell small {
+      font-size: 0.58rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #64748b;
+    }
+    .cdd-event-perf-cell strong {
+      font-size: 0.92rem; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums;
+    }
+    .cdd-event-perf-cell span {
+      font-size: 0.66rem; font-weight: 600; color: #64748b; font-variant-numeric: tabular-nums;
+    }
+    .cdd-split-compare {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px;
+    }
+    .cdd-split-half { display: flex; flex-direction: column; gap: 2px; }
+    .cdd-split-half.right { text-align: right; }
+    .cdd-split-half small { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #64748b; }
+    .cdd-split-half strong { font-size: 1.2rem; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .cdd-split-half span { font-size: 0.72rem; font-weight: 600; color: #64748b; font-variant-numeric: tabular-nums; }
+    .cdd-split-verdict {
+      padding: 6px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; text-align: center;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .cdd-split-verdict.neg { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .cdd-split-verdict.even { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .cdd-split-verdict.pos { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .cdd-splits-wrap {
+      max-height: 360px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 12px;
+    }
+    .cdd-splits-table {
+      width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums;
+    }
+    .cdd-splits-table thead th {
+      position: sticky; top: 0; z-index: 2; background: #f8fafc;
+      text-align: left; font-size: 0.62rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.7px; color: #64748b; padding: 9px 12px; border-bottom: 1px solid #e2e8f0;
+    }
+    .cdd-splits-table tbody td {
+      padding: 8px 12px; border-bottom: 1px solid #f1f5f9; color: #0f172a; vertical-align: middle;
+    }
+    .cdd-splits-table tbody tr:hover { background: #f8fafc; }
+    .cdd-split-bar-bg {
+      width: 100%; min-width: 90px; max-width: 160px; height: 8px;
+      background: #e2e8f0; border-radius: 99px; overflow: hidden;
+    }
+    .cdd-split-bar-fill {
+      height: 100%; border-radius: 99px; background: linear-gradient(90deg, #007aff, #38bdf8);
+    }
+
     @media (max-width: 900px) {
       .cdd-hero-metrics { grid-template-columns: repeat(2, 1fr); }
       .cdd-kpi-3, .cdd-3col-grid, .cdd-effort-layout, .cdd-effort-tiles { grid-template-columns: 1fr; }
@@ -2165,6 +2264,33 @@
         padding: 6px 11px;
         font-size: 0.74rem;
       }
+      .cdd-main-tab {
+        padding: 6px 12px;
+        font-size: 0.74rem;
+      }
+      .cdd-event-perf-cell {
+        padding: 5px 8px;
+      }
+      .cdd-event-perf-cell strong {
+        font-size: 0.82rem;
+      }
+      .cdd-split-compare {
+        padding: 9px 12px;
+        gap: 8px;
+      }
+      .cdd-split-half strong {
+        font-size: 1.02rem;
+      }
+      .cdd-splits-wrap {
+        max-height: 270px;
+      }
+      .cdd-splits-table {
+        font-size: 0.73rem;
+      }
+      .cdd-splits-table tbody td,
+      .cdd-splits-table thead th {
+        padding: 6px 9px;
+      }
     }
     @media (max-width: 1440px) and (min-width: 769px) {
       #sidebar {
@@ -2614,9 +2740,9 @@
           <div id="catalog-suggestions" class="catalog-suggest-box"></div>
         </div>
 
-        <div id="drop-gpx" style="border: 2px dashed #007aff; border-radius: 10px; padding: 13px; text-align: center; background: #f8fafc; cursor: pointer;">
-          <span id="gpx-label" style="font-size:0.82rem; font-weight:700; color:#007aff;">📁 Drop watch track (.GPX) — auto-fills date, distance &amp; climb</span>
-          <input type="file" id="input-gpx" accept=".gpx" style="display: none;" onchange="handleGpxUpload(this.files[0])">
+        <div id="drop-gpx" style="border: 2px dashed #007aff; border-radius: 10px; padding: 13px; text-align: center; background: #f8fafc; cursor: pointer; transition: all 0.15s ease;">
+          <span id="gpx-label" style="font-size:0.82rem; font-weight:700; color:#007aff;">📁 Drop watch file (.FIT or .GPX) — auto-fills date, time, pace, HR &amp; climb</span>
+          <input type="file" id="input-gpx" accept=".fit,.gpx" style="display: none;" onchange="handleGpxUpload(this.files[0])">
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -5805,11 +5931,21 @@
       } else if (item.status === 'done') {
         const perfVal = item.satisfaction || 8;
         const courseVal = item.course_satisfaction || 9;
+        let donePaceTxt = '';
+        const doneDistKm = parseMetricNumber(item.distance);
+        if (item.resultTime && !isNaN(doneDistKm) && doneDistKm > 0.5) {
+          const parts = String(item.resultTime).trim().split(':').map(Number);
+          let totalSec = NaN;
+          if (parts.length === 3 && parts.every(n => !isNaN(n))) totalSec = parts[0] * 3600 + parts[1] * 60 + parts[2];
+          else if (parts.length === 2 && parts.every(n => !isNaN(n))) totalSec = parts[0] * 60 + parts[1];
+          if (!isNaN(totalSec) && totalSec > 60) donePaceTxt = formatPaceSec(totalSec / doneDistKm);
+        }
+        const doneSubLine = [donePaceTxt, item.placement || (!donePaceTxt ? 'Official Finish' : '')].filter(Boolean).join(' · ');
 
         cluster.innerHTML = `
           <div class="hud-box">
             <div class="hud-box-metric">${item.resultTime || 'Finished'}</div>
-            <div class="hud-box-sub">${item.placement || 'Official Finish'}</div>
+            <div class="hud-box-sub">${doneSubLine}</div>
             <div class="hud-box-lbl">Performance Result</div>
           </div>
           <div class="hud-box">
@@ -6452,6 +6588,294 @@
 
     // === V56: COURSE DEEP-DIVE ANALYTICS ENGINE & MODAL ===
     let cddActiveTab = 'climbs';
+    let cddMainTab = 'course'; // 'course' | 'performance'
+    let cddExpandedEvents = new Set();
+    let cddSplitStepKm = 1;
+    let lastPerformanceTelemetry = null;
+
+    // === V76: PERFORMANCE TELEMETRY ENGINE (PACE, GAP, VAM, HR, SPLITS, PER-CLIMB STATS) ===
+    function minettiCostRatio(gradeDec) {
+      const g = Math.max(-0.30, Math.min(0.30, gradeDec));
+      const g2 = g * g, g3 = g2 * g, g4 = g2 * g2, g5 = g4 * g;
+      const cost = 155.4 * g5 - 30.4 * g4 - 43.3 * g3 + 46.3 * g2 + 19.5 * g + 3.6;
+      return Math.max(0.55, Math.min(4.2, cost / 3.6));
+    }
+
+    function computePerformanceTelemetry(routeCoords, profileData = null) {
+      if (!Array.isArray(routeCoords) || routeCoords.length < 4) return null;
+      let validTimeCount = 0;
+      for (let i = 0; i < routeCoords.length; i++) {
+        if (Array.isArray(routeCoords[i]) && routeCoords[i].length >= 4 && typeof routeCoords[i][3] === 'number' && !isNaN(routeCoords[i][3])) {
+          validTimeCount++;
+        }
+      }
+      if (validTimeCount < routeCoords.length * 0.7) return null;
+
+      const rad = Math.PI / 180;
+      const dists = [0];
+      const secs = [];
+      const elevs = [];
+      const hrs = [];
+      const cads = [];
+      const coords = [];
+
+      let lastSec = 0;
+      let lastEle = (typeof routeCoords[0][2] === 'number' && !isNaN(routeCoords[0][2])) ? routeCoords[0][2] : null;
+      let hrCount = 0, cadCount = 0;
+
+      for (let i = 0; i < routeCoords.length; i++) {
+        const pt = routeCoords[i];
+        coords.push([pt[0], pt[1]]);
+        if (i > 0) {
+          const p1 = routeCoords[i - 1], p2 = pt;
+          const dLat = (p2[0] - p1[0]) * rad;
+          const dLon = (p2[1] - p1[1]) * rad;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos(p1[0] * rad) * Math.cos(p2[0] * rad) * Math.sin(dLon / 2) ** 2;
+          dists.push(dists[i - 1] + 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+        const s = (typeof pt[3] === 'number' && !isNaN(pt[3])) ? pt[3] : lastSec;
+        lastSec = Math.max(lastSec, s);
+        secs.push(lastSec);
+
+        const e = (typeof pt[2] === 'number' && !isNaN(pt[2])) ? pt[2] : lastEle;
+        if (e !== null) lastEle = e;
+        elevs.push(e);
+
+        const hr = (pt.length >= 5 && typeof pt[4] === 'number' && pt[4] > 25 && pt[4] < 240) ? pt[4] : null;
+        if (hr !== null) hrCount++;
+        hrs.push(hr);
+
+        const cad = (pt.length >= 6 && typeof pt[5] === 'number' && pt[5] > 40 && pt[5] < 250) ? pt[5] : null;
+        if (cad !== null) cadCount++;
+        cads.push(cad);
+      }
+
+      const totalKm = dists[dists.length - 1] || 0;
+      const elapsedSec = secs[secs.length - 1] - secs[0];
+      if (totalKm < 0.2 || elapsedSec < 30) return null;
+
+      // Fallback elevation from profileData if embedded ele missing
+      let finalElevs = elevs;
+      if (elevs.filter(v => v !== null).length < elevs.length * 0.7 && profileData) {
+        const pD = profileData.fullDistances || profileData.distances || [];
+        const pE = profileData.fullElevations || profileData.elevations || [];
+        if (pD.length >= 2 && pD.length === pE.length) {
+          const pTot = pD[pD.length - 1] || totalKm;
+          let j = 0;
+          finalElevs = dists.map(d => {
+            const target = totalKm > 0 ? (d / totalKm) * pTot : 0;
+            while (j < pD.length - 2 && pD[j + 1] < target) j++;
+            const sp = pD[j + 1] - pD[j];
+            const f = sp > 1e-6 ? Math.max(0, Math.min(1, (target - pD[j]) / sp)) : 0;
+            return pE[j] + (pE[j + 1] - pE[j]) * f;
+          });
+        }
+      }
+
+      // Moving time, GAP, HR, Cadence totals
+      let movingSec = 0;
+      let gapWeightedSec = 0;
+      let hrTimeSum = 0, hrTimeDen = 0, maxHr = 0;
+      let cadTimeSum = 0, cadTimeDen = 0;
+      const smoothE = finalElevs.every(v => v !== null) ? smoothElevationSeries(finalElevs, 1) : finalElevs;
+
+      for (let i = 1; i < dists.length; i++) {
+        const dt = secs[i] - secs[i - 1];
+        const dk = dists[i] - dists[i - 1];
+        if (dt <= 0) continue;
+        const speedKmh = (dk / (dt / 3600));
+        const isMoving = (dk > 0.0005 && speedKmh >= 1.2 && dt <= 60);
+        if (isMoving) {
+          movingSec += dt;
+          let gradeDec = 0;
+          if (smoothE[i] !== null && smoothE[i - 1] !== null && dk > 0.004) {
+            gradeDec = (smoothE[i] - smoothE[i - 1]) / (dk * 1000);
+          }
+          const ratio = minettiCostRatio(gradeDec);
+          gapWeightedSec += dt / ratio;
+        }
+        if (hrs[i] !== null) {
+          hrTimeSum += hrs[i] * dt;
+          hrTimeDen += dt;
+          if (hrs[i] > maxHr) maxHr = hrs[i];
+        }
+        if (cads[i] !== null && isMoving) {
+          cadTimeSum += cads[i] * dt;
+          cadTimeDen += dt;
+        }
+      }
+
+      if (movingSec < 20) movingSec = elapsedSec;
+      const avgPaceSecPerKm = movingSec / totalKm;
+      const elapsedPaceSecPerKm = elapsedSec / totalKm;
+      const avgGapSecPerKm = gapWeightedSec > 10 ? (gapWeightedSec / totalKm) : avgPaceSecPerKm;
+      const avgHr = hrTimeDen > 0 ? Math.round(hrTimeSum / hrTimeDen) : null;
+      const avgCadence = cadTimeDen > 0 ? Math.round(cadTimeSum / cadTimeDen) : null;
+
+      // Helper to compute exact metrics on any [startKm, endKm] span
+      const computeSpan = (startKm, endKm) => {
+        const sKm = Math.max(0, startKm);
+        const eKm = Math.min(totalKm, endKm);
+        if (eKm - sKm < 0.05) return null;
+
+        let spanElapsed = 0, spanMoving = 0, spanGapSec = 0;
+        let spanGain = 0, spanLoss = 0;
+        let spanHrSum = 0, spanHrDen = 0, spanMaxHr = 0;
+        let spanCadSum = 0, spanCadDen = 0;
+
+        for (let i = 1; i < dists.length; i++) {
+          const d0 = dists[i - 1], d1 = dists[i];
+          if (d1 <= sKm) continue;
+          if (d0 >= eKm) break;
+          const segDk = d1 - d0;
+          if (segDk <= 1e-6) continue;
+          const ov0 = Math.max(d0, sKm);
+          const ov1 = Math.min(d1, eKm);
+          const frac = (ov1 - ov0) / segDk;
+          const dt = (secs[i] - secs[i - 1]) * frac;
+          const dk = ov1 - ov0;
+          if (dt <= 0) continue;
+          spanElapsed += dt;
+          const speedKmh = dk / (dt / 3600);
+          const isMoving = (dk > 0.0004 && speedKmh >= 1.2 && (secs[i] - secs[i - 1]) <= 60);
+          if (isMoving) {
+            spanMoving += dt;
+            let gradeDec = 0;
+            if (smoothE[i] !== null && smoothE[i - 1] !== null && segDk > 0.004) {
+              gradeDec = (smoothE[i] - smoothE[i - 1]) / (segDk * 1000);
+            }
+            spanGapSec += dt / minettiCostRatio(gradeDec);
+          }
+          if (smoothE[i] !== null && smoothE[i - 1] !== null) {
+            const de = (smoothE[i] - smoothE[i - 1]) * frac;
+            if (de > 0) spanGain += de;
+            else spanLoss += -de;
+          }
+          if (hrs[i] !== null) {
+            spanHrSum += hrs[i] * dt;
+            spanHrDen += dt;
+            if (hrs[i] > spanMaxHr) spanMaxHr = hrs[i];
+          }
+          if (cads[i] !== null && isMoving) {
+            spanCadSum += cads[i] * dt;
+            spanCadDen += dt;
+          }
+        }
+
+        const spanKm = eKm - sKm;
+        const dur = spanMoving >= 10 ? spanMoving : spanElapsed;
+        if (dur <= 0) return null;
+        return {
+          startKm: sKm,
+          endKm: eKm,
+          km: spanKm,
+          elapsedSec: spanElapsed,
+          movingSec: dur,
+          paceSecPerKm: dur / spanKm,
+          gapSecPerKm: spanGapSec > 5 ? (spanGapSec / spanKm) : (dur / spanKm),
+          gainM: Math.round(spanGain),
+          lossM: Math.round(spanLoss),
+          avgHr: spanHrDen > 0 ? Math.round(spanHrSum / spanHrDen) : null,
+          maxHr: spanMaxHr > 0 ? spanMaxHr : null,
+          avgCadence: spanCadDen > 0 ? Math.round(spanCadSum / spanCadDen) : null
+        };
+      };
+
+      // Build splits for any stepKm (e.g. 1 km, 5 km, or 1 mi = 1.60934 km)
+      const buildSplits = (stepKm) => {
+        const list = [];
+        let cursor = 0, idx = 1;
+        while (cursor < totalKm - 0.08) {
+          const next = Math.min(totalKm, cursor + stepKm);
+          const sp = computeSpan(cursor, next);
+          if (sp) {
+            sp.index = idx++;
+            sp.isPartial = (next - cursor) < stepKm * 0.85;
+            list.push(sp);
+          }
+          cursor = next;
+        }
+        return list;
+      };
+
+      // 1st Half vs 2nd Half
+      const midKm = totalKm / 2;
+      const firstHalf = computeSpan(0, midKm);
+      const secondHalf = computeSpan(midKm, totalKm);
+
+      // Build smoothed chart series (~180-220 pts) with Pace, GAP, HR
+      const chartN = Math.min(220, Math.max(40, Math.round(totalKm * 8)));
+      const chartDists = [], chartPace = [], chartGap = [], chartHr = [], chartCoords = [];
+      const halfWinKm = Math.max(0.12, Math.min(0.45, totalKm / 70));
+
+      for (let i = 0; i < chartN; i++) {
+        const targetKm = (i / (chartN - 1)) * totalKm;
+        const w0 = Math.max(0, targetKm - halfWinKm);
+        const w1 = Math.min(totalKm, targetKm + halfWinKm);
+        const sp = computeSpan(w0, w1);
+        chartDists.push(targetKm);
+        // Clamp pace to sensible display bounds (2:15/km to 18:00/km)
+        const p = sp ? Math.max(135, Math.min(1080, sp.paceSecPerKm)) : avgPaceSecPerKm;
+        const g = sp ? Math.max(135, Math.min(1080, sp.gapSecPerKm)) : avgGapSecPerKm;
+        chartPace.push(p);
+        chartGap.push(g);
+        chartHr.push(sp && sp.avgHr ? sp.avgHr : null);
+
+        // Interpolate coordinate at targetKm
+        let lo = 0, hi = dists.length - 1;
+        while (lo + 1 < hi) {
+          const mid = (lo + hi) >> 1;
+          if (dists[mid] <= targetKm) lo = mid; else hi = mid;
+        }
+        const dSpan = dists[hi] - dists[lo];
+        const f = dSpan > 1e-6 ? Math.max(0, Math.min(1, (targetKm - dists[lo]) / dSpan)) : 0;
+        chartCoords.push([
+          coords[lo][0] + (coords[hi][0] - coords[lo][0]) * f,
+          coords[lo][1] + (coords[hi][1] - coords[lo][1]) * f
+        ]);
+      }
+
+      return {
+        totalKm,
+        elapsedSec,
+        movingSec,
+        avgPaceSecPerKm,
+        elapsedPaceSecPerKm,
+        avgGapSecPerKm,
+        avgHr,
+        maxHr: maxHr > 0 ? maxHr : null,
+        avgCadence,
+        hasHr: hrCount > routeCoords.length * 0.3,
+        hasCadence: cadCount > routeCoords.length * 0.3,
+        firstHalf,
+        secondHalf,
+        computeSpan,
+        buildSplits,
+        chart: {
+          distances: chartDists,
+          pace: chartPace,
+          gap: chartGap,
+          hr: chartHr,
+          coords: chartCoords
+        }
+      };
+    }
+
+    function setCddMainTab(tab) {
+      cddMainTab = tab === 'performance' ? 'performance' : 'course';
+      renderCourseDeepDiveAnalytics();
+    }
+
+    function setCddSplitStep(stepKm) {
+      cddSplitStepKm = stepKm;
+      renderCourseDeepDiveAnalytics();
+    }
+
+    function toggleCddEventPerf(eventKey) {
+      if (cddExpandedEvents.has(eventKey)) cddExpandedEvents.delete(eventKey);
+      else cddExpandedEvents.add(eventKey);
+      renderCourseDeepDiveAnalytics();
+    }
 
     function computeCourseDeepDiveData(profileData, totalsOverride = null) {
       const dists = profileData.fullDistances || profileData.distances;
@@ -6742,6 +7166,11 @@
       const modal = document.getElementById('course-deepdive-modal');
       if (!modal) return;
       cddActiveTab = 'climbs';
+      cddMainTab = 'course';
+      cddExpandedEvents = new Set();
+      cddSplitStepKm = 1;
+      const rc = currentDetailItem ? zavodniTrasy[currentDetailItem.id] : null;
+      lastPerformanceTelemetry = rc ? computePerformanceTelemetry(rc, lastCourseAnalysisProfile) : null;
       modal.style.display = 'flex';
       renderCourseDeepDiveBody({ initMap: true });
       const body = document.getElementById('cdd-body');
@@ -6788,7 +7217,7 @@
       }
     }
 
-    function renderCourseDeepDiveInto(targetEl, profileData, totalsOverride = null, { prefix = 'cdd', onHoverCoords = null, heroTargetEl = null } = {}) {
+    function renderCourseDeepDiveInto(targetEl, profileData, totalsOverride = null, { prefix = 'cdd', onHoverCoords = null, heroTargetEl = null, perfData = null } = {}) {
       if (!targetEl || !profileData) return null;
 
       const data = computeCourseDeepDiveData(profileData, totalsOverride);
@@ -6930,13 +7359,66 @@
             const avgBarPct = Math.min(100, Math.round((ev.avgGrade / 25) * 100));
             const maxTickPct = Math.min(97, Math.round((ev.maxGrade / 25) * 100));
 
+            const evKey = `${isClimbTab ? 'c' : 'd'}-${ev.num}`;
+            const evPerf = perfData ? perfData.computeSpan(ev.startKm, ev.endKm) : null;
+            const isExpanded = !!(evPerf && cddExpandedEvents.has(evKey));
+            const vamMph = (evPerf && evPerf.movingSec > 10) ? Math.round((ev.ele / (evPerf.movingSec / 3600))) : null;
+            const vamDisp = vamMph != null ? `${isClimbTab ? '' : '-'}${Math.round(mToDisplay(vamMph)).toLocaleString()} ${eleUnitLabel()}/h` : '—';
+            const rowClickAttr = evPerf ? `class="cdd-row-clickable ${isExpanded ? 'cdd-row-expanded' : ''}" onclick="toggleCddEventPerf('${evKey}')" title="Click to inspect your pace, GAP, VAM & HR on this ${isClimbTab ? 'climb' : 'descent'}"` : '';
+
+            const expandedRowHtml = isExpanded ? `
+              <tr class="cdd-event-perf-row">
+                <td colspan="4">
+                  <div class="cdd-event-perf-grid">
+                    <div class="cdd-event-perf-cell">
+                      <small>Segment Time</small>
+                      <strong>${formatDurationClock(evPerf.movingSec)}</strong>
+                      <span>${Math.abs(evPerf.elapsedSec - evPerf.movingSec) > 15 ? `Elapsed ${formatDurationClock(evPerf.elapsedSec)}` : 'Moving time'}</span>
+                    </div>
+                    <div class="cdd-event-perf-cell">
+                      <small>Avg Pace</small>
+                      <strong style="color:#0284c7;">${formatPaceSec(evPerf.paceSecPerKm)}</strong>
+                      <span>Actual speed</span>
+                    </div>
+                    <div class="cdd-event-perf-cell">
+                      <small>Effort (GAP)</small>
+                      <strong style="color:#0f766e;">${formatPaceSec(evPerf.gapSecPerKm)}</strong>
+                      <span>Flat-equivalent</span>
+                    </div>
+                    <div class="cdd-event-perf-cell">
+                      <small>${isClimbTab ? 'Climb Rate (VAM)' : 'Descent Rate'}</small>
+                      <strong>${vamDisp}</strong>
+                      <span>Vertical speed</span>
+                    </div>
+                    ${evPerf.avgHr ? `
+                      <div class="cdd-event-perf-cell">
+                        <small>Heart Rate</small>
+                        <strong style="color:#e11d48;">${evPerf.avgHr} bpm</strong>
+                        <span>Max ${evPerf.maxHr || evPerf.avgHr} bpm</span>
+                      </div>
+                    ` : ''}
+                    ${evPerf.avgCadence ? `
+                      <div class="cdd-event-perf-cell">
+                        <small>Cadence</small>
+                        <strong>${evPerf.avgCadence} spm</strong>
+                        <span>Steps / min</span>
+                      </div>
+                    ` : ''}
+                  </div>
+                </td>
+              </tr>
+            ` : '';
+
             return `
-              <tr>
+              <tr ${rowClickAttr}>
                 <td>
                   <div style="display:flex; align-items:flex-start; gap:10px;">
                     <span class="cdd-num-badge" style="background:${badgeColor};${badgeColor === '#eab308' ? ' color:#0f172a;' : ''}">${ev.num}</span>
                     <div>
-                      <div style="font-weight:800; color:#0f172a;">${isClimbTab ? 'Climb' : 'Descent'} ${ev.num}</div>
+                      <div style="font-weight:800; color:#0f172a; display:flex; align-items:center; flex-wrap:wrap;">
+                        <span>${isClimbTab ? 'Climb' : 'Descent'} ${ev.num}</span>
+                        ${evPerf ? `<span class="cdd-pace-chip">⚡ ${formatPaceSec(evPerf.paceSecPerKm)}</span><span class="cdd-row-chevron">▸</span>` : ''}
+                      </div>
                       ${tags.length ? `<div>${tags.join('')}</div>` : ''}
                     </div>
                   </div>
@@ -6959,6 +7441,7 @@
                   </div>
                 </td>
               </tr>
+              ${expandedRowHtml}
             `;
           }).join('');
 
@@ -7317,6 +7800,7 @@
         }
 
         body.innerHTML = `
+          <div id="cdd-main-tabs-container"></div>
           <div id="cdd-hero-container"></div>
           <div class="exp-map-wrap">
             <div id="cdd-preview-map"></div>
@@ -7350,35 +7834,358 @@
       renderCourseDeepDiveAnalytics();
     }
 
+    function renderPerformanceTabInto(targetEl, perf, { heroTargetEl = null, onHoverCoords = null } = {}) {
+      if (!targetEl) return;
+      if (!perf) {
+        if (heroTargetEl) heroTargetEl.innerHTML = '';
+        targetEl.innerHTML = `
+          <div class="cdd-card" style="text-align:center; padding:34px 24px; gap:10px;">
+            <div style="font-size:1.7rem;">⌚</div>
+            <div style="font-size:1.05rem; font-weight:800; color:#0f172a;">No Pace or Heart Rate Telemetry Yet</div>
+            <p style="font-size:0.84rem; color:#64748b; max-width:460px; margin:0 auto; line-height:1.55;">
+              This track only contains GPS coordinates and elevation. Open <strong>Edit</strong> and drop your watch <strong>.FIT</strong> (or timestamped <strong>.GPX</strong>) file to unlock Pace, GAP, Heart Rate charts, Splits, and per-climb performance.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const unitStepKm = isMiles() ? (cddSplitStepKm === 5 ? 5 / KM_TO_MI : 1 / KM_TO_MI) : cddSplitStepKm;
+      const splits = perf.buildSplits(unitStepKm);
+      const fullSplits = splits.filter(s => !s.isPartial);
+      const fastestSplit = (fullSplits.length ? fullSplits : splits).reduce((best, s) => (!best || s.paceSecPerKm < best.paceSecPerKm) ? s : best, null);
+      const slowestSplit = (fullSplits.length ? fullSplits : splits).reduce((worst, s) => (!worst || s.paceSecPerKm > worst.paceSecPerKm) ? s : worst, null);
+
+      const hasPauseGap = Math.abs(perf.elapsedSec - perf.movingSec) >= 20;
+
+      if (heroTargetEl) {
+        heroTargetEl.innerHTML = `
+          <div class="cdd-hero-metrics">
+            <div class="cdd-hero-box">
+              <span class="cdd-hero-lbl">Avg Pace</span>
+              <span class="cdd-hero-val" style="color:#007aff;">${formatPaceSec(perf.avgPaceSecPerKm)}</span>
+              <span class="cdd-hero-sub">Moving ${formatDurationClock(perf.movingSec)}${hasPauseGap ? ` · Elapsed ${formatDurationClock(perf.elapsedSec)}` : ''}</span>
+            </div>
+            <div class="cdd-hero-box up">
+              <span class="cdd-hero-lbl">Grade Adjusted (GAP)</span>
+              <span class="cdd-hero-val" style="color:#0f766e;">${formatPaceSec(perf.avgGapSecPerKm)}</span>
+              <span class="cdd-hero-sub">Flat-equivalent effort</span>
+            </div>
+            <div class="cdd-hero-box effort">
+              <span class="cdd-hero-lbl">Fastest ${cddSplitStepKm === 5 ? `5 ${distUnitLabel()}` : `1 ${distUnitLabel()}`}</span>
+              <span class="cdd-hero-val">${fastestSplit ? formatPaceSec(fastestSplit.paceSecPerKm) : '—'}</span>
+              <span class="cdd-hero-sub">${fastestSplit ? `Split #${fastestSplit.index} (${distUnitLabel()} ${fmtDistNum(fastestSplit.startKm, 1)}–${fmtDistNum(fastestSplit.endKm, 1)})` : '—'}</span>
+            </div>
+            <div class="cdd-hero-box down">
+              <span class="cdd-hero-lbl">${perf.avgHr ? 'Heart Rate' : (perf.avgCadence ? 'Avg Cadence' : 'Elapsed Pace')}</span>
+              <span class="cdd-hero-val" style="color:${perf.avgHr ? '#e11d48' : '#0f172a'};">${perf.avgHr ? `${perf.avgHr} bpm` : (perf.avgCadence ? `${perf.avgCadence} spm` : formatPaceSec(perf.elapsedPaceSecPerKm))}</span>
+              <span class="cdd-hero-sub">${perf.avgHr ? `Max ${perf.maxHr || perf.avgHr} bpm${perf.avgCadence ? ` · ${perf.avgCadence} spm` : ''}` : (perf.avgCadence ? 'Steps per minute' : `Total ${formatDurationClock(perf.elapsedSec)}`)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Build Pace + GAP + HR interactive chart
+      const ch = perf.chart;
+      const svgW = 900, svgH = 210, mL = 58, mR = perf.hasHr ? 48 : 16, mT = 18, mB = 28;
+      const plotW = svgW - mL - mR;
+      const plotH = svgH - mT - mB;
+
+      // Robust pace scale (5th..95th percentile so stops don't crush the curve)
+      const sortedP = [...ch.pace].sort((a, b) => a - b);
+      const pFast = Math.max(120, Math.floor((sortedP[Math.floor(sortedP.length * 0.03)] - 15) / 15) * 15);
+      const pSlow = Math.min(1080, Math.ceil((sortedP[Math.floor(sortedP.length * 0.96)] + 20) / 15) * 15);
+      const pSpan = Math.max(30, pSlow - pFast);
+
+      const toX = km => mL + (km / Math.max(0.01, perf.totalKm)) * plotW;
+      // Faster pace (lower sec/km) goes HIGHER on the chart
+      const toYPace = sec => mT + ((Math.max(pFast, Math.min(pSlow, sec)) - pFast) / pSpan) * plotH;
+
+      let gridSvg = '';
+      for (let t = 0; t <= 3; t++) {
+        const valSec = pFast + (pSpan * t) / 3;
+        const y = mT + (plotH * t) / 3;
+        gridSvg += `<line x1="${mL}" y1="${y.toFixed(1)}" x2="${svgW - mR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3,4" stroke-width="1"/>`;
+        gridSvg += `<text x="${mL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#38bdf8" font-size="10" font-weight="700">${formatPaceSec(valSec).replace(/ \/.*$/, '')}</text>`;
+      }
+
+      const dispTotal = kmToDisplay(perf.totalKm);
+      const roughStep = dispTotal / 7;
+      const niceSteps = [0.5, 1, 2, 2.5, 5, 10, 15, 20, 25, 50];
+      const stepDisp = niceSteps.find(s => s >= roughStep) || Math.ceil(roughStep);
+      for (let dDisp = 0; dDisp <= dispTotal + 0.001; dDisp += stepDisp) {
+        const dKm = isMiles() ? (dDisp / KM_TO_MI) : dDisp;
+        if (dKm > perf.totalKm) break;
+        const x = toX(dKm);
+        gridSvg += `<line x1="${x.toFixed(1)}" y1="${mT}" x2="${x.toFixed(1)}" y2="${mT + plotH}" stroke="rgba(148,163,184,0.10)" stroke-dasharray="3,4" stroke-width="1"/>`;
+        gridSvg += `<text x="${x.toFixed(1)}" y="${svgH - 7}" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700">${dDisp.toFixed(stepDisp < 1 ? 1 : 0)}${distUnitLabel()}</text>`;
+      }
+
+      const pacePts = ch.distances.map((d, i) => [toX(d), toYPace(ch.pace[i])]);
+      const gapPts = ch.distances.map((d, i) => [toX(d), toYPace(ch.gap[i])]);
+      const pacePathD = buildSmoothSvgPath(pacePts);
+      const gapPathD = buildSmoothSvgPath(gapPts);
+      const paceFillD = `${pacePathD} L ${pacePts[pacePts.length - 1][0].toFixed(1)} ${(mT + plotH).toFixed(1)} L ${pacePts[0][0].toFixed(1)} ${(mT + plotH).toFixed(1)} Z`;
+
+      let hrPathSvg = '';
+      if (perf.hasHr) {
+        const validHrs = ch.hr.filter(v => v !== null);
+        const minHr = Math.max(60, Math.floor((Math.min(...validHrs) - 10) / 10) * 10);
+        const maxHrScale = Math.ceil((Math.max(...validHrs) + 5) / 10) * 10;
+        const hrSpan = Math.max(20, maxHrScale - minHr);
+        const toYHr = hr => mT + plotH - ((Math.max(minHr, Math.min(maxHrScale, hr)) - minHr) / hrSpan) * plotH;
+
+        for (let t = 0; t <= 3; t++) {
+          const valHr = Math.round(maxHrScale - (hrSpan * t) / 3);
+          const y = mT + (plotH * t) / 3;
+          gridSvg += `<text x="${svgW - mR + 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="start" fill="#fb7185" font-size="10" font-weight="700">${valHr}</text>`;
+        }
+        const hrPts = [];
+        for (let i = 0; i < ch.distances.length; i++) {
+          if (ch.hr[i] !== null) hrPts.push([toX(ch.distances[i]), toYHr(ch.hr[i])]);
+        }
+        if (hrPts.length >= 2) {
+          hrPathSvg = `<path d="${buildSmoothSvgPath(hrPts)}" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-opacity="0.9" stroke-linejoin="round" stroke-linecap="round"/>`;
+        }
+      }
+
+      // 1st Half vs 2nd Half Pacing Box
+      let halfSplitHtml = '';
+      if (perf.firstHalf && perf.secondHalf) {
+        const diffSecPerUnit = (perf.secondHalf.paceSecPerKm - perf.firstHalf.paceSecPerKm) * (isMiles() ? (1 / KM_TO_MI) : 1);
+        const absDiff = Math.round(Math.abs(diffSecPerUnit));
+        let vClass = 'even', vText = `Even Split (±${absDiff}s/${distUnitLabel()})`;
+        if (diffSecPerUnit <= -4) { vClass = 'neg'; vText = `Negative Split (-${absDiff}s/${distUnitLabel()})`; }
+        else if (diffSecPerUnit >= 4) { vClass = 'pos'; vText = `Positive Split (+${absDiff}s/${distUnitLabel()})`; }
+        halfSplitHtml = `
+          <div class="cdd-split-compare">
+            <div class="cdd-split-half">
+              <small>1st Half (${fmtDistVal(perf.firstHalf.km, 1)})</small>
+              <strong>${formatPaceSec(perf.firstHalf.paceSecPerKm)}</strong>
+              <span>${formatDurationClock(perf.firstHalf.movingSec)} · GAP ${formatPaceSec(perf.firstHalf.gapSecPerKm)}${perf.firstHalf.avgHr ? ` · ${perf.firstHalf.avgHr} bpm` : ''}</span>
+            </div>
+            <div class="cdd-split-verdict ${vClass}">${vText}</div>
+            <div class="cdd-split-half right">
+              <small>2nd Half (${fmtDistVal(perf.secondHalf.km, 1)})</small>
+              <strong>${formatPaceSec(perf.secondHalf.paceSecPerKm)}</strong>
+              <span>${formatDurationClock(perf.secondHalf.movingSec)} · GAP ${formatPaceSec(perf.secondHalf.gapSecPerKm)}${perf.secondHalf.avgHr ? ` · ${perf.secondHalf.avgHr} bpm` : ''}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const fastP = fastestSplit ? fastestSplit.paceSecPerKm : perf.avgPaceSecPerKm;
+      const slowP = slowestSplit ? slowestSplit.paceSecPerKm : perf.avgPaceSecPerKm;
+      const splitSpan = Math.max(15, slowP - fastP);
+
+      const splitsRowsHtml = splits.map(sp => {
+        // Faster split -> longer bar
+        const barPct = Math.max(18, Math.min(100, Math.round(100 - ((sp.paceSecPerKm - fastP) / splitSpan) * 72)));
+        const isFast = fastestSplit && sp.index === fastestSplit.index;
+        const lbl = sp.isPartial ? `${fmtDistNum(sp.startKm, 1)}–${fmtDistNum(sp.endKm, 1)} ${distUnitLabel()}` : `${sp.index} ${distUnitLabel()}`;
+        const eleTxt = (sp.gainM > 0 || sp.lossM > 0)
+          ? `<span style="color:#16a34a;">+${Math.round(mToDisplay(sp.gainM))}</span> / <span style="color:#ea580c;">-${Math.round(mToDisplay(sp.lossM))}</span> ${eleUnitLabel()}`
+          : '—';
+        return `
+          <tr>
+            <td style="font-weight:800;">${lbl}${isFast ? ' <span class="cdd-tag-pill accent" style="margin:0 0 0 4px;">Fastest</span>' : ''}</td>
+            <td style="font-weight:900; color:#007aff;">${formatPaceSec(sp.paceSecPerKm)}</td>
+            <td style="font-weight:700; color:#0f766e;">${formatPaceSec(sp.gapSecPerKm)}</td>
+            <td>
+              <div class="cdd-split-bar-bg">
+                <div class="cdd-split-bar-fill" style="width:${barPct}%;${isFast ? ' background:linear-gradient(90deg,#16a34a,#34d399);' : ''}"></div>
+              </div>
+            </td>
+            <td style="font-weight:700; font-size:0.74rem;">${eleTxt}</td>
+            ${perf.hasHr ? `<td style="font-weight:800; color:#e11d48;">${sp.avgHr ? sp.avgHr + ' bpm' : '—'}</td>` : ''}
+          </tr>
+        `;
+      }).join('');
+
+      targetEl.innerHTML = `
+        <div class="cdd-card dark-stage">
+          <div class="cdd-card-title">
+            <span>Pace${perf.hasHr ? ' &amp; Heart Rate' : ''} Profile</span>
+            <span id="cdd-perf-readout" style="color:#38bdf8; text-transform:none; font-weight:800; font-size:0.78rem;">Avg ${formatPaceSec(perf.avgPaceSecPerKm)} · GAP ${formatPaceSec(perf.avgGapSecPerKm)}${perf.avgHr ? ` · ${perf.avgHr} bpm` : ''}</span>
+          </div>
+          <div id="cdd-perf-wrap" class="cdd-profile-wrap">
+            <div id="cdd-perf-tooltip" class="cdd-profile-tooltip"></div>
+            <svg id="cdd-perf-svg" width="100%" viewBox="0 0 ${svgW} ${svgH}" style="display:block; overflow:visible;">
+              <defs>
+                <linearGradient id="cdd-pace-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              ${gridSvg}
+              <path d="${paceFillD}" fill="url(#cdd-pace-grad)"/>
+              <path d="${gapPathD}" fill="none" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="4,3" stroke-opacity="0.85"/>
+              <path d="${pacePathD}" fill="none" stroke="#38bdf8" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+              ${hrPathSvg}
+              <line id="cdd-perf-cursor-line" x1="0" y1="${mT}" x2="0" y2="${mT + plotH}" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3,3" style="display:none;"/>
+              <circle id="cdd-perf-cursor-dot" cx="0" cy="0" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2" style="display:none;"/>
+            </svg>
+          </div>
+          <div class="cdd-legend-row" style="color:#94a3b8; padding-top:0;">
+            <span><span class="cdd-legend-swatch" style="background:#38bdf8;"></span>Pace (/${distUnitLabel()})</span>
+            <span><span class="cdd-legend-swatch" style="background:#2dd4bf;"></span>GAP (flat-equiv.)</span>
+            ${perf.hasHr ? `<span><span class="cdd-legend-swatch" style="background:#fb7185;"></span>Heart Rate (bpm)</span>` : ''}
+          </div>
+        </div>
+
+        ${halfSplitHtml}
+
+        <div class="cdd-card">
+          <div class="cdd-tabs-bar">
+            <div class="cdd-card-title" style="margin:0;">Splits Breakdown (${splits.length})</div>
+            ${perf.totalKm >= 15 ? `
+              <div class="cdd-seg-switch">
+                <button type="button" class="cdd-seg-btn ${cddSplitStepKm === 1 ? 'active' : ''}" onclick="setCddSplitStep(1)">Per 1 ${distUnitLabel()}</button>
+                <button type="button" class="cdd-seg-btn ${cddSplitStepKm === 5 ? 'active' : ''}" onclick="setCddSplitStep(5)">Per 5 ${distUnitLabel()}</button>
+              </div>
+            ` : ''}
+          </div>
+          <div class="cdd-splits-wrap">
+            <table class="cdd-splits-table">
+              <thead>
+                <tr>
+                  <th>Split</th>
+                  <th>Pace</th>
+                  <th>GAP</th>
+                  <th>Speed</th>
+                  <th>Elev +/-</th>
+                  ${perf.hasHr ? '<th>Avg HR</th>' : ''}
+                </tr>
+              </thead>
+              <tbody>${splitsRowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Wire interactive hover synced with map marker
+      const pSvg = document.getElementById('cdd-perf-svg');
+      const pWrap = document.getElementById('cdd-perf-wrap');
+      const cLine = document.getElementById('cdd-perf-cursor-line');
+      const cDot = document.getElementById('cdd-perf-cursor-dot');
+      const pTip = document.getElementById('cdd-perf-tooltip');
+      const pReadout = document.getElementById('cdd-perf-readout');
+
+      if (pSvg && cLine && cDot && pReadout) {
+        const defaultTxt = pReadout.textContent;
+        pSvg.addEventListener('pointermove', (e) => {
+          const rect = pSvg.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const svgX = ((e.clientX - rect.left) / rect.width) * svgW;
+          const clampedX = Math.max(mL, Math.min(mL + plotW, svgX));
+          const ratio = (clampedX - mL) / plotW;
+          const idx = Math.max(0, Math.min(ch.distances.length - 1, Math.round(ratio * (ch.distances.length - 1))));
+
+          const dKm = ch.distances[idx];
+          const paceS = ch.pace[idx];
+          const gapS = ch.gap[idx];
+          const hrV = ch.hr[idx];
+          const cy = toYPace(paceS);
+
+          cLine.setAttribute('x1', clampedX.toFixed(1));
+          cLine.setAttribute('x2', clampedX.toFixed(1));
+          cLine.style.display = 'block';
+          cDot.setAttribute('cx', clampedX.toFixed(1));
+          cDot.setAttribute('cy', cy.toFixed(1));
+          cDot.style.display = 'block';
+
+          const hrTxt = hrV ? ` · ${hrV} bpm` : '';
+          const txt = `${fmtDistVal(dKm, 1)} · ${formatPaceSec(paceS)} · GAP ${formatPaceSec(gapS)}${hrTxt}`;
+          pReadout.textContent = txt;
+
+          if (pTip && pWrap) {
+            pTip.textContent = txt;
+            const pxX = (clampedX / svgW) * rect.width;
+            pTip.style.left = `${Math.max(95, Math.min(rect.width - 95, pxX)).toFixed(1)}px`;
+            pTip.style.display = 'block';
+          }
+          if (onHoverCoords && ch.coords[idx]) onHoverCoords(ch.coords[idx]);
+        });
+
+        pSvg.addEventListener('pointerleave', () => {
+          cLine.style.display = 'none';
+          cDot.style.display = 'none';
+          if (pTip) pTip.style.display = 'none';
+          pReadout.textContent = defaultTxt;
+          if (onHoverCoords) onHoverCoords(null);
+        });
+      }
+    }
+
     function renderCourseDeepDiveAnalytics() {
       const container = document.getElementById('cdd-analytics-container');
+      const tabsEl = document.getElementById('cdd-main-tabs-container');
+      const heroEl = document.getElementById('cdd-hero-container');
       if (!container || !lastCourseAnalysisProfile) return;
-      const data = renderCourseDeepDiveInto(container, lastCourseAnalysisProfile, lastCourseAnalysisTotals, {
-        prefix: 'cdd',
-        heroTargetEl: document.getElementById('cdd-hero-container'),
-        onHoverCoords: (latLng) => {
-          if (!cddPreviewMap) return;
-          if (!latLng) {
-            if (cddHoverMarker) {
-              cddPreviewMap.removeLayer(cddHoverMarker);
-              cddHoverMarker = null;
-            }
-            return;
-          }
-          if (!cddHoverMarker) {
-            cddHoverMarker = L.circleMarker(latLng, {
-              radius: 7, fillColor: '#38bdf8', color: '#ffffff', weight: 2.5, fillOpacity: 1
-            }).addTo(cddPreviewMap);
-          } else {
-            cddHoverMarker.setLatLng(latLng);
-          }
+
+      const isCompletedRun = currentDetailItem && (currentDetailItem.status === 'done' || currentDetailItem.isMemorable);
+      const hasPerf = !!lastPerformanceTelemetry;
+
+      if (tabsEl) {
+        if (isCompletedRun) {
+          const perfPill = hasPerf ? `<span class="tab-pill-badge">${formatPaceSec(lastPerformanceTelemetry.avgPaceSecPerKm)}</span>` : '';
+          tabsEl.innerHTML = `
+            <div class="cdd-main-tabs">
+              <button type="button" class="cdd-main-tab ${cddMainTab === 'course' ? 'active' : ''}" onclick="setCddMainTab('course')">
+                ⛰️ Course &amp; Terrain
+              </button>
+              <button type="button" class="cdd-main-tab ${cddMainTab === 'performance' ? 'active' : ''}" onclick="setCddMainTab('performance')">
+                ⚡ Performance &amp; Pace ${perfPill}
+              </button>
+            </div>
+          `;
+        } else {
+          tabsEl.innerHTML = '';
+          cddMainTab = 'course';
         }
-      });
+      }
+
+      const hoverHandler = (latLng) => {
+        if (!cddPreviewMap) return;
+        if (!latLng) {
+          if (cddHoverMarker) {
+            cddPreviewMap.removeLayer(cddHoverMarker);
+            cddHoverMarker = null;
+          }
+          return;
+        }
+        if (!cddHoverMarker) {
+          cddHoverMarker = L.circleMarker(latLng, {
+            radius: 7, fillColor: '#38bdf8', color: '#ffffff', weight: 2.5, fillOpacity: 1
+          }).addTo(cddPreviewMap);
+        } else {
+          cddHoverMarker.setLatLng(latLng);
+        }
+      };
+
       const titleEl = document.getElementById('cdd-title');
       const subEl = document.getElementById('cdd-subtitle');
       if (titleEl) titleEl.textContent = currentDetailItem ? currentDetailItem.name : 'Course Deep-Dive';
+
+      if (cddMainTab === 'performance' && isCompletedRun) {
+        renderPerformanceTabInto(container, lastPerformanceTelemetry, {
+          heroTargetEl: heroEl,
+          onHoverCoords: hoverHandler
+        });
+        if (subEl && lastPerformanceTelemetry) {
+          subEl.textContent = `${fmtDistVal(lastPerformanceTelemetry.totalKm, 1)} · ${formatDurationClock(lastPerformanceTelemetry.movingSec)} · Avg ${formatPaceSec(lastPerformanceTelemetry.avgPaceSecPerKm)}${lastPerformanceTelemetry.avgHr ? ` · ${lastPerformanceTelemetry.avgHr} bpm` : ''}`;
+        }
+        return;
+      }
+
+      const data = renderCourseDeepDiveInto(container, lastCourseAnalysisProfile, lastCourseAnalysisTotals, {
+        prefix: 'cdd',
+        heroTargetEl: heroEl,
+        perfData: lastPerformanceTelemetry,
+        onHoverCoords: hoverHandler
+      });
       if (subEl && data) {
-        subEl.textContent = `${fmtDistVal(data.totalKm, 1)} · ${fmtEleVal(data.totalAscentM, { signed: true })} / ${fmtEleVal(data.totalDescentM, { negative: true })}`;
+        subEl.textContent = `${fmtDistVal(data.totalKm, 1)} · ${fmtEleVal(data.totalAscentM, { signed: true })} / ${fmtEleVal(data.totalDescentM, { negative: true })}${hasPerf ? ` · Avg ${formatPaceSec(lastPerformanceTelemetry.avgPaceSecPerKm)}` : ''}`;
       }
     }
 
@@ -10712,7 +11519,7 @@
       document.getElementById('label-course-satisfaction').textContent = '9 / 10';
       document.getElementById('form-importance').value = 5;
       document.getElementById('label-importance').textContent = '5 / 10';
-      document.getElementById('gpx-label').textContent = '📁 Drop watch track (.GPX) — auto-fills date, distance & climb';
+      document.getElementById('gpx-label').textContent = '📁 Drop watch file (.FIT or .GPX) — auto-fills date, time, pace, HR & climb';
       currentWizardStep = 1;
       document.getElementById('catalog-suggestions').style.display = 'none';
 
@@ -10910,7 +11717,27 @@
       resetActivityForm();
     }
 
-    document.getElementById('drop-gpx').addEventListener('click', () => document.getElementById('input-gpx').click());
+    (function initActivityTrackDropzone() {
+      const dz = document.getElementById('drop-gpx');
+      if (!dz) return;
+      dz.addEventListener('click', () => document.getElementById('input-gpx').click());
+      dz.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dz.style.background = '#eff6ff';
+        dz.style.borderColor = '#0284c7';
+      });
+      dz.addEventListener('dragleave', () => {
+        dz.style.background = '#f8fafc';
+        dz.style.borderColor = '#007aff';
+      });
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.style.background = '#f8fafc';
+        dz.style.borderColor = '#007aff';
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleGpxUpload(f);
+      });
+    })();
 
     let draggedPhotoIdx = null;
 
@@ -11157,76 +11984,452 @@
       if (uploadedCount > 0) showToast(`Added ${uploadedCount} photo${uploadedCount > 1 ? 's' : ''}!`, '📷');
     }
 
-    function handleGpxUpload(file) {
-      if (!file) return;
-      document.getElementById('gpx-label').textContent = 'Loading: ' + file.name;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const parser = new DOMParser();
-        const xml = parser.parseFromString(e.target.result, 'text/xml');
-        const trkpts = xml.querySelectorAll('trkpt');
-        if (trkpts.length === 0) { showToast('No trackpoints found in GPX.', '⚠️'); return; }
+    // === V76: ZERO-DEPENDENCY .FIT BINARY DECODER & ENHANCED .GPX TELEMETRY PARSER ===
+    function formatDurationClock(totalSec) {
+      if (totalSec == null || !isFinite(totalSec) || totalSec <= 0) return '';
+      const s = Math.round(totalSec);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const pad2 = n => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad2(m)}:${pad2(sec)}` : `${m}:${pad2(sec)}`;
+    }
 
-        let latlngs = [], rawElevations = [], totalDist = 0, totalEle = 0, prevEle = null;
-        for (let i = 0; i < trkpts.length; i++) {
-          const lat = parseFloat(trkpts[i].getAttribute('lat'));
-          const lon = parseFloat(trkpts[i].getAttribute('lon'));
-          const eleEl = trkpts[i].querySelector('ele');
-          if (eleEl && !isNaN(parseFloat(eleEl.textContent))) {
-            const ele = parseFloat(eleEl.textContent);
-            latlngs.push([Number(lat.toFixed(5)), Number(lon.toFixed(5)), Number(ele.toFixed(1))]);
-            rawElevations.push(ele);
-            if (prevEle !== null && ele > prevEle) totalEle += (ele - prevEle);
-            prevEle = ele;
-          } else {
-            latlngs.push([Number(lat.toFixed(5)), Number(lon.toFixed(5))]);
+    function formatPaceSec(secPerKm) {
+      if (!secPerKm || !isFinite(secPerKm) || secPerKm <= 0) return '—';
+      const secPerUnit = isMiles() ? (secPerKm / KM_TO_MI) : secPerKm;
+      const rounded = Math.round(secPerUnit);
+      const m = Math.floor(rounded / 60);
+      const s = rounded % 60;
+      return `${m}:${String(s).padStart(2, '0')} /${distUnitLabel()}`;
+    }
+
+    function downsampleTelemetryTrack(points, maxPoints = 1800) {
+      if (!Array.isArray(points) || points.length <= maxPoints) return points || [];
+      const out = [];
+      const n = points.length;
+      for (let i = 0; i < maxPoints; i++) {
+        const idx = Math.min(n - 1, Math.round((i * (n - 1)) / (maxPoints - 1)));
+        out.push(points[idx]);
+      }
+      return out;
+    }
+
+    function trimTrailingNulls(pt) {
+      const copy = [...pt];
+      while (copy.length > 2 && copy[copy.length - 1] === null) copy.pop();
+      return copy;
+    }
+
+    function parseFitArrayBuffer(arrayBuffer) {
+      const view = new DataView(arrayBuffer);
+      if (view.byteLength < 14) throw new Error('File too small to be a valid FIT file.');
+      const headerSize = view.getUint8(0);
+      const dataSize = view.getUint32(4, true);
+      const sig = String.fromCharCode(view.getUint8(8), view.getUint8(9), view.getUint8(10), view.getUint8(11));
+      if (sig !== '.FIT') throw new Error('Invalid FIT header signature.');
+
+      const dataEnd = Math.min(view.byteLength, headerSize + dataSize);
+      const FIT_EPOCH_MS = Date.UTC(1989, 11, 31, 0, 0, 0);
+      const SEMI_TO_DEG = 180 / 2147483648;
+      const localDefs = {};
+      let lastTimestamp = 0;
+
+      const readScalar = (offset, baseType, littleEndian) => {
+        switch (baseType) {
+          case 0x00: case 0x02: case 0x0A: case 0x0D: {
+            const v = view.getUint8(offset);
+            const inv = baseType === 0x0A ? 0x00 : 0xFF;
+            return v === inv ? null : v;
           }
-
-          if (i > 0) {
-            const prev = latlngs[i - 1];
-            const rad = Math.PI / 180;
-            const dLat = (lat - prev[0]) * rad;
-            const dLon = (lon - prev[1]) * rad;
-            const a = Math.sin(dLat / 2)**2 + Math.cos(prev[0] * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2)**2;
-            totalDist += 6371 * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+          case 0x01: {
+            const v = view.getInt8(offset);
+            return v === 0x7F ? null : v;
           }
+          case 0x83: {
+            const v = view.getInt16(offset, littleEndian);
+            return v === 0x7FFF ? null : v;
+          }
+          case 0x84: case 0x8B: {
+            const v = view.getUint16(offset, littleEndian);
+            const inv = baseType === 0x8B ? 0x0000 : 0xFFFF;
+            return v === inv ? null : v;
+          }
+          case 0x85: {
+            const v = view.getInt32(offset, littleEndian);
+            return v === 0x7FFFFFFF ? null : v;
+          }
+          case 0x86: case 0x8C: {
+            const v = view.getUint32(offset, littleEndian);
+            const inv = baseType === 0x8C ? 0x00000000 : 0xFFFFFFFF;
+            return v === inv ? null : v;
+          }
+          case 0x88: {
+            const v = view.getFloat32(offset, littleEndian);
+            return isNaN(v) ? null : v;
+          }
+          case 0x89: {
+            const v = view.getFloat64(offset, littleEndian);
+            return isNaN(v) ? null : v;
+          }
+          default:
+            return null;
         }
+      };
 
-        if (rawElevations.length > 5) {
-          const step = Math.max(1, Math.floor(rawElevations.length / 150));
-          parsedElevationSample = rawElevations.filter((_, idx) => idx % step === 0);
+      const baseTypeSize = (bt) => {
+        switch (bt) {
+          case 0x00: case 0x01: case 0x02: case 0x07: case 0x0A: case 0x0D: return 1;
+          case 0x83: case 0x84: case 0x8B: return 2;
+          case 0x85: case 0x86: case 0x88: case 0x8C: return 4;
+          case 0x89: case 0x8E: case 0x8F: case 0x90: return 8;
+          default: return 1;
         }
+      };
 
-        // Extract activity date from GPX (<trkpt><time>, <metadata><time>, or any <time>)
-        let extractedIsoDate = null;
-        const timeEl = xml.querySelector('trkpt > time') || xml.querySelector('metadata > time') || xml.querySelector('time');
-        if (timeEl && timeEl.textContent) {
-          const rawTime = timeEl.textContent.trim();
-          const dateMatch = rawTime.match(/^(\d{4}-\d{2}-\d{2})/);
-          if (dateMatch) {
-            extractedIsoDate = dateMatch[1];
+      const rawRecords = [];
+      let sessionInfo = null;
+      let offset = headerSize;
+
+      while (offset < dataEnd) {
+        const hdr = view.getUint8(offset++);
+        if ((hdr & 0x80) === 0x80) {
+          // Compressed timestamp header
+          const localNum = (hdr >> 5) & 0x03;
+          const timeOffset = hdr & 0x1F;
+          const def = localDefs[localNum];
+          if (!def) break;
+          if (timeOffset >= (lastTimestamp & 0x1F)) {
+            lastTimestamp = (lastTimestamp & ~0x1F) + timeOffset;
           } else {
-            const parsedDt = new Date(rawTime);
-            if (!isNaN(parsedDt.getTime())) {
-              const pad2 = n => String(n).padStart(2, '0');
-              extractedIsoDate = `${parsedDt.getFullYear()}-${pad2(parsedDt.getMonth() + 1)}-${pad2(parsedDt.getDate())}`;
+            lastTimestamp = (lastTimestamp & ~0x1F) + timeOffset + 32;
+          }
+          const rec = { _ts: lastTimestamp };
+          for (const fld of def.fields) {
+            if (offset + fld.size > dataEnd) break;
+            if (def.globalNum === 20 || def.globalNum === 18) {
+              const unitSz = baseTypeSize(fld.baseType);
+              if (fld.size === unitSz) {
+                const v = readScalar(offset, fld.baseType, def.littleEndian);
+                if (v !== null) rec[fld.num] = v;
+              }
+            }
+            offset += fld.size;
+          }
+          offset += def.devSize;
+          if (def.globalNum === 20) rawRecords.push(rec);
+          else if (def.globalNum === 18) sessionInfo = rec;
+        } else if ((hdr & 0x40) === 0x40) {
+          // Definition message
+          const hasDev = (hdr & 0x20) !== 0;
+          const localNum = hdr & 0x0F;
+          if (offset + 5 > dataEnd) break;
+          offset += 1; // reserved
+          const arch = view.getUint8(offset++);
+          const littleEndian = arch === 0;
+          const globalNum = view.getUint16(offset, littleEndian);
+          offset += 2;
+          const numFields = view.getUint8(offset++);
+          const fields = [];
+          for (let i = 0; i < numFields; i++) {
+            if (offset + 3 > dataEnd) break;
+            fields.push({
+              num: view.getUint8(offset),
+              size: view.getUint8(offset + 1),
+              baseType: view.getUint8(offset + 2)
+            });
+            offset += 3;
+          }
+          let devSize = 0;
+          if (hasDev && offset < dataEnd) {
+            const numDev = view.getUint8(offset++);
+            for (let i = 0; i < numDev; i++) {
+              if (offset + 3 > dataEnd) break;
+              devSize += view.getUint8(offset + 1);
+              offset += 3;
             }
           }
+          localDefs[localNum] = { globalNum, littleEndian, fields, devSize };
+        } else {
+          // Normal data message
+          const localNum = hdr & 0x0F;
+          const def = localDefs[localNum];
+          if (!def) break;
+          const rec = {};
+          for (const fld of def.fields) {
+            if (offset + fld.size > dataEnd) break;
+            if (def.globalNum === 20 || def.globalNum === 18) {
+              const unitSz = baseTypeSize(fld.baseType);
+              if (fld.size === unitSz) {
+                const v = readScalar(offset, fld.baseType, def.littleEndian);
+                if (v !== null) rec[fld.num] = v;
+              }
+            }
+            offset += fld.size;
+          }
+          offset += def.devSize;
+          if (rec[253] != null) lastTimestamp = rec[253];
+          if (def.globalNum === 20) rawRecords.push(rec);
+          else if (def.globalNum === 18) sessionInfo = rec;
         }
-        if (extractedIsoDate) {
-          document.getElementById('form-date').value = extractedIsoDate;
+      }
+
+      // Build track points [lat, lon, ele, sec, hr, cad]
+      const points = [];
+      let startTs = null;
+      let totalDistKm = 0;
+      let totalAscentM = 0;
+      let prevLat = null, prevLon = null, prevEle = null;
+      let hasHr = false, hasCad = false, hasTime = false;
+
+      for (const r of rawRecords) {
+        if (r[0] == null || r[1] == null) continue;
+        const lat = r[0] * SEMI_TO_DEG;
+        const lon = r[1] * SEMI_TO_DEG;
+        if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
+        if (lat === 0 && lon === 0) continue;
+
+        let ele = null;
+        if (r[78] != null) ele = r[78] / 5 - 500;
+        else if (r[2] != null) ele = r[2] / 5 - 500;
+        if (ele !== null && (ele < -600 || ele > 9500)) ele = null;
+
+        const ts = r[253] != null ? r[253] : r._ts;
+        let sec = null;
+        if (ts != null && ts > 0) {
+          if (startTs === null) startTs = ts;
+          sec = Math.max(0, ts - startTs);
+          hasTime = true;
         }
 
-        parsedGpxCoords = latlngs.length > 4000
-          ? simplifyRouteDouglasPeucker(latlngs, 2.0, 4000)
-          : latlngs;
-        parsedCenterCoords = parsedGpxCoords[0];
-        document.getElementById('form-distance').value = totalDist.toFixed(1) + ' km';
-        document.getElementById('form-elevation').value = '+' + Math.round(totalEle) + ' m';
-        document.getElementById('gpx-label').textContent = `Loaded track (${latlngs.length} pts, ${totalDist.toFixed(1)} km)`;
-        showToast(extractedIsoDate ? `GPX route, elevation & date (${extractedIsoDate}) parsed!` : 'GPX route & elevation parsed!', '📍');
+        const hr = (r[3] != null && r[3] > 25 && r[3] < 240) ? Math.round(r[3]) : null;
+        if (hr !== null) hasHr = true;
+
+        let cad = null;
+        if (r[4] != null && r[4] > 0 && r[4] < 250) {
+          const rawCad = r[4] + (r[53] != null ? r[53] / 128 : 0);
+          cad = Math.round(rawCad < 130 ? rawCad * 2 : rawCad);
+          hasCad = true;
+        }
+
+        if (prevLat !== null) {
+          const rad = Math.PI / 180;
+          const dLat = (lat - prevLat) * rad;
+          const dLon = (lon - prevLon) * rad;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos(prevLat * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2) ** 2;
+          totalDistKm += 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+        if (ele !== null && prevEle !== null && ele > prevEle) {
+          totalAscentM += (ele - prevEle);
+        }
+        prevLat = lat;
+        prevLon = lon;
+        if (ele !== null) prevEle = ele;
+
+        points.push(trimTrailingNulls([
+          Number(lat.toFixed(5)),
+          Number(lon.toFixed(5)),
+          ele !== null ? Number(ele.toFixed(1)) : null,
+          sec !== null ? Number(sec.toFixed(1)) : null,
+          hr,
+          cad
+        ]));
+      }
+
+      if (points.length < 2) throw new Error('No GPS trackpoints found in FIT file.');
+
+      // Prefer session summary metrics when available
+      if (sessionInfo) {
+        if (sessionInfo[9] != null && sessionInfo[9] > 0) totalDistKm = sessionInfo[9] / 100000;
+        if (sessionInfo[22] != null && sessionInfo[22] > 0) totalAscentM = sessionInfo[22];
+      }
+
+      let isoDate = null;
+      const refTs = (sessionInfo && sessionInfo[2]) || startTs;
+      if (refTs && refTs > 0) {
+        const dt = new Date(FIT_EPOCH_MS + refTs * 1000);
+        if (!isNaN(dt.getTime())) {
+          const pad2 = n => String(n).padStart(2, '0');
+          isoDate = `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+        }
+      }
+
+      const timerSec = (sessionInfo && sessionInfo[8] != null && sessionInfo[8] > 0)
+        ? sessionInfo[8] / 1000
+        : (sessionInfo && sessionInfo[7] != null && sessionInfo[7] > 0)
+          ? sessionInfo[7] / 1000
+          : (hasTime && points[points.length - 1][3] > 0 ? points[points.length - 1][3] : null);
+
+      return {
+        points,
+        totalDistKm,
+        totalAscentM,
+        isoDate,
+        durationSec: timerSec,
+        hasTime,
+        hasHr,
+        hasCad
       };
-      reader.readAsText(file);
+    }
+
+    function parseGpxText(xmlText) {
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(xmlText, 'text/xml');
+      const trkpts = xml.querySelectorAll('trkpt');
+      if (trkpts.length === 0) throw new Error('No trackpoints found in GPX.');
+
+      const points = [];
+      let totalDistKm = 0, totalAscentM = 0, prevEle = null;
+      let startMs = null;
+      let hasTime = false, hasHr = false, hasCad = false;
+
+      const findExtNum = (ptEl, tagNames) => {
+        const ext = ptEl.querySelector('extensions');
+        if (!ext) return null;
+        const all = ext.getElementsByTagName('*');
+        for (let j = 0; j < all.length; j++) {
+          const ln = (all[j].localName || all[j].tagName || '').toLowerCase();
+          if (tagNames.includes(ln)) {
+            const val = parseFloat(all[j].textContent);
+            if (!isNaN(val)) return val;
+          }
+        }
+        return null;
+      };
+
+      for (let i = 0; i < trkpts.length; i++) {
+        const pt = trkpts[i];
+        const lat = parseFloat(pt.getAttribute('lat'));
+        const lon = parseFloat(pt.getAttribute('lon'));
+        if (isNaN(lat) || isNaN(lon)) continue;
+
+        const eleEl = pt.querySelector('ele');
+        const ele = (eleEl && !isNaN(parseFloat(eleEl.textContent))) ? parseFloat(eleEl.textContent) : null;
+        if (ele !== null) {
+          if (prevEle !== null && ele > prevEle) totalAscentM += (ele - prevEle);
+          prevEle = ele;
+        }
+
+        const timeEl = pt.querySelector('time');
+        let sec = null;
+        if (timeEl && timeEl.textContent) {
+          const ms = Date.parse(timeEl.textContent.trim());
+          if (!isNaN(ms)) {
+            if (startMs === null) startMs = ms;
+            sec = Math.max(0, (ms - startMs) / 1000);
+            hasTime = true;
+          }
+        }
+
+        const rawHr = findExtNum(pt, ['hr', 'heartrate', 'heart_rate']);
+        const hr = (rawHr !== null && rawHr > 25 && rawHr < 240) ? Math.round(rawHr) : null;
+        if (hr !== null) hasHr = true;
+
+        const rawCad = findExtNum(pt, ['cad', 'cadence', 'runcadence']);
+        const cad = (rawCad !== null && rawCad > 0 && rawCad < 250) ? Math.round(rawCad < 130 ? rawCad * 2 : rawCad) : null;
+        if (cad !== null) hasCad = true;
+
+        if (points.length > 0) {
+          const prev = points[points.length - 1];
+          const rad = Math.PI / 180;
+          const dLat = (lat - prev[0]) * rad;
+          const dLon = (lon - prev[1]) * rad;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos(prev[0] * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2) ** 2;
+          totalDistKm += 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        points.push(trimTrailingNulls([
+          Number(lat.toFixed(5)),
+          Number(lon.toFixed(5)),
+          ele !== null ? Number(ele.toFixed(1)) : null,
+          sec !== null ? Number(sec.toFixed(1)) : null,
+          hr,
+          cad
+        ]));
+      }
+
+      let isoDate = null;
+      const firstTimeEl = xml.querySelector('trkpt > time') || xml.querySelector('metadata > time') || xml.querySelector('time');
+      if (firstTimeEl && firstTimeEl.textContent) {
+        const rawTime = firstTimeEl.textContent.trim();
+        const dateMatch = rawTime.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (dateMatch) {
+          isoDate = dateMatch[1];
+        } else {
+          const parsedDt = new Date(rawTime);
+          if (!isNaN(parsedDt.getTime())) {
+            const pad2 = n => String(n).padStart(2, '0');
+            isoDate = `${parsedDt.getFullYear()}-${pad2(parsedDt.getMonth() + 1)}-${pad2(parsedDt.getDate())}`;
+          }
+        }
+      }
+
+      const lastPt = points[points.length - 1];
+      const durationSec = (hasTime && lastPt && lastPt.length >= 4 && lastPt[3] > 60) ? lastPt[3] : null;
+
+      return { points, totalDistKm, totalAscentM, isoDate, durationSec, hasTime, hasHr, hasCad };
+    }
+
+    function handleGpxUpload(file) {
+      if (!file) return;
+      const isFit = file.name.toLowerCase().endsWith('.fit');
+      document.getElementById('gpx-label').textContent = 'Loading: ' + file.name;
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        try {
+          const parsed = isFit ? parseFitArrayBuffer(e.target.result) : parseGpxText(e.target.result);
+          const pts = parsed.points;
+          if (!pts || pts.length < 2) {
+            showToast('No trackpoints found in file.', '⚠️');
+            return;
+          }
+
+          // Preserve telemetry columns with smart downsampling for long ultra tracks
+          if (parsed.hasTime || parsed.hasHr || parsed.hasCad) {
+            parsedGpxCoords = downsampleTelemetryTrack(pts, 1800);
+          } else {
+            parsedGpxCoords = pts.length > 4000 ? simplifyRouteDouglasPeucker(pts, 2.0, 4000) : pts;
+          }
+          parsedCenterCoords = [parsedGpxCoords[0][0], parsedGpxCoords[0][1]];
+
+          const rawElevs = pts.map(p => p[2]).filter(v => typeof v === 'number' && !isNaN(v));
+          if (rawElevs.length > 5) {
+            const step = Math.max(1, Math.floor(rawElevs.length / 150));
+            parsedElevationSample = rawElevs.filter((_, idx) => idx % step === 0);
+          }
+
+          if (parsed.isoDate) {
+            document.getElementById('form-date').value = parsed.isoDate;
+          }
+          document.getElementById('form-distance').value = parsed.totalDistKm.toFixed(1) + ' km';
+          if (parsed.totalAscentM > 0) {
+            document.getElementById('form-elevation').value = '+' + Math.round(parsed.totalAscentM) + ' m';
+          }
+          const finishInput = document.getElementById('form-finish-simple');
+          if (finishInput && !finishInput.value.trim() && parsed.durationSec && parsed.durationSec >= 60) {
+            finishInput.value = formatDurationClock(parsed.durationSec);
+          }
+
+          const extras = [];
+          if (parsed.hasTime) extras.push('pace');
+          if (parsed.hasHr) extras.push('HR');
+          if (parsed.hasCad) extras.push('cadence');
+          const extraTxt = extras.length ? ` · ${extras.join(' + ')}` : '';
+          document.getElementById('gpx-label').textContent = `✅ ${isFit ? 'FIT' : 'GPX'} loaded (${parsed.totalDistKm.toFixed(1)} km${extraTxt})`;
+          showToast(
+            `${isFit ? 'FIT' : 'GPX'} telemetry parsed${parsed.isoDate ? ' (' + parsed.isoDate + ')' : ''}${extraTxt}!`,
+            isFit ? '⌚' : '📍'
+          );
+        } catch (err) {
+          console.error('Track parse error:', err);
+          document.getElementById('gpx-label').textContent = '📁 Drop watch file (.FIT or .GPX) — auto-fills date, time, pace, HR & climb';
+          showToast(`Could not parse ${isFit ? 'FIT' : 'GPX'} file: ${err.message}`, '⚠️');
+        }
+      };
+
+      if (isFit) reader.readAsArrayBuffer(file);
+      else reader.readAsText(file);
     }
 
     async function saveActivityToSupabase() {
