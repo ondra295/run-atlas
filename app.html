@@ -1353,23 +1353,46 @@
       background: #007aff; color: #ffffff;
     }
 
-    /* === V57: PROMINENT RIGHT FLOATING COURSE DEEP-DIVE BUTTON === */
-    #btn-course-deepdive {
+    /* === V57 / V81: TOP-RIGHT FLOATING ANALYSIS BUTTONS (COURSE & TERRAIN + MY PERFORMANCE) === */
+    #cdd-top-actions {
       position: absolute; top: 86px; right: 14px; z-index: 1200;
-      display: none; align-items: center; gap: 9px;
-      padding: 10px 16px; border-radius: 12px;
-      background: linear-gradient(135deg, #007aff 0%, #0284c7 100%);
+      display: none; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+      pointer-events: none;
+    }
+    #btn-course-deepdive,
+    #btn-my-performance {
+      pointer-events: auto;
+      display: none; align-items: center; gap: 8px;
+      padding: 10px 15px; border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff;
-      font-size: 0.82rem; font-weight: 800; letter-spacing: 0.2px;
-      box-shadow: 0 10px 26px rgba(0, 122, 255, 0.44), 0 2px 6px rgba(15, 23, 42, 0.25);
+      font-size: 0.81rem; font-weight: 800; letter-spacing: 0.15px;
       cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      white-space: nowrap;
+    }
+    #btn-course-deepdive {
+      background: linear-gradient(135deg, #007aff 0%, #0284c7 100%);
+      box-shadow: 0 10px 26px rgba(0, 122, 255, 0.44), 0 2px 6px rgba(15, 23, 42, 0.25);
     }
     #btn-course-deepdive:hover {
       transform: translateY(-2px);
       filter: brightness(1.06);
       box-shadow: 0 14px 32px rgba(0, 122, 255, 0.56), 0 4px 10px rgba(15, 23, 42, 0.3);
     }
-    #btn-course-deepdive:active { transform: translateY(0); }
+    #btn-my-performance {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      box-shadow: 0 10px 26px rgba(5, 150, 105, 0.42), 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+    #btn-my-performance:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 32px rgba(5, 150, 105, 0.54), 0 4px 10px rgba(15, 23, 42, 0.3);
+    }
+    #btn-course-deepdive:active,
+    #btn-my-performance:active { transform: translateY(0); }
+    .perf-btn-pace-pill {
+      font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+      background: rgba(15, 23, 42, 0.28); color: #ecfdf5; font-variant-numeric: tabular-nums;
+    }
 
     /* === V57: COURSE DEEP-DIVE MODAL (RUNNING ATLAS NATIVE DESIGN) === */
     #course-deepdive-modal {
@@ -1764,7 +1787,8 @@
       .cdd-kpi-3, .cdd-3col-grid, .cdd-effort-layout, .cdd-effort-tiles { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
-      #btn-course-deepdive { top: 84px; right: 10px; padding: 8px 12px; font-size: 0.74rem; }
+      #cdd-top-actions { top: 84px; right: 10px; gap: 6px; }
+      #btn-course-deepdive, #btn-my-performance { padding: 8px 11px; font-size: 0.73rem; }
       .cdd-body { padding: 14px; }
     }
 
@@ -2068,11 +2092,15 @@
       #hud-gradient-box {
         display: none !important;
       }
-      #btn-course-deepdive {
+      #cdd-top-actions {
         top: 12px;
         right: 62px;
-        padding: 8px 13px;
-        font-size: 0.78rem;
+        gap: 6px;
+      }
+      #btn-course-deepdive,
+      #btn-my-performance {
+        padding: 8px 12px;
+        font-size: 0.76rem;
       }
       #floating-hud-panel {
         bottom: 12px;
@@ -2344,11 +2372,15 @@
       }
     }
     @media (max-width: 768px) {
-      #btn-course-deepdive {
+      #cdd-top-actions {
         top: 10px;
         right: 58px;
-        padding: 7px 11px;
-        font-size: 0.74rem;
+        gap: 5px;
+      }
+      #btn-course-deepdive,
+      #btn-my-performance {
+        padding: 7px 10px;
+        font-size: 0.72rem;
       }
     }
   </style>
@@ -2546,14 +2578,23 @@
         <!-- LEFT FLOATING GRADIENT BREAKDOWN BOX (GPX ONLY) -->
         <div id="hud-gradient-box"></div>
 
-        <!-- RIGHT FLOATING COURSE DEEP-DIVE BUTTON (GPX ONLY) -->
-        <button type="button" id="btn-course-deepdive" onclick="openCourseDeepDiveModal()" title="Open full GPX terrain, climbs &amp; effort breakdown">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 18 L9.5 7.5 L14 14 L17 10.5 L21 18 Z"></path>
-            <line x1="2.5" y1="21" x2="21.5" y2="21" stroke-opacity="0.7"></line>
-          </svg>
-          <span>Course Deep-Dive</span>
-        </button>
+        <!-- RIGHT FLOATING ANALYSIS BUTTONS (COURSE & TERRAIN + MY PERFORMANCE) -->
+        <div id="cdd-top-actions">
+          <button type="button" id="btn-course-deepdive" onclick="openCourseDeepDiveModal('course')" title="Open Course &amp; Terrain Analysis (climbs, descents, effort &amp; gradient matrix)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18 L9.5 7.5 L14 14 L17 10.5 L21 18 Z"></path>
+              <line x1="2.5" y1="21" x2="21.5" y2="21" stroke-opacity="0.7"></line>
+            </svg>
+            <span>Course &amp; Terrain Analysis</span>
+          </button>
+          <button type="button" id="btn-my-performance" onclick="openCourseDeepDiveModal('performance')" title="Open My Performance (pace, GAP, heart rate, splits &amp; climb effort)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>My Performance</span>
+            <span id="btn-my-perf-pace" class="perf-btn-pace-pill" style="display:none;"></span>
+          </button>
+        </div>
 
         <!-- FLOATING TELEMETRY HUD -->
         <div id="floating-hud-panel">
@@ -4586,25 +4627,186 @@
       }
     }
 
+    // === V81: PERSISTENT INDEXEDDB ROUTE CACHE + DEDUPED PREFETCH ===
+    let routeIdbPromise = null;
+    const routeFetchInFlight = new Map();
+    const detailMetaInFlight = new Map();
+    const preloadedImageUrls = new Set();
+    let dbStage2Complete = false;
+
+    function openRouteCacheDB() {
+      if (routeIdbPromise) return routeIdbPromise;
+      if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+      routeIdbPromise = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open('runatlas_routes_idb_v1', 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('routes')) {
+              db.createObjectStore('routes');
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+      return routeIdbPromise;
+    }
+
+    async function idbGetRoute(raceId) {
+      const db = await openRouteCacheDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction('routes', 'readonly');
+          const req = tx.objectStore('routes').get(String(raceId));
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function idbPutRoute(raceId, coords) {
+      if (!Array.isArray(coords) || coords.length < 2) return;
+      const db = await openRouteCacheDB();
+      if (!db) return;
+      try {
+        const tx = db.transaction('routes', 'readwrite');
+        tx.objectStore('routes').put(coords, String(raceId));
+      } catch (e) {}
+    }
+
+    async function idbDeleteRoute(raceId) {
+      const db = await openRouteCacheDB();
+      if (!db) return;
+      try {
+        const tx = db.transaction('routes', 'readwrite');
+        tx.objectStore('routes').delete(String(raceId));
+      } catch (e) {}
+    }
+
+    function preloadImageUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return;
+      const { cleanUrl } = parsePhotoUrlWithPos(rawUrl);
+      if (!cleanUrl || preloadedImageUrls.has(cleanUrl)) return;
+      preloadedImageUrls.add(cleanUrl);
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = cleanUrl;
+    }
+
+    let hoverPrefetchTimer = null;
+    function schedulePrefetchRaceAssets(item) {
+      if (!item || !item.id || isDemoMode) return;
+      // Preload cover photo immediately (cheap & uses browser HTTP cache)
+      const photos = getItemPhotos(item);
+      if (photos.length > 0) preloadImageUrl(photos[0]);
+
+      if (zavodniTrasy[item.id] || routeFetchChecked.has(String(item.id))) return;
+      if (hoverPrefetchTimer) clearTimeout(hoverPrefetchTimer);
+      hoverPrefetchTimer = setTimeout(() => {
+        ensureRouteLoaded(item.id).catch(() => {});
+      }, 90);
+    }
+
+    function cancelPrefetchRaceAssets() {
+      if (hoverPrefetchTimer) {
+        clearTimeout(hoverPrefetchTimer);
+        hoverPrefetchTimer = null;
+      }
+    }
+
     async function ensureRouteLoaded(raceId) {
       const key = String(raceId);
       if (zavodniTrasy[raceId]) return zavodniTrasy[raceId];
-      if (isDemoMode || routeFetchChecked.has(key)) return null;
-      routeFetchChecked.add(key);
-      try {
-        const { data, error } = await supabaseClient
-          .from('races')
-          .select('route_coords')
-          .eq('id', raceId)
-          .single();
-        if (!error && data && Array.isArray(data.route_coords) && data.route_coords.length >= 2) {
-          zavodniTrasy[raceId] = data.route_coords;
-          return data.route_coords;
+      if (isDemoMode) return null;
+      if (routeFetchInFlight.has(key)) return routeFetchInFlight.get(key);
+      if (routeFetchChecked.has(key)) return null;
+
+      const p = (async () => {
+        // 1. Check persistent IndexedDB cache first (~2-5 ms)
+        const cachedCoords = await idbGetRoute(raceId);
+        if (Array.isArray(cachedCoords) && cachedCoords.length >= 2) {
+          zavodniTrasy[raceId] = cachedCoords;
+          routeFetchChecked.add(key);
+          return cachedCoords;
         }
-      } catch (e) {
-        console.warn('Lazy GPX load failed:', e);
+
+        // 2. Fetch single race route_coords from Supabase
+        routeFetchChecked.add(key);
+        try {
+          const { data, error } = await supabaseClient
+            .from('races')
+            .select('route_coords')
+            .eq('id', raceId)
+            .single();
+          if (!error && data && Array.isArray(data.route_coords) && data.route_coords.length >= 2) {
+            zavodniTrasy[raceId] = data.route_coords;
+            idbPutRoute(raceId, data.route_coords);
+            return data.route_coords;
+          }
+        } catch (e) {
+          console.warn('Lazy GPX load failed:', e);
+        }
+        return null;
+      })();
+
+      routeFetchInFlight.set(key, p);
+      try {
+        return await p;
+      } finally {
+        routeFetchInFlight.delete(key);
       }
-      return null;
+    }
+
+    async function ensureRaceDetailsFast(item) {
+      if (!item || !item.id || isDemoMode || dbStage2Complete || !item._fastBootOnly) return null;
+      const key = String(item.id);
+      if (detailMetaInFlight.has(key)) return detailMetaInFlight.get(key);
+      const p = (async () => {
+        try {
+          const cols = ['id', 'why', 'notes', 'qualification', 'images', 'image_url', 'placement', 'satisfaction', 'course_satisfaction', 'expectations', 'logistics_transport'];
+          let safeCols = [...cols];
+          try {
+            const bad = JSON.parse(localStorage.getItem('runatlas_missing_cols_v1') || '[]');
+            if (Array.isArray(bad) && bad.length) safeCols = safeCols.filter(c => !bad.includes(c));
+          } catch (e) {}
+          const { data, error } = await supabaseClient
+            .from('races')
+            .select(safeCols.join(', '))
+            .eq('id', item.id)
+            .single();
+          if (error || !data) return null;
+          const patched = {
+            ...item,
+            why: data.why,
+            notes: data.notes,
+            qualification: data.qualification || null,
+            images: data.images || (data.image_url ? [data.image_url] : []),
+            image_url: data.image_url || (data.images && data.images[0]) || null,
+            placement: data.placement,
+            satisfaction: data.satisfaction || item.satisfaction || 8,
+            course_satisfaction: data.course_satisfaction || item.course_satisfaction || 9,
+            expectations: data.expectations,
+            logisticsTransport: data.logistics_transport,
+            _fastBootOnly: false
+          };
+          races = races.map(r => String(r.id) === key ? patched : r);
+          return patched;
+        } catch (e) {
+          return null;
+        }
+      })();
+      detailMetaInFlight.set(key, p);
+      try {
+        return await p;
+      } finally {
+        detailMetaInFlight.delete(key);
+      }
     }
 
     async function loadActivitiesFromDB(userId, { progressive = false } = {}) {
@@ -4613,7 +4815,7 @@
         if (progressive && races.length === 0) {
           const fastRes = await queryRacesSafeColumns(userId, FAST_BOOT_RACE_COLUMNS);
           if (!fastRes.error && Array.isArray(fastRes.data) && fastRes.data.length > 0) {
-            const fastMapped = fastRes.data.map(mapDbRaceRow);
+            const fastMapped = fastRes.data.map(r => ({ ...mapDbRaceRow(r), _fastBootOnly: true }));
             plannedExpeditions = fastMapped.filter(r => r.status === 'expedition');
             races = fastMapped.filter(r => r.status !== 'expedition');
             renderAll();
@@ -4642,6 +4844,7 @@
           });
         }
 
+        dbStage2Complete = true;
         saveActivitiesToCache(userId, races, plannedExpeditions);
       } catch (err) {
         console.error('Data error:', err);
@@ -4878,6 +5081,7 @@
             const { error } = await supabaseClient.from('races').delete().eq('id', targetId).eq('user_id', currentUser.id);
             if (error) throw error;
             delete zavodniTrasy[targetId];
+            idbDeleteRoute(targetId);
             delete elevationProfiles[targetId];
             exitDetailView();
             await loadActivitiesFromDB(currentUser.id);
@@ -5333,6 +5537,8 @@
             ${rightPill}
           </div>
         `;
+        card.onmouseenter = () => schedulePrefetchRaceAssets(item);
+        card.onmouseleave = cancelPrefetchRaceAssets;
         card.onclick = () => showDetail(item);
         return card;
       }
@@ -5369,6 +5575,8 @@
           </div>
         </div>
       `;
+      card.onmouseenter = () => schedulePrefetchRaceAssets(item);
+      card.onmouseleave = cancelPrefetchRaceAssets;
       card.onclick = () => showDetail(item);
       return card;
     }
@@ -5666,6 +5874,8 @@
           const { icon, zIndexOffset } = buildPinIconForItem(item, 1);
           const marker = L.marker(item.coords, { icon, zIndexOffset }).addTo(markerLayerGroup);
           marker.bindTooltip(`<b>${item.name}</b><br>${item.distance || ''} &bull; ${item.surfaceLabel || ''}`, { offset: [0, -24], direction: 'top' });
+          marker.on('mouseover', () => schedulePrefetchRaceAssets(item));
+          marker.on('mouseout', cancelPrefetchRaceAssets);
           marker.on('click', () => showDetail(item));
           return;
         }
@@ -6169,8 +6379,12 @@
       if (elevBox) { elevBox.style.display = 'none'; elevBox.innerHTML = ''; }
       const gradBox = document.getElementById('hud-gradient-box');
       if (gradBox) { gradBox.style.display = 'none'; gradBox.classList.remove('collapsed', 'expanded-buckets'); gradBox.innerHTML = ''; }
+      const topActions = document.getElementById('cdd-top-actions');
+      if (topActions) topActions.style.display = 'none';
       const ddBtn = document.getElementById('btn-course-deepdive');
       if (ddBtn) ddBtn.style.display = 'none';
+      const perfBtn = document.getElementById('btn-my-performance');
+      if (perfBtn) perfBtn.style.display = 'none';
       const hudPanel = document.getElementById('floating-hud-panel');
       if (hudPanel) hudPanel.style.display = 'none';
       lastCourseAnalysisProfile = null;
@@ -6616,8 +6830,8 @@
         padBottom = Math.max(120, measuredBottom);
       }
 
-      // 3. Top-right Course Deep-Dive button (#btn-course-deepdive) — always guarantee clearance
-      const ddBtn = document.getElementById('btn-course-deepdive');
+      // 3. Top-right Analysis buttons (#cdd-top-actions) — always guarantee clearance
+      const ddBtn = document.getElementById('cdd-top-actions') || document.getElementById('btn-course-deepdive');
       const ddVisible = ddBtn && getComputedStyle(ddBtn).display !== 'none' && ddBtn.offsetHeight > 0;
       let ddBottomClearance = 0;
       if (ddVisible) {
@@ -6688,12 +6902,20 @@
       if (!gradBox) return;
       lastCourseAnalysisProfile = profileData || null;
       lastCourseAnalysisTotals = totalsOverride || null;
+      const topActions = document.getElementById('cdd-top-actions');
       const ddBtn = document.getElementById('btn-course-deepdive');
+      const perfBtn = document.getElementById('btn-my-performance');
+      const perfPacePill = document.getElementById('btn-my-perf-pace');
+      const hideTopBtns = () => {
+        if (topActions) topActions.style.display = 'none';
+        if (ddBtn) ddBtn.style.display = 'none';
+        if (perfBtn) perfBtn.style.display = 'none';
+      };
       if (!profileData || !currentDetailItem) {
         gradBox.style.display = 'none';
         gradBox.classList.remove('collapsed');
         gradBox.innerHTML = '';
-        if (ddBtn) ddBtn.style.display = 'none';
+        hideTopBtns();
         return;
       }
       const dists = profileData.fullDistances || profileData.distances;
@@ -6702,10 +6924,29 @@
       if (!stats) {
         gradBox.style.display = 'none';
         gradBox.innerHTML = '';
-        if (ddBtn) ddBtn.style.display = 'none';
+        hideTopBtns();
         return;
       }
+      if (topActions) topActions.style.display = 'flex';
       if (ddBtn) ddBtn.style.display = 'inline-flex';
+
+      const isCompletedForPerf = currentDetailItem.status === 'done' || currentDetailItem.isMemorable;
+      const rcForPerf = zavodniTrasy[currentDetailItem.id];
+      const perfPreview = (isCompletedForPerf && rcForPerf)
+        ? computePerformanceTelemetry(rcForPerf, profileData, parseMetricNumber(currentDetailItem.distance))
+        : null;
+      lastPerformanceTelemetry = perfPreview;
+      if (perfBtn) {
+        if (perfPreview) {
+          perfBtn.style.display = 'inline-flex';
+          if (perfPacePill) {
+            perfPacePill.textContent = formatPaceSec(perfPreview.avgPaceSecPerKm);
+            perfPacePill.style.display = 'inline-block';
+          }
+        } else {
+          perfBtn.style.display = 'none';
+        }
+      }
 
       if (courseAnalysisPanelCollapsed) {
         gradBox.classList.add('collapsed');
@@ -7340,16 +7581,16 @@
     let cddHoverMarker = null;
     let cddRouteLayer = null;
 
-    function openCourseDeepDiveModal() {
+    function openCourseDeepDiveModal(initialTab = 'course') {
       if (!lastCourseAnalysisProfile) return;
       const modal = document.getElementById('course-deepdive-modal');
       if (!modal) return;
       cddActiveTab = 'climbs';
-      cddMainTab = 'course';
       cddExpandedEvents = new Set();
       cddSplitStepKm = 1;
       const rc = currentDetailItem ? zavodniTrasy[currentDetailItem.id] : null;
       lastPerformanceTelemetry = rc ? computePerformanceTelemetry(rc, lastCourseAnalysisProfile, currentDetailItem ? parseMetricNumber(currentDetailItem.distance) : null) : null;
+      cddMainTab = (initialTab === 'performance' && lastPerformanceTelemetry) ? 'performance' : 'course';
       modal.style.display = 'flex';
       renderCourseDeepDiveBody({ initMap: true });
       const body = document.getElementById('cdd-body');
@@ -9893,7 +10134,7 @@
 
       const heroHtml = hasHeroPhoto ? `
         <div class="detail-hero-banner" id="detail-hero-box" style="cursor:pointer;" onclick="openPhotoLightbox(0)" title="Click to view full photo${photos.length > 1 ? ' gallery' : ''}">
-          <img class="detail-hero-img" src="${heroCoverInfo.cleanUrl}" style="object-position:${heroCoverInfo.objectPosition};" alt="" onerror="const box = document.getElementById('detail-hero-box'); if (box && window._currentDetailNoPhotoHtml) box.outerHTML = window._currentDetailNoPhotoHtml;">
+          <img class="detail-hero-img" src="${heroCoverInfo.cleanUrl}" fetchpriority="high" decoding="async" style="object-position:${heroCoverInfo.objectPosition};" alt="" onerror="const box = document.getElementById('detail-hero-box'); if (box && window._currentDetailNoPhotoHtml) box.outerHTML = window._currentDetailNoPhotoHtml;">
           ${photos.length > 1 ? `<div class="detail-hero-photo-badge">📷 ${photos.length} photos</div>` : ''}
           <div class="detail-hero-overlay"></div>
           <div class="detail-hero-content">
@@ -9957,13 +10198,30 @@
         </div>
       `;
 
-      // Lazy-load GPX track from Supabase only when the user actually opens this activity
+      // If opened during Stage 1 fast boot before full metadata arrived, fetch THIS single race's photos & notes immediately
+      if (item._fastBootOnly && !isDemoMode && !dbStage2Complete) {
+        const targetId = item.id;
+        ensureRaceDetailsFast(item).then(patched => {
+          if (patched && currentDetailItem && String(currentDetailItem.id) === String(targetId)) {
+            showDetail(patched);
+          }
+        });
+      }
+
+      // Lazy-load route (IndexedDB first ~3ms, then Supabase) WITHOUT re-rendering sidebar/photos
       if (!zavodniTrasy[item.id] && !isDemoMode && !routeFetchChecked.has(String(item.id))) {
         const targetId = item.id;
         ensureRouteLoaded(targetId).then(coords => {
           if (!currentDetailItem || String(currentDetailItem.id) !== String(targetId)) return;
-          if (coords) {
-            showDetail(currentDetailItem);
+          if (coords && coords.length >= 2) {
+            if (currentRouteLayer) { map.removeLayer(currentRouteLayer); currentRouteLayer = null; }
+            if (map.hasLayer(markerLayerGroup)) map.removeLayer(markerLayerGroup);
+            currentRouteLayer = L.featureGroup(createStyledRouteLayers(coords, { color: '#007aff', weight: 4.2 })).addTo(map);
+            fitRouteInSafeViewport({ animate: true, force: true });
+            const bar = document.getElementById('detail-gpx-status-bar');
+            if (bar) bar.remove();
+            showFloatingHud(currentDetailItem);
+            loadAndRenderFloatingElevation(currentDetailItem);
           } else {
             const bar = document.getElementById('detail-gpx-status-bar');
             if (bar) {
@@ -13052,6 +13310,7 @@
           if (updErr) throw updErr;
           if (parsedGpxCoords) {
             zavodniTrasy[wasEditingId] = parsedGpxCoords;
+            idbPutRoute(wasEditingId, parsedGpxCoords);
             routeFetchChecked.add(String(wasEditingId));
             delete elevationProfiles[wasEditingId];
           } else if (parsedElevationSample) {
@@ -13065,6 +13324,7 @@
             savedId = insData[0].id;
             if (parsedGpxCoords) {
               zavodniTrasy[savedId] = parsedGpxCoords;
+              idbPutRoute(savedId, parsedGpxCoords);
               delete elevationProfiles[savedId];
             } else if (parsedElevationSample) {
               elevationProfiles[savedId] = parsedElevationSample;
