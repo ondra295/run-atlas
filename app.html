@@ -4831,7 +4831,7 @@
       if (zavodniTrasy[item.id]) {
         parsedGpxCoords = zavodniTrasy[item.id];
         document.getElementById('gpx-label').textContent = `Attached track preserved`;
-        const existingPerf = computePerformanceTelemetry(zavodniTrasy[item.id]);
+        const existingPerf = computePerformanceTelemetry(zavodniTrasy[item.id], null, parseMetricNumber(item.distance));
         if (existingPerf && existingPerf.movingSec >= 60) {
           parsedWatchDurationSec = existingPerf.movingSec;
           parsedWatchDistKm = existingPerf.totalKm;
@@ -6029,7 +6029,7 @@
 
       if (item.isMemorable) {
         const geo = detectGeoFromCoords(item.coords, item.name);
-        const memPerf = zavodniTrasy[item.id] ? computePerformanceTelemetry(zavodniTrasy[item.id]) : null;
+        const memPerf = zavodniTrasy[item.id] ? computePerformanceTelemetry(zavodniTrasy[item.id], null, parseMetricNumber(item.distance)) : null;
         const memTime = item.resultTime || (memPerf ? formatDurationClock(memPerf.movingSec) : '');
         const memPace = memPerf ? formatPaceSec(memPerf.avgPaceSecPerKm) : computePaceFromItem(item);
         const middleHudBox = memTime
@@ -6255,6 +6255,21 @@
         elevations.push(fullElevations[idx]);
       }
       return { coords, distances, elevations, fullDistances, fullElevations };
+    }
+
+    function calibrateProfileDistance(profileData, targetTotalKm) {
+      if (!profileData || !targetTotalKm || isNaN(targetTotalKm) || targetTotalKm <= 0.2) return profileData;
+      const refArr = profileData.fullDistances || profileData.distances;
+      if (!Array.isArray(refArr) || refArr.length < 2) return profileData;
+      const rawTotalKm = refArr[refArr.length - 1] || 0;
+      if (rawTotalKm <= 0.2) return profileData;
+      const ratio = targetTotalKm / rawTotalKm;
+      if (ratio < 0.90 || ratio > 1.12 || Math.abs(ratio - 1) <= 0.0005) return profileData;
+      return {
+        ...profileData,
+        distances: Array.isArray(profileData.distances) ? profileData.distances.map(d => d * ratio) : profileData.distances,
+        fullDistances: Array.isArray(profileData.fullDistances) ? profileData.fullDistances.map(d => d * ratio) : profileData.fullDistances
+      };
     }
 
     function smoothElevationSeries(elevs, radius = 1) {
@@ -6734,7 +6749,7 @@
       return Math.max(0.55, Math.min(4.2, cost / 3.6));
     }
 
-    function computePerformanceTelemetry(routeCoords, profileData = null) {
+    function computePerformanceTelemetry(routeCoords, profileData = null, targetTotalKm = null) {
       if (!Array.isArray(routeCoords) || routeCoords.length < 4) return null;
       let validTimeCount = 0;
       for (let i = 0; i < routeCoords.length; i++) {
@@ -6783,7 +6798,14 @@
         cads.push(cad);
       }
 
-      const totalKm = dists[dists.length - 1] || 0;
+      let totalKm = dists[dists.length - 1] || 0;
+      if (targetTotalKm && !isNaN(targetTotalKm) && targetTotalKm > 0.2 && totalKm > 0.2) {
+        const distRatio = targetTotalKm / totalKm;
+        if (distRatio >= 0.90 && distRatio <= 1.12 && Math.abs(distRatio - 1) > 0.0005) {
+          for (let i = 0; i < dists.length; i++) dists[i] *= distRatio;
+          totalKm = dists[dists.length - 1];
+        }
+      }
       const elapsedSec = secs[secs.length - 1] - secs[0];
       if (totalKm < 0.2 || elapsedSec < 30) return null;
 
@@ -7327,7 +7349,7 @@
       cddExpandedEvents = new Set();
       cddSplitStepKm = 1;
       const rc = currentDetailItem ? zavodniTrasy[currentDetailItem.id] : null;
-      lastPerformanceTelemetry = rc ? computePerformanceTelemetry(rc, lastCourseAnalysisProfile) : null;
+      lastPerformanceTelemetry = rc ? computePerformanceTelemetry(rc, lastCourseAnalysisProfile, currentDetailItem ? parseMetricNumber(currentDetailItem.distance) : null) : null;
       modal.style.display = 'flex';
       renderCourseDeepDiveBody({ initMap: true });
       const body = document.getElementById('cdd-body');
@@ -9560,6 +9582,7 @@
         return;
       }
 
+      profileData = calibrateProfileDistance(profileData, parseMetricNumber(item.distance));
       const rawElevs = profileData.elevations;
       const elevs = smoothElevationSeries(rawElevs, 1);
       const dists = profileData.distances || elevs.map((_, i) => i);
