@@ -2383,6 +2383,73 @@
         font-size: 0.72rem;
       }
     }
+
+    /* === V84: STRAVA INBOX === */
+    .strava-connect-hero {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px;
+      padding: 36px 28px; text-align: center; display: flex; flex-direction: column;
+      align-items: center; gap: 14px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+    .strava-connect-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #FC4C02; color: #ffffff; border: none; border-radius: 10px;
+      padding: 12px 22px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(252, 76, 2, 0.30); transition: all 0.16s ease;
+    }
+    .strava-connect-btn:hover { background: #e34402; transform: translateY(-1px); box-shadow: 0 12px 26px rgba(252, 76, 2, 0.38); }
+    .strava-connect-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+    .strava-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .strava-list-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .strava-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 13px 18px; border-bottom: 1px solid #f1f5f9; transition: background 0.14s ease;
+    }
+    .strava-row:last-child { border-bottom: none; }
+    .strava-row:hover { background: #f8fafc; }
+    .strava-row.imported { background: #f8fafc; opacity: 0.82; }
+    .strava-row-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .strava-row-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .strava-row-title { font-size: 0.94rem; font-weight: 800; color: #0f172a; }
+    .strava-row-meta {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+      font-size: 0.77rem; font-weight: 700; color: #64748b; font-variant-numeric: tabular-nums;
+    }
+    .strava-row-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+    .strava-act-btn {
+      padding: 6px 11px; border-radius: 8px; font-size: 0.75rem; font-weight: 800;
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.14s ease; white-space: nowrap;
+    }
+    .strava-act-btn:hover { border-color: #007aff; color: #007aff; background: #eff6ff; }
+    .strava-act-btn.primary { background: #007aff; border-color: #007aff; color: #ffffff; }
+    .strava-act-btn.primary:hover { background: #0062cc; color: #ffffff; }
+    .strava-act-btn.match { background: #fffbeb; border-color: #f59e0b; color: #b45309; }
+    .strava-act-btn.match:hover { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .strava-act-btn.mem { background: #f0fdfa; border-color: #5eead4; color: #0f766e; }
+    .strava-act-btn.mem:hover { background: #ccfbf1; border-color: #14b8a6; color: #115e59; }
+    .strava-imported-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 8px;
+      background: #dcfce7; color: #166534; font-size: 0.74rem; font-weight: 800;
+      border: 1px solid #bbf7d0; cursor: pointer;
+    }
+    .strava-assign-option {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 10px;
+      background: #f8fafc; cursor: pointer; transition: all 0.14s ease; text-align: left; width: 100%;
+    }
+    .strava-assign-option:hover { border-color: #007aff; background: #eff6ff; }
+    @media (max-width: 768px) {
+      .strava-row { flex-direction: column; align-items: flex-start; }
+      .strava-row-actions { width: 100%; justify-content: flex-start; }
+    }
+
   </style>
 </head>
 <body>
@@ -2531,6 +2598,15 @@
           </span>
           <span>Friends</span>
           <span id="friends-req-badge" class="rail-badge-dot">0</span>
+        </button>
+
+        <button id="rail-strava" class="rail-btn" onclick="switchPageMode('strava')">
+          <span class="rail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
+            </svg>
+          </span>
+          <span>Strava Inbox</span>
         </button>
 
         <div class="rail-spacer"></div>
@@ -3099,6 +3175,20 @@
         <button type="button" onclick="closeExpeditionModal()" style="background:rgba(255,255,255,0.12); border:none; color:#ffffff; width:34px; height:34px; border-radius:9px; font-size:1.25rem; cursor:pointer; flex-shrink:0;" title="Close">&times;</button>
       </div>
       <div id="exp-modal-body" class="cdd-body"></div>
+    </div>
+  </div>
+
+  <!-- 3E. STRAVA ASSIGN TO RACE MODAL -->
+  <div id="strava-assign-modal" class="modal-backdrop" onclick="if (event.target === this) closeStravaAssignModal()">
+    <div class="stepped-modal-card" style="max-width:520px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="font-size:1.2rem; font-weight:800; color:#0f172a;">🏁 Assign Strava Activity</h3>
+          <p id="strava-assign-sub" style="font-size:0.8rem; color:#64748b; margin-top:2px;"></p>
+        </div>
+        <button type="button" onclick="closeStravaAssignModal()" style="background:transparent; border:none; color:#94a3b8; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div id="strava-assign-body" style="display:flex; flex-direction:column; gap:10px;"></div>
     </div>
   </div>
 
@@ -4391,7 +4481,22 @@
           if (races.length > 0) {
             markTourSeen();
           }
-          if (initialView && ['races', 'memorable', 'planner', 'timeline', 'bests', 'stats', 'catalog', 'friends'].includes(initialView) && currentMode !== initialView) {
+          // Handle Strava OAuth redirect callback (?strava_callback=1&code=...)
+          const stravaCode = params.get('code');
+          const stravaError = params.get('error');
+          if (params.get('strava_callback') === '1' && (stravaCode || stravaError)) {
+            const cleanUrl = window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+            switchPageMode('strava');
+            if (stravaCode) {
+              completeStravaOAuthExchange(stravaCode, params.get('scope') || '');
+            } else {
+              showToast('Strava connection was cancelled.', 'ℹ️');
+            }
+            return;
+          }
+
+          if (initialView && ['races', 'memorable', 'planner', 'timeline', 'bests', 'stats', 'catalog', 'friends', 'strava'].includes(initialView) && currentMode !== initialView) {
             switchPageMode(initialView);
           } else if (!tourAlreadySeen && races.length === 0) {
             setTimeout(() => startContextualTour(), 500);
@@ -4408,6 +4513,8 @@
           document.getElementById('floating-home-btn').style.display = 'none';
           const railFriends = document.getElementById('rail-friends');
           if (railFriends) railFriends.style.display = 'none';
+          const railStrava = document.getElementById('rail-strava');
+          if (railStrava) railStrava.style.display = 'none';
           const railPlanner = document.getElementById('rail-planner');
           if (railPlanner) railPlanner.style.display = 'none';
 
@@ -4507,7 +4614,7 @@
     const LIGHTWEIGHT_RACE_COLUMNS_LIST = [
       ...FAST_BOOT_RACE_COLUMNS,
       'why', 'notes', 'qualification', 'images', 'image_url',
-      'placement', 'satisfaction', 'course_satisfaction', 'expectations', 'logistics_transport'
+      'placement', 'satisfaction', 'course_satisfaction', 'expectations', 'logistics_transport', 'strava_activity_id'
     ];
     const LIGHTWEIGHT_RACE_COLUMNS = LIGHTWEIGHT_RACE_COLUMNS_LIST.join(', ');
 
@@ -4585,7 +4692,8 @@
         logisticsDist: item.logistics_dist,
         logisticsTransport: item.logistics_transport,
         logisticsTime: item.logistics_time,
-        isMemorable: item.is_memorable || (item.status === 'memorable')
+        isMemorable: item.is_memorable || (item.status === 'memorable'),
+        stravaActivityId: item.strava_activity_id || null
       };
     }
 
@@ -6188,6 +6296,7 @@
       if (currentMode === 'bests') { renderPersonalBestsDashboard(); return; }
       if (currentMode === 'catalog') { renderExploreCatalogDashboard(); return; }
       if (currentMode === 'friends') { renderFriendsDashboard(); return; }
+      if (currentMode === 'strava') { renderStravaInboxDashboard(); return; }
 
       const isRace = (currentMode === 'races');
 
@@ -11370,6 +11479,603 @@
       `;
     }
 
+
+    // === V84: STRAVA INBOX INTEGRATION ===
+    const stravaState = {
+      configLoaded: false,
+      clientId: null,
+      connected: false,
+      athleteName: null,
+      loading: false,
+      loadingMore: false,
+      error: null,
+      missingBackend: false,
+      activities: [],
+      page: 1,
+      hasMore: false,
+      searchQuery: '',
+      racesOnly: false,
+      tenKmPlus: false,
+      hideImported: false,
+      busyActivityId: null
+    };
+
+    async function callStravaEdgeFunction(payload) {
+      const { data: sessData } = await supabaseClient.auth.getSession();
+      const accessToken = sessData?.session?.access_token;
+      if (!accessToken) throw new Error('Please sign in first.');
+
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/strava-sync`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${accessToken}`,
+          'apikey': SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || `Strava sync error (${res.status})`);
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    async function initStravaInboxState(forceRefresh = false) {
+      if (isDemoMode || !currentUser || isReadOnlyShared) return;
+      if (stravaState.loading && !forceRefresh) return;
+
+      stravaState.loading = true;
+      stravaState.error = null;
+      stravaState.missingBackend = false;
+      renderStravaInboxDashboard();
+
+      try {
+        const cfg = await callStravaEdgeFunction({ action: 'get_config' });
+        stravaState.configLoaded = true;
+        stravaState.clientId = cfg.client_id || null;
+        stravaState.connected = !!cfg.connected;
+        stravaState.athleteName = cfg.athlete_name || null;
+
+        if (stravaState.connected) {
+          const listRes = await callStravaEdgeFunction({ action: 'list_activities', page: 1, per_page: 30 });
+          stravaState.activities = listRes.activities || [];
+          stravaState.page = 1;
+          stravaState.hasMore = !!listRes.has_more;
+          if (listRes.athlete_name) stravaState.athleteName = listRes.athlete_name;
+        } else {
+          stravaState.activities = [];
+        }
+      } catch (err) {
+        console.warn('Strava init error:', err);
+        stravaState.error = err.message || 'Could not reach Strava sync service.';
+        if (err.status === 404 || err.message.includes('Failed to fetch') || err.data?.missing_secrets) {
+          stravaState.missingBackend = true;
+        }
+      } finally {
+        stravaState.loading = false;
+        if (currentMode === 'strava') renderStravaInboxDashboard();
+      }
+    }
+
+    async function startStravaOAuthConnect() {
+      if (isDemoMode || !currentUser) return;
+      try {
+        if (!stravaState.clientId) {
+          const cfg = await callStravaEdgeFunction({ action: 'get_config' });
+          stravaState.clientId = cfg.client_id;
+        }
+        if (!stravaState.clientId) {
+          showToast('Strava Client ID is not configured in Supabase Secrets yet.', '⚠️');
+          return;
+        }
+        const redirectUri = `${window.location.origin}${window.location.pathname}?strava_callback=1`;
+        const authUrl = `https://www.strava.com/oauth/authorize?client_id=${encodeURIComponent(stravaState.clientId)}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&approval_prompt=auto&scope=read,activity:read_all`;
+        window.location.href = authUrl;
+      } catch (err) {
+        showToast(err.message || 'Could not start Strava connection.', '⚠️');
+      }
+    }
+
+    async function completeStravaOAuthExchange(code, scope) {
+      stravaState.loading = true;
+      stravaState.error = null;
+      renderStravaInboxDashboard();
+      try {
+        const res = await callStravaEdgeFunction({ action: 'exchange_code', code, scope });
+        stravaState.connected = !!res.connected;
+        stravaState.athleteName = res.athlete_name || 'Strava Runner';
+        showToast(`Connected to Strava (${stravaState.athleteName})!`, '🟠');
+        await initStravaInboxState(true);
+      } catch (err) {
+        stravaState.loading = false;
+        stravaState.error = err.message || 'Strava authorization failed.';
+        renderStravaInboxDashboard();
+        showToast('Strava authorization failed.', '⚠️');
+      }
+    }
+
+    function confirmDisconnectStrava() {
+      openCustomConfirm({
+        title: 'Disconnect Strava?',
+        message: 'Your already-imported races and memorable runs will stay safely in Running Atlas. You can reconnect Strava anytime.',
+        icon: '🔌',
+        isDanger: true,
+        confirmText: 'Disconnect',
+        onConfirm: async () => {
+          try {
+            await callStravaEdgeFunction({ action: 'disconnect' });
+            stravaState.connected = false;
+            stravaState.athleteName = null;
+            stravaState.activities = [];
+            showToast('Strava disconnected.', '🔌');
+            renderStravaInboxDashboard();
+          } catch (err) {
+            showToast(err.message || 'Could not disconnect Strava.', '⚠️');
+          }
+        }
+      });
+    }
+
+    async function loadMoreStravaActivities() {
+      if (stravaState.loadingMore || !stravaState.hasMore) return;
+      stravaState.loadingMore = true;
+      renderStravaInboxDashboard();
+      try {
+        const nextPage = stravaState.page + 1;
+        const res = await callStravaEdgeFunction({ action: 'list_activities', page: nextPage, per_page: 30 });
+        const existingIds = new Set(stravaState.activities.map(a => String(a.id)));
+        const incoming = (res.activities || []).filter(a => !existingIds.has(String(a.id)));
+        stravaState.activities = [...stravaState.activities, ...incoming];
+        stravaState.page = nextPage;
+        stravaState.hasMore = !!res.has_more;
+      } catch (err) {
+        showToast(err.message || 'Failed to load more activities.', '⚠️');
+      } finally {
+        stravaState.loadingMore = false;
+        if (currentMode === 'strava') renderStravaInboxDashboard();
+      }
+    }
+
+    function findImportedAtlasItemForStrava(act) {
+      if (!act) return null;
+      const byId = races.find(r => r.stravaActivityId && String(r.stravaActivityId) === String(act.id));
+      if (byId) return byId;
+      // Soft fallback match: same exact date + distance within 0.5 km (for runs already imported via FIT/GPX)
+      if (act.date && act.distance_km > 0.5) {
+        return races.find(r => {
+          if (r.date !== act.date) return false;
+          const rDist = parseMetricNumber(r.distance);
+          return !isNaN(rDist) && Math.abs(rDist - act.distance_km) <= 0.5;
+        }) || null;
+      }
+      return null;
+    }
+
+    function findMatchingPlannedRaceForStrava(act) {
+      if (!act || !act.date) return null;
+      const actTs = new Date(act.date).getTime();
+      if (isNaN(actTs)) return null;
+      const planned = races.filter(r => !r.isMemorable && r.status === 'planned' && r.date && r.date.includes('-'));
+      let best = null;
+      let bestScore = Infinity;
+      for (const r of planned) {
+        const rTs = new Date(r.date).getTime();
+        if (isNaN(rTs)) continue;
+        const daysDiff = Math.abs(actTs - rTs) / (1000 * 60 * 60 * 24);
+        if (daysDiff <= 2.5) {
+          const rDist = parseMetricNumber(r.distance);
+          const distDiff = (!isNaN(rDist) && rDist > 0) ? Math.abs(rDist - act.distance_km) / Math.max(rDist, 1) : 0.2;
+          const score = daysDiff + distDiff * 3;
+          if (score < bestScore) {
+            bestScore = score;
+            best = r;
+          }
+        }
+      }
+      return best;
+    }
+
+    function inferSurfaceFromStrava(act) {
+      if (!act) return 'road';
+      if (act.sport_type === 'TrailRun' || act.sport_type === 'Hike') return 'trail';
+      const gainPerKm = act.distance_km > 0.5 ? (act.elevation_gain / act.distance_km) : 0;
+      if (gainPerKm >= 28) return 'trail';
+      return 'road';
+    }
+
+    async function fetchStravaActivityStreams(activityId) {
+      stravaState.busyActivityId = String(activityId);
+      if (currentMode === 'strava') renderStravaInboxDashboard();
+      try {
+        const res = await callStravaEdgeFunction({ action: 'get_streams', activity_id: activityId });
+        return res;
+      } finally {
+        stravaState.busyActivityId = null;
+        if (currentMode === 'strava') renderStravaInboxDashboard();
+      }
+    }
+
+    async function importStravaAsNewEntry(activityId, mode) {
+      const act = stravaState.activities.find(a => String(a.id) === String(activityId));
+      if (!act) return;
+
+      let streamData = null;
+      if (act.has_gps) {
+        try {
+          streamData = await fetchStravaActivityStreams(act.id);
+        } catch (err) {
+          showToast('GPS stream unavailable, importing summary metrics only.', 'ℹ️');
+        }
+      }
+
+      const isMem = (mode === 'memorable');
+      openAddModal(isMem ? 'memorable' : 'race');
+      if (!isMem) selectStatusMode('done');
+
+      document.getElementById('form-name').value = act.name || '';
+      if (act.date) document.getElementById('form-date').value = act.date;
+      if (act.distance_km > 0) document.getElementById('form-distance').value = `${act.distance_km.toFixed(1)} km`;
+      if (act.elevation_gain > 0) document.getElementById('form-elevation').value = `+${act.elevation_gain} m`;
+      selectChip('surface', inferSurfaceFromStrava(act));
+
+      const durSec = act.moving_time || act.elapsed_time || 0;
+      if (durSec >= 60) {
+        parsedWatchDurationSec = durSec;
+        parsedWatchDistKm = act.distance_km;
+        if (!isMem) {
+          document.getElementById('form-finish-simple').value = formatDurationClock(durSec);
+          updateWatchTimeHintUI(durSec, act.distance_km);
+        }
+      }
+
+      pendingStravaActivityId = act.id;
+
+      if (streamData && Array.isArray(streamData.points) && streamData.points.length >= 2) {
+        parsedGpxCoords = streamData.points;
+        parsedCenterCoords = [streamData.points[0][0], streamData.points[0][1]];
+        const tags = ['GPS'];
+        if (streamData.has_time) tags.push('Pace');
+        if (streamData.has_hr) tags.push('HR');
+        if (streamData.has_cad) tags.push('Cadence');
+        document.getElementById('gpx-label').textContent = `🟠 Strava stream attached (${streamData.points.length} pts · ${tags.join(' + ')})`;
+      } else if (Array.isArray(act.start_latlng) && act.start_latlng.length === 2) {
+        parsedCenterCoords = act.start_latlng;
+        document.getElementById('gpx-label').textContent = `🟠 Strava start location attached (no GPS track)`;
+      }
+    }
+
+    async function attachStravaToExistingRace(activityId, raceId) {
+      const act = stravaState.activities.find(a => String(a.id) === String(activityId));
+      const race = races.find(r => String(r.id) === String(raceId));
+      if (!act || !race || !currentUser) return;
+
+      closeStravaAssignModal();
+      showToast(`Syncing Strava telemetry to "${race.name}"...`, '🟠');
+
+      let streamData = null;
+      if (act.has_gps) {
+        try {
+          streamData = await fetchStravaActivityStreams(act.id);
+        } catch (err) {
+          console.warn('Could not fetch Strava streams:', err);
+        }
+      }
+
+      const durSec = act.moving_time || act.elapsed_time || 0;
+      const patch = {
+        status: 'done',
+        status_label: 'Completed',
+        strava_activity_id: Number(act.id)
+      };
+      if (act.date && (!race.date || !race.date.includes('-') || race.status === 'planned' || race.status === 'bucket')) {
+        patch.date = act.date;
+        patch.month = parseInt(act.date.slice(5, 7), 10) || race.month;
+      }
+      if (durSec >= 60 && !race.resultTime) {
+        patch.result_time = formatDurationClock(durSec);
+      }
+      if (act.distance_km > 0 && (!race.distance || race.status === 'planned' || race.status === 'bucket')) {
+        patch.distance = `${act.distance_km.toFixed(1)} km`;
+      }
+      if (act.elevation_gain > 0 && (!race.elevation || race.status === 'planned' || race.status === 'bucket')) {
+        patch.elevation = `+${act.elevation_gain} m`;
+      }
+      if (streamData && Array.isArray(streamData.points) && streamData.points.length >= 2) {
+        patch.route_coords = streamData.points;
+        patch.coords = [streamData.points[0][0], streamData.points[0][1]];
+      } else if (Array.isArray(act.start_latlng) && act.start_latlng.length === 2 && !race.coords) {
+        patch.coords = act.start_latlng;
+      }
+
+      try {
+        let { error } = await supabaseClient.from('races').update(patch).eq('id', race.id).eq('user_id', currentUser.id);
+        if (error && getMissingColumnFromError(error) === 'strava_activity_id') {
+          delete patch.strava_activity_id;
+          ({ error } = await supabaseClient.from('races').update(patch).eq('id', race.id).eq('user_id', currentUser.id));
+        }
+        if (error) throw error;
+
+        if (patch.route_coords) {
+          zavodniTrasy[race.id] = patch.route_coords;
+          idbPutRoute(race.id, patch.route_coords);
+          routeFetchChecked.add(String(race.id));
+          delete elevationProfiles[race.id];
+        }
+
+        await loadActivitiesFromDB(currentUser.id);
+        showToast(`"${race.name}" updated with Strava data!`, '✅');
+        const updated = races.find(r => String(r.id) === String(race.id));
+        if (updated) {
+          switchPageMode(updated.isMemorable ? 'memorable' : 'races', { autoCenter: false });
+          showDetail(updated);
+        }
+      } catch (err) {
+        showToast('Could not update race: ' + (err.message || 'Unknown error'), '⚠️');
+      }
+    }
+
+    function openStravaAssignModal(activityId) {
+      const act = stravaState.activities.find(a => String(a.id) === String(activityId));
+      if (!act) return;
+
+      const sub = document.getElementById('strava-assign-sub');
+      const body = document.getElementById('strava-assign-body');
+      const durStr = formatDurationClock(act.moving_time || act.elapsed_time || 0);
+      sub.textContent = `${act.name} · ${act.date} · ${fmtDistVal(act.distance_km, 1)}${durStr ? ' · ' + durStr : ''}`;
+
+      const plannedRaces = races.filter(r => !r.isMemorable && r.status === 'planned')
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const doneRaces = races.filter(r => !r.isMemorable && r.status === 'done')
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .slice(0, 12);
+
+      let html = `
+        <button type="button" class="strava-assign-option" style="background:#eff6ff; border-color:#93c5fd;" onclick="closeStravaAssignModal(); importStravaAsNewEntry('${act.id}', 'race');">
+          <div>
+            <div style="font-size:0.88rem; font-weight:800; color:#007aff;">➕ Create as New Completed Race</div>
+            <div style="font-size:0.74rem; color:#475569;">Opens the race form pre-filled with Strava GPS, pace, HR &amp; climb</div>
+          </div>
+          <span style="font-weight:900; color:#007aff;">➔</span>
+        </button>
+      `;
+
+      if (plannedRaces.length > 0) {
+        html += `<div style="font-size:0.7rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.6px; margin-top:4px;">Complete a Planned Race</div>`;
+        plannedRaces.forEach(r => {
+          html += `
+            <button type="button" class="strava-assign-option" onclick="attachStravaToExistingRace('${act.id}', '${r.id}')">
+              <div style="min-width:0;">
+                <div style="font-size:0.86rem; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📅 ${r.name}</div>
+                <div style="font-size:0.73rem; color:#64748b;">${r.date || 'Planned'} · ${fmtStoredDist(r.distance)}</div>
+              </div>
+              <span class="badge badge-done" style="flex-shrink:0;">Mark Done</span>
+            </button>
+          `;
+        });
+      }
+
+      if (doneRaces.length > 0) {
+        html += `<div style="font-size:0.7rem; font-weight:800; color:#64748b; text-transform:uppercase; letter-spacing:0.6px; margin-top:4px;">Or Attach Track to Existing Completed Race</div>`;
+        html += `<div style="display:flex; flex-direction:column; gap:6px; max-height:220px; overflow-y:auto;">`;
+        doneRaces.forEach(r => {
+          html += `
+            <button type="button" class="strava-assign-option" onclick="attachStravaToExistingRace('${act.id}', '${r.id}')">
+              <div style="min-width:0;">
+                <div style="font-size:0.84rem; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🏁 ${r.name}</div>
+                <div style="font-size:0.72rem; color:#64748b;">${r.date || ''} · ${fmtStoredDist(r.distance)}${r.resultTime ? ' · ' + r.resultTime : ''}</div>
+              </div>
+              <span style="font-size:0.72rem; font-weight:800; color:#007aff; flex-shrink:0;">Attach ➔</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      body.innerHTML = html;
+      document.getElementById('strava-assign-modal').style.display = 'flex';
+    }
+
+    function closeStravaAssignModal() {
+      const m = document.getElementById('strava-assign-modal');
+      if (m) m.style.display = 'none';
+    }
+
+    function renderStravaInboxDashboard() {
+      const container = document.getElementById('full-page-content');
+      currentDetailItem = null;
+      document.getElementById('floating-hud-panel').style.display = 'none';
+
+      if (isDemoMode || !currentUser) {
+        container.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h1 style="font-size:1.75rem; font-weight:800; color:#0f172a; margin-bottom:4px;">🟠 Strava Inbox</h1>
+              <p style="font-size:0.9rem; color:#64748b;">Cherry-pick your races and memorable runs straight from Strava — without cluttering your Atlas with daily training.</p>
+            </div>
+            <button class="pill-btn" onclick="switchPageMode('races')">← Back to Map</button>
+          </div>
+          <div class="strava-connect-hero">
+            <div style="font-size:2.1rem;">🔒</div>
+            <h3 style="font-size:1.15rem; font-weight:800; color:#0f172a;">Create a Free Account to Connect Strava</h3>
+            <p style="font-size:0.88rem; color:#64748b; max-width:480px; line-height:1.55;">
+              Connect your Strava account to see a clean list of your recent runs and assign specific activities to Races or Memorable Runs with full GPS, pace, heart rate, and cadence telemetry.
+            </p>
+            <a href="index.html" class="open-detail-btn" style="text-decoration:none;">Create Free Account ➔</a>
+          </div>
+        `;
+        return;
+      }
+
+      if (!stravaState.configLoaded && !stravaState.loading && !stravaState.error) {
+        initStravaInboxState(false);
+        return;
+      }
+
+      const headerRight = stravaState.connected
+        ? `
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.78rem; font-weight:800; color:#15803d; background:#dcfce7; border:1px solid #bbf7d0; padding:5px 11px; border-radius:99px;">
+              ● Connected: ${stravaState.athleteName || 'Strava'}
+            </span>
+            <button class="pill-btn" onclick="initStravaInboxState(true)" ${stravaState.loading ? 'disabled' : ''}>🔄 Refresh</button>
+            <button class="action-btn-danger" style="padding:6px 11px; font-size:0.76rem;" onclick="confirmDisconnectStrava()">Disconnect</button>
+          </div>
+        `
+        : `<button class="pill-btn" onclick="switchPageMode('races')">← Back to Map</button>`;
+
+      let bodyHtml = '';
+
+      if (stravaState.loading && stravaState.activities.length === 0) {
+        bodyHtml = `
+          <div class="strava-connect-hero">
+            <div style="font-size:1.8rem;">⏳</div>
+            <div style="font-size:0.95rem; font-weight:800; color:#0f172a;">Syncing with Strava...</div>
+            <div style="font-size:0.82rem; color:#64748b;">Checking connection and fetching your recent runs.</div>
+          </div>
+        `;
+      } else if (stravaState.missingBackend) {
+        bodyHtml = `
+          <div class="strava-connect-hero" style="text-align:left; align-items:flex-start;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-size:1.6rem;">⚙️</span>
+              <h3 style="font-size:1.1rem; font-weight:800; color:#0f172a;">Strava Backend Setup Needed (One-Time)</h3>
+            </div>
+            <p style="font-size:0.86rem; color:#475569; line-height:1.55;">
+              Your frontend is ready, but the Supabase Edge Function <code>strava-sync</code> or Strava API secrets are not active yet.
+            </p>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; font-size:0.8rem; color:#334155; width:100%; line-height:1.6;">
+              1. Run <code>strava-setup.sql</code> in Supabase SQL Editor.<br>
+              2. Deploy <code>strava-sync</code> Edge Function in Supabase Dashboard.<br>
+              3. Add Secrets: <code>STRAVA_CLIENT_ID</code> and <code>STRAVA_CLIENT_SECRET</code>.
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="open-detail-btn" onclick="initStravaInboxState(true)">🔄 Check Again</button>
+            </div>
+          </div>
+        `;
+      } else if (!stravaState.connected) {
+        bodyHtml = `
+          <div class="strava-connect-hero">
+            <div style="width:56px; height:56px; border-radius:16px; background:#fff7ed; color:#FC4C02; display:flex; align-items:center; justify-content:center; border:1px solid #fed7aa;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
+            </div>
+            <h3 style="font-size:1.25rem; font-weight:900; color:#0f172a;">Connect Your Strava Account</h3>
+            <p style="font-size:0.88rem; color:#64748b; max-width:500px; line-height:1.55;">
+              Nothing is imported automatically. You’ll get a clean list of your Strava runs and can pick which ones to assign to a <strong>Race</strong> or pin as a <strong>Memorable Run</strong> — with full GPS, elevation, pace, heart rate, and cadence.
+            </p>
+            ${stravaState.error ? `<div style="font-size:0.8rem; color:#b91c1c; background:#fee2e2; border:1px solid #fecaca; padding:8px 12px; border-radius:8px;">${stravaState.error}</div>` : ''}
+            <button type="button" class="strava-connect-btn" onclick="startStravaOAuthConnect()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
+              Connect with Strava
+            </button>
+            <div style="font-size:0.74rem; color:#94a3b8;">Works with Garmin, Apple Watch, Coros, Suunto &amp; Polar synced to Strava.</div>
+          </div>
+        `;
+      } else {
+        const q = stravaState.searchQuery.trim().toLowerCase();
+        const filtered = stravaState.activities.filter(act => {
+          if (q && !(act.name || '').toLowerCase().includes(q) && !(act.date || '').includes(q)) return false;
+          if (stravaState.racesOnly && act.workout_type !== 1) return false;
+          if (stravaState.tenKmPlus && act.distance_km < 9.8) return false;
+          if (stravaState.hideImported && findImportedAtlasItemForStrava(act)) return false;
+          return true;
+        });
+
+        const rowsHtml = filtered.length === 0
+          ? `<div style="padding:36px 20px; text-align:center; color:#64748b; font-size:0.86rem;">No Strava activities match these filters. Try clearing filters or clicking <strong>Load More</strong>.</div>`
+          : filtered.map(act => {
+              const importedItem = findImportedAtlasItemForStrava(act);
+              const plannedMatch = !importedItem ? findMatchingPlannedRaceForStrava(act) : null;
+              const isBusy = stravaState.busyActivityId === String(act.id);
+              const durSec = act.moving_time || act.elapsed_time || 0;
+              const durTxt = formatDurationClock(durSec);
+              const paceTxt = (durSec > 30 && act.distance_km > 0.2) ? formatPaceSec(durSec / act.distance_km) : '';
+              const isRaceTag = act.workout_type === 1;
+              const sportBadge = act.sport_type === 'TrailRun' ? '🏔️ Trail' : (act.sport_type === 'Hike' ? '🥾 Hike' : '🏃 Run');
+
+              return `
+                <div class="strava-row ${importedItem ? 'imported' : ''}">
+                  <div class="strava-row-main">
+                    <div class="strava-row-title-line">
+                      <span class="strava-row-title">${act.name}</span>
+                      ${isRaceTag ? `<span class="badge badge-done" style="background:#fff7ed; color:#c2410c; border:1px solid #fdba74;">🏁 Strava Race</span>` : ''}
+                      <span style="font-size:0.7rem; font-weight:700; color:#64748b;">${sportBadge}</span>
+                    </div>
+                    <div class="strava-row-meta">
+                      <span>📅 ${act.date || '—'}</span>
+                      <span style="color:#0f172a; font-weight:800;">${fmtDistVal(act.distance_km, 1)}</span>
+                      ${act.elevation_gain > 0 ? `<span>↗ ${fmtEleVal(act.elevation_gain, { signed: true })}</span>` : ''}
+                      ${durTxt ? `<span>⏱️ ${durTxt}</span>` : ''}
+                      ${paceTxt ? `<span style="color:#0369a1;">⚡ ${paceTxt}</span>` : ''}
+                      ${act.average_heartrate ? `<span style="color:#dc2626;">❤️ ${act.average_heartrate} bpm</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="strava-row-actions">
+                    ${importedItem ? `
+                      <button type="button" class="strava-imported-pill" onclick="selectSpotlightRace('${importedItem.id}')" title="Open in Running Atlas">
+                        ✓ In Atlas ➔
+                      </button>
+                    ` : `
+                      ${plannedMatch ? `
+                        <button type="button" class="strava-act-btn match" ${isBusy ? 'disabled' : ''} onclick="attachStravaToExistingRace('${act.id}', '${plannedMatch.id}')">
+                          ${isBusy ? '⏳ Syncing...' : `🎯 Complete "${plannedMatch.name}"`}
+                        </button>
+                      ` : ''}
+                      <button type="button" class="strava-act-btn primary" ${isBusy ? 'disabled' : ''} onclick="openStravaAssignModal('${act.id}')">
+                        ${isBusy ? '⏳...' : '🏁 Assign to Race'}
+                      </button>
+                      <button type="button" class="strava-act-btn mem" ${isBusy ? 'disabled' : ''} onclick="importStravaAsNewEntry('${act.id}', 'memorable')">
+                        🏔️ Memorable Run
+                      </button>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        bodyHtml = `
+          ${stravaState.error ? `<div style="font-size:0.82rem; color:#b91c1c; background:#fee2e2; border:1px solid #fecaca; padding:10px 14px; border-radius:10px;">⚠️ ${stravaState.error}</div>` : ''}
+          <div class="strava-toolbar">
+            <input type="text" class="stepped-input" style="max-width:260px; padding:7px 11px; font-size:0.82rem;" placeholder="🔍 Filter Strava runs..." value="${stravaState.searchQuery.replace(/"/g, '&quot;')}" oninput="stravaState.searchQuery = this.value; renderStravaInboxDashboard();">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="pill-btn ${stravaState.racesOnly ? 'active' : ''}" onclick="stravaState.racesOnly = !stravaState.racesOnly; renderStravaInboxDashboard();">🏁 Races only</button>
+              <button type="button" class="pill-btn ${stravaState.tenKmPlus ? 'active' : ''}" onclick="stravaState.tenKmPlus = !stravaState.tenKmPlus; renderStravaInboxDashboard();">10+ km</button>
+              <button type="button" class="pill-btn ${stravaState.hideImported ? 'active' : ''}" onclick="stravaState.hideImported = !stravaState.hideImported; renderStravaInboxDashboard();">Hide imported</button>
+              <span style="font-size:0.74rem; font-weight:700; color:#64748b; margin-left:4px;">${filtered.length} shown</span>
+            </div>
+          </div>
+
+          <div class="strava-list-card">
+            ${rowsHtml}
+          </div>
+
+          ${stravaState.hasMore ? `
+            <div style="text-align:center;">
+              <button type="button" class="pill-btn" style="padding:9px 20px; font-size:0.82rem;" onclick="loadMoreStravaActivities()" ${stravaState.loadingMore ? 'disabled' : ''}>
+                ${stravaState.loadingMore ? '⏳ Loading older runs...' : 'Load Older Runs from Strava'}
+              </button>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h1 style="font-size:1.75rem; font-weight:800; color:#0f172a; margin-bottom:4px;">🟠 Strava Inbox</h1>
+            <p style="font-size:0.9rem; color:#64748b;">Pick only the runs worth keeping — assign them to a Race or pin them as a Memorable Run.</p>
+          </div>
+          ${headerRight}
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
     function renderFriendsDashboard() {
       const container = document.getElementById('full-page-content');
       currentDetailItem = null;
@@ -12052,6 +12758,7 @@
       hintEl.style.display = 'block';
     }
     let pendingCatalogImageUrl = null;
+    let pendingStravaActivityId = null;
     let modalPhotosList = [];
 
     const MEMORABLE_HIGHLIGHT_MAP = {
@@ -12166,6 +12873,7 @@
       parsedWatchDistKm = null;
       updateWatchTimeHintUI(null, null);
       pendingCatalogImageUrl = null;
+      pendingStravaActivityId = null;
       modalPhotosList = [];
       const photoInput = document.getElementById('input-photos');
       if (photoInput) photoInput.value = '';
@@ -13262,6 +13970,7 @@
         record.images = [];
       }
       if (parsedGpxCoords) record.route_coords = parsedGpxCoords;
+      if (pendingStravaActivityId) record.strava_activity_id = Number(pendingStravaActivityId);
 
       const wasEditingId = editingActivityId;
 
@@ -13306,7 +14015,11 @@
       try {
         let savedId = wasEditingId;
         if (wasEditingId) {
-          const { error: updErr } = await supabaseClient.from('races').update(record).eq('id', wasEditingId).eq('user_id', currentUser.id);
+          let { error: updErr } = await supabaseClient.from('races').update(record).eq('id', wasEditingId).eq('user_id', currentUser.id);
+          if (updErr && getMissingColumnFromError(updErr) === 'strava_activity_id') {
+            delete record.strava_activity_id;
+            ({ error: updErr } = await supabaseClient.from('races').update(record).eq('id', wasEditingId).eq('user_id', currentUser.id));
+          }
           if (updErr) throw updErr;
           if (parsedGpxCoords) {
             zavodniTrasy[wasEditingId] = parsedGpxCoords;
@@ -13318,7 +14031,11 @@
           }
           showToast('Activity updated!', '✅');
         } else {
-          const { data: insData, error: insErr } = await supabaseClient.from('races').insert([record]).select('id');
+          let { data: insData, error: insErr } = await supabaseClient.from('races').insert([record]).select('id');
+          if (insErr && getMissingColumnFromError(insErr) === 'strava_activity_id') {
+            delete record.strava_activity_id;
+            ({ data: insData, error: insErr } = await supabaseClient.from('races').insert([record]).select('id'));
+          }
           if (insErr) throw insErr;
           if (insData && insData[0]) {
             savedId = insData[0].id;
@@ -13429,7 +14146,7 @@
 
       hideMemorableExplainer();
 
-      if (['planner', 'stats', 'timeline', 'bests', 'catalog', 'friends'].includes(mode)) {
+      if (['planner', 'stats', 'timeline', 'bests', 'catalog', 'friends', 'strava'].includes(mode)) {
         mapWrapper.style.display = 'none';
         sidebar.style.display = 'none';
         fullPageView.style.display = 'block';
