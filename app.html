@@ -2407,6 +2407,36 @@
       background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
+    .strava-months-wrap {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .strava-month-section {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .strava-month-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 6px 4px 2px; cursor: pointer; user-select: none;
+    }
+    .strava-month-header:hover .strava-month-title { color: #007aff; }
+    .strava-month-left {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+    }
+    .strava-month-chevron {
+      width: 22px; height: 22px; border-radius: 7px; background: #e2e8f0; color: #475569;
+      font-size: 0.74rem; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.14s ease;
+    }
+    .strava-month-header:hover .strava-month-chevron { background: #dbeafe; color: #007aff; }
+    .strava-month-title {
+      font-size: 1rem; font-weight: 900; color: #0f172a; letter-spacing: -0.2px;
+      transition: color 0.14s ease;
+    }
+    .strava-month-meta {
+      font-size: 0.75rem; font-weight: 800; color: #475569; background: #ffffff;
+      border: 1px solid #e2e8f0; padding: 4px 11px; border-radius: 99px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
     .strava-row {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       padding: 13px 18px; border-bottom: 1px solid #f1f5f9; transition: background 0.14s ease;
@@ -11497,6 +11527,7 @@
       racesOnly: false,
       tenKmPlus: false,
       hideImported: false,
+      collapsedMonths: {},
       busyActivityId: null
     };
 
@@ -11977,8 +12008,10 @@
           </div>
         `;
       } else {
+        const runTypesOnly = new Set(['Run', 'TrailRun', 'VirtualRun']);
         const q = stravaState.searchQuery.trim().toLowerCase();
         const filtered = stravaState.activities.filter(act => {
+          if (!runTypesOnly.has(act.sport_type || 'Run')) return false;
           if (q && !(act.name || '').toLowerCase().includes(q) && !(act.date || '').includes(q)) return false;
           if (stravaState.racesOnly && act.workout_type !== 1) return false;
           if (stravaState.tenKmPlus && act.distance_km < 9.8) return false;
@@ -11986,57 +12019,95 @@
           return true;
         });
 
-        const rowsHtml = filtered.length === 0
-          ? `<div style="padding:36px 20px; text-align:center; color:#64748b; font-size:0.86rem;">No Strava activities match these filters. Try clearing filters or clicking <strong>Load More</strong>.</div>`
-          : filtered.map(act => {
-              const importedItem = findImportedAtlasItemForStrava(act);
-              const plannedMatch = !importedItem ? findMatchingPlannedRaceForStrava(act) : null;
-              const isBusy = stravaState.busyActivityId === String(act.id);
-              const durSec = act.moving_time || act.elapsed_time || 0;
-              const durTxt = formatDurationClock(durSec);
-              const paceTxt = (durSec > 30 && act.distance_km > 0.2) ? formatPaceSec(durSec / act.distance_km) : '';
-              const isRaceTag = act.workout_type === 1;
-              const sportBadge = act.sport_type === 'TrailRun' ? '🏔️ Trail' : (act.sport_type === 'Hike' ? '🥾 Hike' : '🏃 Run');
+        const buildStravaRowHtml = (act) => {
+          const importedItem = findImportedAtlasItemForStrava(act);
+          const plannedMatch = !importedItem ? findMatchingPlannedRaceForStrava(act) : null;
+          const isBusy = stravaState.busyActivityId === String(act.id);
+          const durSec = act.moving_time || act.elapsed_time || 0;
+          const durTxt = formatDurationClock(durSec);
+          const paceTxt = (durSec > 30 && act.distance_km > 0.2) ? formatPaceSec(durSec / act.distance_km) : '';
+          const isRaceTag = act.workout_type === 1;
+          const sportBadge = act.sport_type === 'TrailRun' ? '🏔️ Trail' : (act.sport_type === 'VirtualRun' ? '🖥️ Virtual' : '🏃 Run');
 
-              return `
-                <div class="strava-row ${importedItem ? 'imported' : ''}">
-                  <div class="strava-row-main">
-                    <div class="strava-row-title-line">
-                      <span class="strava-row-title">${act.name}</span>
-                      ${isRaceTag ? `<span class="badge badge-done" style="background:#fff7ed; color:#c2410c; border:1px solid #fdba74;">🏁 Strava Race</span>` : ''}
-                      <span style="font-size:0.7rem; font-weight:700; color:#64748b;">${sportBadge}</span>
-                    </div>
-                    <div class="strava-row-meta">
-                      <span>📅 ${act.date || '—'}</span>
-                      <span style="color:#0f172a; font-weight:800;">${fmtDistVal(act.distance_km, 1)}</span>
-                      ${act.elevation_gain > 0 ? `<span>↗ ${fmtEleVal(act.elevation_gain, { signed: true })}</span>` : ''}
-                      ${durTxt ? `<span>⏱️ ${durTxt}</span>` : ''}
-                      ${paceTxt ? `<span style="color:#0369a1;">⚡ ${paceTxt}</span>` : ''}
-                      ${act.average_heartrate ? `<span style="color:#dc2626;">❤️ ${act.average_heartrate} bpm</span>` : ''}
-                    </div>
-                  </div>
-                  <div class="strava-row-actions">
-                    ${importedItem ? `
-                      <button type="button" class="strava-imported-pill" onclick="selectSpotlightRace('${importedItem.id}')" title="Open in Running Atlas">
-                        ✓ In Atlas ➔
-                      </button>
-                    ` : `
-                      ${plannedMatch ? `
-                        <button type="button" class="strava-act-btn match" ${isBusy ? 'disabled' : ''} onclick="attachStravaToExistingRace('${act.id}', '${plannedMatch.id}')">
-                          ${isBusy ? '⏳ Syncing...' : `🎯 Complete "${plannedMatch.name}"`}
-                        </button>
-                      ` : ''}
-                      <button type="button" class="strava-act-btn primary" ${isBusy ? 'disabled' : ''} onclick="openStravaAssignModal('${act.id}')">
-                        ${isBusy ? '⏳...' : '🏁 Assign to Race'}
-                      </button>
-                      <button type="button" class="strava-act-btn mem" ${isBusy ? 'disabled' : ''} onclick="importStravaAsNewEntry('${act.id}', 'memorable')">
-                        🏔️ Memorable Run
-                      </button>
-                    `}
-                  </div>
+          return `
+            <div class="strava-row ${importedItem ? 'imported' : ''}">
+              <div class="strava-row-main">
+                <div class="strava-row-title-line">
+                  <span class="strava-row-title">${act.name}</span>
+                  ${isRaceTag ? `<span class="badge badge-done" style="background:#fff7ed; color:#c2410c; border:1px solid #fdba74;">🏁 Strava Race</span>` : ''}
+                  <span style="font-size:0.7rem; font-weight:700; color:#64748b;">${sportBadge}</span>
                 </div>
-              `;
-            }).join('');
+                <div class="strava-row-meta">
+                  <span>📅 ${act.date || '—'}</span>
+                  <span style="color:#0f172a; font-weight:800;">${fmtDistVal(act.distance_km, 1)}</span>
+                  ${act.elevation_gain > 0 ? `<span>↗ ${fmtEleVal(act.elevation_gain, { signed: true })}</span>` : ''}
+                  ${durTxt ? `<span>⏱️ ${durTxt}</span>` : ''}
+                  ${paceTxt ? `<span style="color:#0369a1;">⚡ ${paceTxt}</span>` : ''}
+                  ${act.average_heartrate ? `<span style="color:#dc2626;">❤️ ${act.average_heartrate} bpm</span>` : ''}
+                </div>
+              </div>
+              <div class="strava-row-actions">
+                ${importedItem ? `
+                  <button type="button" class="strava-imported-pill" onclick="selectSpotlightRace('${importedItem.id}')" title="Open in Running Atlas">
+                    ✓ In Atlas ➔
+                  </button>
+                ` : `
+                  ${plannedMatch ? `
+                    <button type="button" class="strava-act-btn match" ${isBusy ? 'disabled' : ''} onclick="attachStravaToExistingRace('${act.id}', '${plannedMatch.id}')">
+                      ${isBusy ? '⏳ Syncing...' : `🎯 Complete "${plannedMatch.name}"`}
+                    </button>
+                  ` : ''}
+                  <button type="button" class="strava-act-btn primary" ${isBusy ? 'disabled' : ''} onclick="openStravaAssignModal('${act.id}')">
+                    ${isBusy ? '⏳...' : '🏁 Assign to Race'}
+                  </button>
+                  <button type="button" class="strava-act-btn mem" ${isBusy ? 'disabled' : ''} onclick="importStravaAsNewEntry('${act.id}', 'memorable')">
+                    🏔️ Memorable Run
+                  </button>
+                `}
+              </div>
+            </div>
+          `;
+        };
+
+        const monthNamesFull = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        let groupedHtml = '';
+        if (filtered.length === 0) {
+          groupedHtml = `<div class="strava-list-card"><div style="padding:36px 20px; text-align:center; color:#64748b; font-size:0.86rem;">No Strava runs match these filters. Try clearing filters or clicking <strong>Load Older Runs</strong>.</div></div>`;
+        } else {
+          const monthGroups = new Map();
+          filtered.forEach(act => {
+            const mKey = (act.date && act.date.length >= 7) ? act.date.slice(0, 7) : 'Undated';
+            if (!monthGroups.has(mKey)) monthGroups.set(mKey, []);
+            monthGroups.get(mKey).push(act);
+          });
+
+          const sections = [];
+          monthGroups.forEach((items, mKey) => {
+            let mLabel = mKey;
+            if (/^\d{4}-\d{2}$/.test(mKey)) {
+              const [yr, mo] = mKey.split('-');
+              const moIdx = parseInt(mo, 10) - 1;
+              mLabel = `${monthNamesFull[moIdx] || mo} ${yr}`;
+            }
+            const totalKm = items.reduce((s, a) => s + (Number(a.distance_km) || 0), 0);
+            const isCollapsed = !!stravaState.collapsedMonths[mKey];
+            const runWord = items.length === 1 ? 'run' : 'runs';
+
+            sections.push(`
+              <div class="strava-month-section">
+                <div class="strava-month-header" onclick="stravaState.collapsedMonths['${mKey}'] = !stravaState.collapsedMonths['${mKey}']; renderStravaInboxDashboard();" title="Click to ${isCollapsed ? 'expand' : 'collapse'} month">
+                  <div class="strava-month-left">
+                    <span class="strava-month-chevron">${isCollapsed ? '▸' : '▾'}</span>
+                    <span class="strava-month-title">${mLabel}</span>
+                  </div>
+                  <span class="strava-month-meta">${items.length} ${runWord} · ${fmtDistVal(totalKm, 1)}</span>
+                </div>
+                ${isCollapsed ? '' : `<div class="strava-list-card">${items.map(buildStravaRowHtml).join('')}</div>`}
+              </div>
+            `);
+          });
+          groupedHtml = `<div class="strava-months-wrap">${sections.join('')}</div>`;
+        }
 
         bodyHtml = `
           ${stravaState.error ? `<div style="font-size:0.82rem; color:#b91c1c; background:#fee2e2; border:1px solid #fecaca; padding:10px 14px; border-radius:10px;">⚠️ ${stravaState.error}</div>` : ''}
@@ -12050,9 +12121,7 @@
             </div>
           </div>
 
-          <div class="strava-list-card">
-            ${rowsHtml}
-          </div>
+          ${groupedHtml}
 
           ${stravaState.hasMore ? `
             <div style="text-align:center;">
