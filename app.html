@@ -7769,9 +7769,9 @@
         if (avgGrade >= 8) return '#f97316';
         return '#eab308';
       } else {
-        if (avgGrade >= 14) return '#1d4ed8';
-        if (avgGrade >= 10) return '#2563eb';
-        if (avgGrade >= 6) return '#059669';
+        if (avgGrade >= 18) return '#1d4ed8';
+        if (avgGrade >= 12) return '#2563eb';
+        if (avgGrade >= 8) return '#059669';
         return '#4ade80';
       }
     }
@@ -8117,8 +8117,8 @@
             <span><span class="cdd-legend-swatch" style="background:#eab308;"></span>Gentle +3–6%</span>
             <span><span class="cdd-legend-swatch" style="background:#64748b;"></span>Flat</span>
             <span><span class="cdd-legend-swatch" style="background:#4ade80;"></span>Gentle -3–6%</span>
-            <span><span class="cdd-legend-swatch" style="background:#059669;"></span>Fast -6–10%</span>
-            <span><span class="cdd-legend-swatch" style="background:#3b82f6;"></span>Steep ≤-10%</span>
+            <span><span class="cdd-legend-swatch" style="background:#059669;"></span>Fast -6–12%</span>
+            <span><span class="cdd-legend-swatch" style="background:#3b82f6;"></span>Steep ≤-12%</span>
           </div>
         </div>
 
@@ -9217,7 +9217,7 @@
     }
 
     function getRouteGradientColor(gradePct) {
-      if (gradePct <= -10) return '#2563eb';
+      if (gradePct <= -12) return '#2563eb';
       if (gradePct <= -6) return '#059669';
       if (gradePct <= -3) return '#4ade80';
       if (gradePct < 3) return '#64748b';
@@ -9227,7 +9227,7 @@
     }
 
     function getRouteGradientChartFill(gradePct) {
-      if (gradePct <= -10) return 'rgba(59, 130, 246, 0.80)';
+      if (gradePct <= -12) return 'rgba(59, 130, 246, 0.80)';
       if (gradePct <= -6) return 'rgba(5, 150, 105, 0.68)';
       if (gradePct <= -3) return 'rgba(74, 222, 128, 0.44)';
       if (gradePct < 3) return 'rgba(100, 116, 139, 0.28)';
@@ -9266,7 +9266,7 @@
     function buildGradientLegendHtml() {
       return `
         <div class="grad-map-legend" aria-label="Gradient legend">
-          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#2563eb;"></span>≤-10%</span>
+          <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#2563eb;"></span>≤-12%</span>
           <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#059669;"></span>-6%</span>
           <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#4ade80;"></span>-3%</span>
           <span class="grad-map-legend-item"><span class="grad-map-swatch" style="background:#64748b;"></span>Flat</span>
