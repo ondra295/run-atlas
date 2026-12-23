@@ -781,6 +781,26 @@
     }
     .race-card-rich:hover { border-color: #007aff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 122, 255, 0.15); }
     
+    @keyframes imgShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .img-skeleton {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: imgShimmer 1.35s ease-in-out infinite;
+    }
+    .img-skeleton.is-loaded {
+      background: #e2e8f0;
+      animation: none;
+    }
+    .img-fade {
+      opacity: 0;
+      transition: opacity 0.22s ease-out;
+    }
+    .img-fade.img-loaded {
+      opacity: 1;
+    }
     .card-thumb-left {
       width: 96px; min-height: 96px; align-self: stretch; flex-shrink: 0;
       overflow: hidden; background: #e2e8f0; position: relative;
@@ -5688,7 +5708,7 @@
       const multiBadge = photos.length > 1 ? `<span class="card-photo-count">📷 ${photos.length}</span>` : '';
       const coverInfo = hasPhoto ? parsePhotoUrlWithPos(photos[0]) : null;
       const thumbHtml = hasPhoto
-        ? `<div class="card-thumb-left"><img class="card-thumb-img" src="${coverInfo.cleanUrl}" style="object-position:${coverInfo.objectPosition};" alt="" loading="lazy" onerror="const c = this.closest('.race-card-rich'); this.parentElement.remove(); if (c) c.classList.add('no-photo');">${multiBadge}</div>`
+        ? `<div class="card-thumb-left img-skeleton"><img class="card-thumb-img img-fade" src="${coverInfo.cleanUrl}" style="object-position:${coverInfo.objectPosition};" alt="" loading="lazy" decoding="async" onload="onImgLoaded(this)" onerror="const c = this.closest('.race-card-rich'); this.parentElement.remove(); if (c) c.classList.add('no-photo');">${multiBadge}</div>`
         : '';
 
       card.innerHTML = `
@@ -5713,6 +5733,8 @@
           </div>
         </div>
       `;
+      const thumbImg = card.querySelector('.card-thumb-img');
+      if (thumbImg && thumbImg.complete && thumbImg.naturalWidth > 0) onImgLoaded(thumbImg);
       card.onmouseenter = () => schedulePrefetchRaceAssets(item);
       card.onmouseleave = cancelPrefetchRaceAssets;
       card.onclick = () => showDetail(item);
@@ -10267,8 +10289,8 @@
           ${photos.map((url, idx) => {
             const pInfo = parsePhotoUrlWithPos(url);
             return `
-            <div class="detail-gallery-thumb" onclick="openPhotoLightbox(${idx})" title="Open photo ${idx + 1} of ${photos.length}">
-              <img src="${pInfo.cleanUrl}" alt="" loading="lazy">
+            <div class="detail-gallery-thumb img-skeleton" onclick="openPhotoLightbox(${idx})" title="Open photo ${idx + 1} of ${photos.length}">
+              <img class="img-fade" src="${pInfo.cleanUrl}" alt="" loading="lazy" decoding="async" onload="onImgLoaded(this)">
             </div>
           `;
           }).join('')}
@@ -10276,8 +10298,8 @@
       ` : '';
 
       const heroHtml = hasHeroPhoto ? `
-        <div class="detail-hero-banner" id="detail-hero-box" style="cursor:pointer;" onclick="openPhotoLightbox(0)" title="Click to view full photo${photos.length > 1 ? ' gallery' : ''}">
-          <img class="detail-hero-img" src="${heroCoverInfo.cleanUrl}" fetchpriority="high" decoding="async" style="object-position:${heroCoverInfo.objectPosition};" alt="" onerror="const box = document.getElementById('detail-hero-box'); if (box && window._currentDetailNoPhotoHtml) box.outerHTML = window._currentDetailNoPhotoHtml;">
+        <div class="detail-hero-banner img-skeleton" id="detail-hero-box" style="cursor:pointer;" onclick="openPhotoLightbox(0)" title="Click to view full photo${photos.length > 1 ? ' gallery' : ''}">
+          <img class="detail-hero-img img-fade" src="${heroCoverInfo.cleanUrl}" fetchpriority="high" decoding="async" style="object-position:${heroCoverInfo.objectPosition};" alt="" onload="onImgLoaded(this)" onerror="const box = document.getElementById('detail-hero-box'); if (box && window._currentDetailNoPhotoHtml) box.outerHTML = window._currentDetailNoPhotoHtml;">
           ${photos.length > 1 ? `<div class="detail-hero-photo-badge">📷 ${photos.length} photos</div>` : ''}
           <div class="detail-hero-overlay"></div>
           <div class="detail-hero-content">
@@ -10340,6 +10362,10 @@
           ` : ''}
         </div>
       `;
+
+      content.querySelectorAll('img.img-fade').forEach(img => {
+        if (img.complete && img.naturalWidth > 0) onImgLoaded(img);
+      });
 
       // If opened during Stage 1 fast boot before full metadata arrived, fetch THIS single race's photos & notes immediately
       if (item._fastBootOnly && !isDemoMode && !dbStage2Complete) {
@@ -13338,34 +13364,77 @@
       renderModalPhotosGrid();
     }
 
-    function compressImageFile(file, maxDim = 1400, quality = 0.82) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              const scale = maxDim / Math.max(width, height);
-              width = Math.round(width * scale);
-              height = Math.round(height * scale);
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            canvas.toBlob(blob => {
-              const dataUrl = canvas.toDataURL('image/jpeg', quality);
-              resolve({ blob, dataUrl });
-            }, 'image/jpeg', quality);
-          };
-          img.src = reader.result;
+    function onImgLoaded(img) {
+      if (!img) return;
+      img.classList.add('img-loaded');
+      const wrap = img.closest('.img-skeleton');
+      if (wrap) wrap.classList.add('is-loaded');
+    }
+
+    let _supportsWebpEncode = null;
+    function supportsWebpEncode() {
+      if (_supportsWebpEncode !== null) return _supportsWebpEncode;
+      try {
+        const c = document.createElement('canvas');
+        c.width = 2; c.height = 2;
+        _supportsWebpEncode = c.toDataURL('image/webp').startsWith('data:image/webp');
+      } catch (e) {
+        _supportsWebpEncode = false;
+      }
+      return _supportsWebpEncode;
+    }
+
+    function canvasToBlobAsync(canvas, mime, quality) {
+      return new Promise(resolve => canvas.toBlob(b => resolve(b), mime, quality));
+    }
+
+    async function compressImageFile(file, maxDim = 1200, maxTargetBytes = 160 * 1024) {
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = reject;
+          i.src = objectUrl;
+        });
+
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const scale = maxDim / Math.max(width, height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const mimeType = supportsWebpEncode() ? 'image/webp' : 'image/jpeg';
+        const ext = mimeType === 'image/webp' ? 'webp' : 'jpg';
+
+        // Adaptive quality step-down so every uploaded photo lands uniformly lightweight (~60–160 KB)
+        const qualities = [0.78, 0.68, 0.58];
+        let blob = null;
+        let usedQuality = qualities[0];
+        for (const q of qualities) {
+          usedQuality = q;
+          blob = await canvasToBlobAsync(canvas, mimeType, q);
+          if (!blob || blob.size <= maxTargetBytes) break;
+        }
+
+        return {
+          blob,
+          mimeType,
+          ext,
+          getDataUrl: () => canvas.toDataURL(mimeType, usedQuality)
         };
-        reader.readAsDataURL(file);
-      });
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
     }
 
     async function handlePhotosUpload(fileList) {
@@ -13373,15 +13442,19 @@
       const statusEl = document.getElementById('modal-photos-status');
       const wrap = document.getElementById('modal-photos-wrap');
       wrap.style.display = 'flex';
-      if (statusEl) statusEl.textContent = `Processing ${fileList.length} photo(s)...`;
+      if (statusEl) statusEl.textContent = `Optimizing ${fileList.length} photo(s)...`;
 
       let uploadedCount = 0;
       for (const file of Array.from(fileList)) {
         try {
-          const { blob, dataUrl } = await compressImageFile(file);
+          const { blob, mimeType, ext, getDataUrl } = await compressImageFile(file);
           if (!isDemoMode && currentUser && blob) {
-            const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`;
-            const { error: upErr } = await supabaseClient.storage.from('race-photos').upload(path, blob, { contentType: 'image/jpeg' });
+            const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+            const { error: upErr } = await supabaseClient.storage.from('race-photos').upload(path, blob, {
+              contentType: mimeType,
+              cacheControl: '31536000',
+              upsert: false
+            });
             if (!upErr) {
               const { data: pub } = supabaseClient.storage.from('race-photos').getPublicUrl(path);
               if (pub && pub.publicUrl) {
@@ -13392,7 +13465,7 @@
             }
           }
           // Fallback (Demo mode or if storage bucket isn't created yet)
-          modalPhotosList.push(dataUrl);
+          modalPhotosList.push(getDataUrl());
           uploadedCount++;
         } catch (err) {
           console.error('Photo upload error:', err);
@@ -13401,7 +13474,7 @@
 
       if (statusEl) statusEl.textContent = '';
       renderModalPhotosGrid();
-      if (uploadedCount > 0) showToast(`Added ${uploadedCount} photo${uploadedCount > 1 ? 's' : ''}!`, '📷');
+      if (uploadedCount > 0) showToast(`Added ${uploadedCount} optimized photo${uploadedCount > 1 ? 's' : ''}!`, '📷');
     }
 
     // === V76: ZERO-DEPENDENCY .FIT BINARY DECODER & ENHANCED .GPX TELEMETRY PARSER ===
